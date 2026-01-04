@@ -29,22 +29,22 @@ namespace TCEngine
         KeyBind walkLeft = new()
         {
             Binds = [KeyboardKey.A, KeyboardKey.Left],
-            Mode = Input.MultiKeyBindMode.Any
+            Mode = Input.MultiBindMode.Any
         };
         KeyBind walkRight = new()
         {
             Binds = [KeyboardKey.D, KeyboardKey.Right],
-            Mode = Input.MultiKeyBindMode.Any
+            Mode = Input.MultiBindMode.Any
         };
         KeyBind walkUp = new()
         {
             Binds = [KeyboardKey.W, KeyboardKey.Up],
-            Mode = Input.MultiKeyBindMode.Any
+            Mode = Input.MultiBindMode.Any
         };
         KeyBind walkDown = new()
         {
             Binds = [KeyboardKey.S, KeyboardKey.Down],
-            Mode = Input.MultiKeyBindMode.Any
+            Mode = Input.MultiBindMode.Any
         };
 
         KeyBindGroup walkBinds = new();

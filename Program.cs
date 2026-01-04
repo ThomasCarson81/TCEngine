@@ -9,7 +9,7 @@ static class Program
     static TCEngine.Input.KeyBind toggleFPSTarget = new()
     {
         Binds = [KeyboardKey.I],
-        Mode = TCEngine.Input.MultiKeyBindMode.Any
+        Mode = TCEngine.Input.MultiBindMode.Any
     };
     static Player player = new(Player.idle, new Vector2(1000, 1000));
     static Camera camera = new Camera();
@@ -49,6 +49,10 @@ static class Program
         Animation.UpdateAllAnimations();
         Screen.HandleResize();
         Draw();
+        HandleFPSToggle();
+    }
+    static void HandleFPSToggle()
+    {
         if (toggleFPSTarget.IsPressed())
         {
             if (Screen.TargetFPS == 70)
