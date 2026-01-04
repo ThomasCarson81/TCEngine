@@ -14,10 +14,10 @@ namespace TCEngine
         private Vector2 cameraCenter= new Vector2(0, 0);
         private Vector2 targetPosition;
         private int maxDistFromTarget;
-        public int minXBounds;
-        public int maxXBounds;
-        public int minYBounds;
-        public int maxYBounds;
+        public static int minXBounds = 0;
+        public static int maxXBounds = 3000;
+        public static int minYBounds = 0;
+        public static int maxYBounds = 3000;
 
         /// <summary>
         /// The maximum distance the camera can be from the target position before it starts to move towards it.
@@ -91,7 +91,7 @@ namespace TCEngine
         {
             if (newTarget.HasValue)
             {
-                targetPosition = newTarget.Value;
+                TargetPosition = newTarget.Value;
             }
             if (Math.Abs(cameraCenter.X - targetPosition.X) > maxDistFromTarget)
             {

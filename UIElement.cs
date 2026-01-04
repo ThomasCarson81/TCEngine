@@ -18,6 +18,7 @@ public abstract class UIElement
     protected bool isPressed = false;
     protected const float scrollCooldown = 0.01f;
     protected float lastScrollTime = -1000;
+    protected const int shadowOffset = 2;
 
     public event ClickEventHandler? MouseUp;
     public event ClickEventHandler? MouseDown;
@@ -113,20 +114,25 @@ public class ClickEventArgs(MouseButton button) : EventArgs
 public class Label : UIElement
 {
     public string text;
-    public Label(string text, int x, int y, int width, int height, Color color)
+    public int fontSize;
+    public bool textShadow;
+    public Label(string text, int x, int y, int width, int height, int fontSize, Color color, bool textShadow)
         : base(x, y, width, height, color, false)
     {
         this.text = text;
+        this.fontSize = fontSize;
+        this.textShadow = textShadow;
         drawRect = false;
     }
     public override void Draw()
     {
         base.Draw();
-        int fontSize = 24;
         int centerX = (int)(rect.X + rect.Width / 2);
         int centerY = (int)(rect.Y + rect.Height / 2);
         int textWidth = Raylib.MeasureText(text, fontSize);
         int textHeight = fontSize; 
+        if (textShadow)
+            Raylib.DrawText(text, (int)(centerX - textWidth / 2)+ shadowOffset, (int)(centerY - textHeight / 2)+ shadowOffset, fontSize, Color.Black);
         Raylib.DrawText(text, (int)(centerX - textWidth / 2), (int)(centerY - textHeight / 2), fontSize, color);
     }
 }
@@ -190,7 +196,9 @@ public class TextButton : Button
 {
     public string text;
     public Color textColor;
-    public TextButton(string text, int x, int y, int width, int height, Color textColor, Color bgColor, bool rounded, bool highlightOnClick, bool highlightOnScroll)
+    public int fontSize;
+    public bool textShadow;
+    public TextButton(string text, int x, int y, int width, int height, int fontSize, Color textColor, bool textShadow, Color bgColor, bool rounded, bool highlightOnClick, bool highlightOnScroll)
         : base(x, y, width, height, bgColor, rounded, highlightOnClick, highlightOnScroll)
     {
         this.text = text;
@@ -200,11 +208,12 @@ public class TextButton : Button
     public override void Draw()
     {
         base.Draw();
-        int fontSize = 24;
         int centerX = (int)(rect.X + rect.Width / 2);
         int centerY = (int)(rect.Y + rect.Height / 2);
         int textWidth = Raylib.MeasureText(text, fontSize);
         int textHeight = fontSize;
+        if (textShadow)
+            Raylib.DrawText(text, (int)(centerX - textWidth / 2)+ shadowOffset, (int)(centerY - textHeight / 2)+ shadowOffset, fontSize, Color.Black);
         Raylib.DrawText(text, (int)(centerX - textWidth / 2), (int)(centerY - textHeight / 2), fontSize, textColor);
     }
 }

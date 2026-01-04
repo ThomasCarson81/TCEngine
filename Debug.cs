@@ -10,6 +10,8 @@ namespace TCEngine
     /// </summary>
     internal class Debug
     {
+        static UI.Label labelFPS = new("FPS: --", (Screen.Width - 120), 5, 100, 50, 20, Color.White, true);
+        static UI.Label labelAnimations = new("Active Animations: --", 70, 5, 100, 50, 20, Color.White, true);
         /// <summary>
         /// Logs an informational message to the console with a specific format.
         /// </summary>
@@ -58,7 +60,8 @@ namespace TCEngine
         public static void ShowFPS()
         {
             int fps = Raylib.GetFPS();
-            Raylib.DrawText($"FPS: {fps}", Screen.Width - 120, 5, 20, Color.White);
+            labelFPS.text = $"FPS: {fps}";
+            labelFPS.Draw();
         }
         /// <summary>
         /// Displays the number of active animations on the screen.<br/>
@@ -69,7 +72,9 @@ namespace TCEngine
         {
             int animations = Animation.allAnimations.Where(anim => anim.active).Count();
             Color color = (animations < 5) ? Color.Green : ((animations < 10) ? Color.Orange : Color.Red);
-            Raylib.DrawText($"Active Animations: {animations}", 20, 20, 24, color);
+            labelAnimations.color = color;
+            labelAnimations.text = $"Active Animations: {animations}";
+            labelAnimations.Draw();
         }
     }
 }

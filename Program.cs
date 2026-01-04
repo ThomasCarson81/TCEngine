@@ -12,7 +12,7 @@ static class Program
         Mode = TCEngine.Input.MultiKeyBindMode.Any
     };
     static Player player = new(Player.idle, new Vector2(1000, 1000));
-    static Camera camera = new();
+    static Camera camera = new Camera();
     // STAThread is required if you deploy using NativeAOT on Windows - See https://github.com/raylib-cs/raylib-cs/issues/301
     [STAThread]
     public static void Main()
@@ -22,7 +22,7 @@ static class Program
         Screen.CreateScreen("TCEngine - Raylib C# Game Engine", 70, ConfigFlags.ResizableWindow);
         Screen.BackgroundColor = Color.DarkGray;
         Screen.Background = Raylib.LoadTexture("ERN BG.png");
-        camera.SetBounds(0,3000,0,3000);
+        //camera.SetBounds(Camera.minXBounds,Camera.maxXBounds,Camera.minYBounds,Camera.maxYBounds);
         Player.LoadTextures();
         grass = Raylib.LoadTexture("grass.png");
         while (!Raylib.WindowShouldClose())
@@ -66,15 +66,16 @@ static class Program
         Raylib.BeginDrawing();
         Screen.DrawBackground();
 
-        #region Screen Space
-        Debug.ShowFPS();
-        Debug.ShowCurrentAnimations();
-        #endregion
 
         #region World Space
         camera.BeginMode();
         DrawWorld();
         camera.EndMode();
+        #endregion
+
+        #region Screen Space
+        Debug.ShowFPS();
+        Debug.ShowCurrentAnimations();
         #endregion
         Raylib.EndDrawing();
     }
