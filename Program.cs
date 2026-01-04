@@ -17,12 +17,12 @@ static class Program
     [STAThread]
     public static void Main()
     {
-        //Raylib.SetConfigFlags(ConfigFlags.ResizableWindow);
         Screen.Width = 1600;
         Screen.Height = 900;
         Screen.CreateScreen("TCEngine - Raylib C# Game Engine", 70, ConfigFlags.ResizableWindow);
         Screen.BackgroundColor = Color.DarkGray;
-        //Screen.Background = Raylib.LoadTexture("ERN BG.png");
+        Screen.Background = Raylib.LoadTexture("ERN BG.png");
+        camera.SetBounds(0,3000,0,3000);
         Player.LoadTextures();
         grass = Raylib.LoadTexture("grass.png");
         while (!Raylib.WindowShouldClose())
@@ -74,7 +74,6 @@ static class Program
         #region World Space
         camera.BeginMode();
         DrawWorld();
-        player.Draw();
         camera.EndMode();
         #endregion
         Raylib.EndDrawing();

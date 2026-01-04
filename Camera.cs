@@ -5,27 +5,44 @@ using System.Numerics;
 
 namespace TCEngine
 {
+    /// <summary>
+    /// Handles 2D camera functionality, including position, zoom, rotation, and boundary constraints.
+    /// </summary>
     internal class Camera
     {
         private Camera2D camera2D;
         private Vector2 cameraCenter= new Vector2(0, 0);
         private Vector2 targetPosition;
         private int maxDistFromTarget;
-        public static int minXBounds = 0;
-        public static int maxXBounds = 3000;
-        public static int minYBounds = 0;
-        public static int maxYBounds = 3000;
+        public int minXBounds;
+        public int maxXBounds;
+        public int minYBounds;
+        public int maxYBounds;
 
+        /// <summary>
+        /// The maximum distance the camera can be from the target position before it starts to move towards it.
+        /// </summary>
         public int MaxDistFromTarget
         {
             get => maxDistFromTarget;
             set => maxDistFromTarget = value;
         }
+        /// <summary>
+        /// The position that the camera is targeting to follow.
+        /// </summary>
         public Vector2 TargetPosition
         {
             get => targetPosition;
             set => targetPosition = value;
         }
+        /// <summary>
+        /// Creates a new Camera instance with specified parameters.
+        /// </summary>
+        /// <param name="offset">The constant offset added to camera position</param>
+        /// <param name="target">The initial camera target position</param>
+        /// <param name="rotation">The rotation in degrees of the camera. Defaults to 0.0f</param>
+        /// <param name="zoom">The camera zoom. Defaults to 1.0f</param>
+        /// <param name="maxDistFromTarget"></param>
         public Camera(Vector2? offset = null, Vector2? target = null, float rotation = 0.0f, float zoom = 1.0f, int maxDistFromTarget = 0)
         {
             camera2D = new Camera2D()
@@ -37,6 +54,14 @@ namespace TCEngine
             };
             this.maxDistFromTarget = maxDistFromTarget;
         }
+        /// <summary>
+        /// Sets the camera movement bounds.<br/>
+        /// The camera will not move beyond these bounds when following the target.
+        /// </summary>
+        /// <param name="minX">The furthest left the camera may move</param>
+        /// <param name="minY">The furthest up the camera may move</param>
+        /// <param name="maxX">The furthest right the camera may move</param>
+        /// <param name="maxY">The furthest down the camera may move</param>
         public void SetBounds(int minX, int minY, int maxX, int maxY)
         {
             minXBounds = minX;
@@ -44,14 +69,24 @@ namespace TCEngine
             maxXBounds = maxX;
             maxYBounds = maxY;
         }
+        /// <summary>
+        /// Begins 2D mode for rendering with this camera.
+        /// </summary>
         public void BeginMode()
         {
             Raylib.BeginMode2D(camera2D);
         }
+        /// <summary>
+        /// Ends 2D mode for rendering with this camera.
+        /// </summary>
         public void EndMode()
         {
             Raylib.EndMode2D();
         }
+        /// <summary>
+        /// Updates the camera position based on the target position and maximum distance allowed from the target.
+        /// </summary>
+        /// <param name="newTarget">An updated target position, if required</param>
         public void Update(Vector2? newTarget = null)
         {
             if (newTarget.HasValue)

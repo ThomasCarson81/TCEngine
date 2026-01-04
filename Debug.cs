@@ -5,37 +5,66 @@ using System.Text;
 
 namespace TCEngine
 {
+    /// <summary>
+    /// Utility class for logging debug information and displaying performance metrics.
+    /// </summary>
     internal class Debug
     {
+        /// <summary>
+        /// Logs an informational message to the console with a specific format.
+        /// </summary>
+        /// <param name="message">The info message to log</param>
         public static void LogInfo(string message)
         {
             Console.ForegroundColor = ConsoleColor.Cyan;
             Console.WriteLine($"[INFO] {message}");
             Console.ResetColor();
         }
+        /// <summary>
+        /// Logs a warning message to the console with a specific format.
+        /// </summary>
+        /// <param name="message">The warning message to log</param>
         public static void LogWarning(string message)
         {
             Console.ForegroundColor = ConsoleColor.Yellow;
             Console.WriteLine($"[WARNING] {message}");
             Console.ResetColor();
         }
+        /// <summary>
+        /// Logs an error message to the console with a specific format.
+        /// </summary>
+        /// <param name="message">The error message to log</param>
         public static void LogError(string message)
         {
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine($"[ERROR] {message}");
             Console.ResetColor();
         }
+        /// <summary>
+        /// Logs a success message to the console with a specific format.
+        /// </summary>
+        /// <param name="message">The success message to log</param>
         public static void LogSuccess(string message)
         {
             Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine($"[SUCCESS] {message}");
             Console.ResetColor();
         }
+        /// <summary>
+        /// Displays the current frames per second (FPS) on the screen.<br/>
+        /// Should be called within the main drawing loop.<br/>
+        /// Rendered at the top-right corner of the screen.
+        /// </summary>
         public static void ShowFPS()
         {
             int fps = Raylib.GetFPS();
             Raylib.DrawText($"FPS: {fps}", Screen.Width - 120, 5, 20, Color.White);
         }
+        /// <summary>
+        /// Displays the number of active animations on the screen.<br/>
+        /// Should be called within the main drawing loop.<br/>
+        /// Rendered at the top-left corner of the screen.<br/>
+        /// </summary>
         public static void ShowCurrentAnimations()
         {
             int animations = Animation.allAnimations.Where(anim => anim.active).Count();
