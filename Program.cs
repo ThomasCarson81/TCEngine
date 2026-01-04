@@ -32,9 +32,7 @@ static class Program
         Screen.CreateScreen("TCEngine - Raylib C# Game Engine", 70, ConfigFlags.ResizableWindow);
         Screen.BackgroundColor = Color.DarkGray;
         Screen.Background = Raylib.LoadTexture("ERN BG.png");
-        //camera.SetBounds(Camera.minXBounds, Camera.minYBounds,Camera.maxXBounds,Camera.maxYBounds);
-        Debug.LogInfo($"{Camera.minXBounds} - {Camera.maxYBounds}, {Camera.minYBounds} - {Camera.maxYBounds}");
-        //camera.SetBounds(0,0,3000,3000);
+        Camera.SetBounds(0,0,3000,3000);
         Player.LoadTextures();
         grass = Raylib.LoadTexture("grass.png");
         while (!Raylib.WindowShouldClose())
@@ -52,7 +50,6 @@ static class Program
                 Raylib.DrawTexture(grass, i, j, Color.White);
             }
         }
-        player.Draw();
     }
     static void MainLoop()
     {
@@ -99,6 +96,7 @@ static class Program
         #region World Space
         camera.BeginMode();
         DrawWorld();
+        player.Draw();
         camera.EndMode();
         #endregion
 

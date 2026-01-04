@@ -12,9 +12,9 @@ namespace TCEngine
         static Texture2D spritesheet;
         public Rectangle sourceRect = new(1, 11, 16, 16);
         public Rectangle rect = new(0, 0, 64, 64);
-        public static State idle = new State();
-        public static State walk = new State();
-        public static State run = new State();
+        public static State idle = new();
+        public static State walk = new();
+        public static State run = new();
 
         public SpritesheetAnimation upAnimation;
         public SpritesheetAnimation downAnimation;
@@ -51,7 +51,6 @@ namespace TCEngine
 
         public Player(State initialState, Vector2 position)
         {
-            stateMachine = new StateMachine(initialState);
             walk.OnUpdate += WalkUpdate;
             walk.OnEnter += WalkEnter;
             idle.OnUpdate += IdleUpdate;
@@ -64,6 +63,7 @@ namespace TCEngine
             upAnimation = new SpritesheetAnimation(this, spritesheet, upWalkingAnimationVectors, 0.2f, true);
             downAnimation = new SpritesheetAnimation(this, spritesheet, downWalkingAnimationVectors, 0.2f, true);
             horizontalAnimation = new SpritesheetAnimation(this, spritesheet, horizontalWalkingAnimationVectors, 0.2f, true);
+            stateMachine = new StateMachine(initialState);
         }
         public void ChangeSprite(Texture2D spritesheet, Vector2 spritePosition)
         {

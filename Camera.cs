@@ -68,7 +68,7 @@ namespace TCEngine
         /// <param name="minY">The furthest up the camera may move</param>
         /// <param name="maxX">The furthest right the camera may move</param>
         /// <param name="maxY">The furthest down the camera may move</param>
-        public void SetBounds(int minX, int minY, int maxX, int maxY)
+        public static void SetBounds(int minX, int minY, int maxX, int maxY)
         {
             minXBounds = minX;
             minYBounds = minY;
