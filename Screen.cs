@@ -5,6 +5,9 @@ using Raylib_cs;
 
 namespace TCEngine
 {
+    /// <summary>
+    /// Handles screen initialization, background drawing, resizing, and target FPS management.
+    /// </summary>
     static class Screen
     {
         private static Rectangle bgDestRect;
@@ -12,8 +15,21 @@ namespace TCEngine
         private static Texture2D? background;
         private static Color backgroundColor = Color.DarkGray;
         private static int targetFPS;
+
+        /// <summary>
+        /// The current screen width. <br/>
+        /// Default width can be set before calling <see cref="CreateScreen"/>
+        /// </summary>
         public static int Width { get; set; }
+        /// <summary>
+        /// The current screen height. <br/>
+        /// Default height can be set before calling <see cref="CreateScreen"/>
+        /// </summary>
         public static int Height { get; set; }
+        /// <summary>
+        /// The target frames per second. <br/>
+        /// Default target FPS can be set before calling <see cref="CreateScreen"/>
+        /// </summary>
         public static int TargetFPS
         {
             get => targetFPS;
@@ -24,6 +40,11 @@ namespace TCEngine
                 Debug.LogInfo($"Target FPS set to {targetFPS}");
             }
         }
+        /// <summary>
+        /// The <see cref="Texture2D"/> used as the screen background. <br/>
+        /// If it is set, it will be drawn stretched to fit the screen dimensions. <br/>
+        /// Otherwise, only <see cref="BackgroundColor"/> will be used.
+        /// </summary>
         public static Texture2D? Background
         {
             get => background;
@@ -34,11 +55,20 @@ namespace TCEngine
                     bgSourceRect = new(0, 0, background.Value.Width, background.Value.Height);
             }
         }
+        /// <summary>
+        /// The color used to clear the screen background. <br/>
+        /// </summary>
         public static Color BackgroundColor
         {
             get => backgroundColor;
             set => backgroundColor = value;
         }
+        /// <summary>
+        /// Creates and initializes the screen with the specified title, target FPS, and configuration flags.
+        /// </summary>
+        /// <param name="title">The name on the top of the window</param>
+        /// <param name="targetFPS">Optional. The number of Frames Per Second to aim for.</param>
+        /// <param name="configFlags">Optional. Any given <see cref="ConfigFlags"/> for the window.</param>
         public static void CreateScreen(string title, int? targetFPS = null, ConfigFlags? configFlags = null)
         {
             if (configFlags.HasValue)
@@ -52,6 +82,9 @@ namespace TCEngine
             }
             Debug.LogInfo($"Screen initialized. Width={Width} Height={Height} Title=\"{title}\" ConfigFlags={configFlags}");
         }
+        /// <summary>
+        /// Clears the screen with <see cref="BackgroundColor"/> and draws the <see cref="Background"/> if it is set.
+        /// </summary>
         public static void DrawBackground()
         {
             Raylib.ClearBackground(BackgroundColor);
@@ -59,6 +92,9 @@ namespace TCEngine
             if (background.HasValue)
                 Raylib.DrawTexturePro(background.Value, bgSourceRect, bgDestRect, Vector2.Zero, 0, Color.White);
         }
+        /// <summary>
+        /// Checks if the window has been resized and updates <see cref="Width"/> and <see cref="Height"/> accordingly.
+        /// </summary>
         public static void HandleResize()
         {
             if (Raylib.IsWindowResized())
