@@ -35,6 +35,12 @@ namespace TCEngine
             get => targetPosition;
             set => targetPosition = value;
         }
+        public float Zoom
+        {
+            get => camera2D.Zoom;
+            set => camera2D.Zoom = value;
+        }
+
         /// <summary>
         /// Creates a new Camera instance with specified parameters.
         /// </summary>
@@ -93,33 +99,23 @@ namespace TCEngine
             {
                 TargetPosition = newTarget.Value;
             }
-            if (Math.Abs(cameraCenter.X - targetPosition.X) > maxDistFromTarget)
+            //Debug.LogInfo($"{minXBounds} - {maxYBounds}, {minYBounds} - {maxYBounds}");
+            if (Math.Abs(cameraCenter.X - targetPosition.X) > maxDistFromTarget) // if camera is too far from target on X axis
             {
-                cameraCenter.X = targetPosition.X + Math.Sign(cameraCenter.X - targetPosition.X) * maxDistFromTarget;
-                if ((cameraCenter.X - Screen.Width / 2) < minXBounds)
-                {
-                    cameraCenter.X = minXBounds + Screen.Width / 2;
-                }
-                if ((cameraCenter.X + Screen.Width / 2) > maxXBounds)
-                {
-                    cameraCenter.X = maxXBounds - Screen.Width / 2;
-                }
+                cameraCenter.X = targetPosition.X + Math.Sign(cameraCenter.X - targetPosition.X) * maxDistFromTarget; // set it MaxDist away from target in same direction
+
+                int halfScreenWidth = Screen.Width / 2; 
+                cameraCenter.X = Raymath.Clamp(cameraCenter.X, minXBounds + halfScreenWidth, maxXBounds - halfScreenWidth);
             }
-            if (Math.Abs(cameraCenter.Y - targetPosition.Y) > maxDistFromTarget)
+            if (Math.Abs(cameraCenter.Y - targetPosition.Y) > maxDistFromTarget) // if camera is too far from target on Y axis
             {
-                cameraCenter.Y = targetPosition.Y + Math.Sign(cameraCenter.Y - targetPosition.Y) * maxDistFromTarget;
-                if ((cameraCenter.Y - Screen.Height / 2) < minYBounds)
-                {
-                    cameraCenter.Y = minYBounds + Screen.Height / 2;
-                }
-                if ((cameraCenter.Y + Screen.Height / 2 ) > maxYBounds)
-                {
-                    cameraCenter.Y = maxXBounds - Screen.Height / 2;
-                }
+                cameraCenter.Y = targetPosition.Y + Math.Sign(cameraCenter.Y - targetPosition.Y) * maxDistFromTarget; // set it MaxDist away from target in same direction
+
+                int halfScreenHeight = Screen.Height / 2;
+                cameraCenter.Y = Raymath.Clamp(cameraCenter.Y, minYBounds + halfScreenHeight, maxYBounds - halfScreenHeight);
             }
-            // Camera follows player
             // Ensure to set camera target AFTER player position has been updated to prevent unwanted player movement on screen
-            camera2D.Target = cameraCenter; // UNCOMMENT TO MAKE CAMERA FOLLOW PLAYER
+            camera2D.Target = cameraCenter; 
         }
     }
 }

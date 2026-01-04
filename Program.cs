@@ -11,6 +11,16 @@ static class Program
         Binds = [KeyboardKey.I],
         Mode = TCEngine.Input.MultiBindMode.Any
     };
+    static TCEngine.Input.MouseBind zoomIn = new()
+    {
+        Binds = [MouseButton.Extra],
+        Mode = TCEngine.Input.MultiBindMode.Any
+    };
+    static TCEngine.Input.MouseBind zoomOut = new()
+    {
+        Binds = [MouseButton.Side],
+        Mode = TCEngine.Input.MultiBindMode.Any
+    };
     static Player player = new(Player.idle, new Vector2(1000, 1000));
     static Camera camera = new Camera();
     // STAThread is required if you deploy using NativeAOT on Windows - See https://github.com/raylib-cs/raylib-cs/issues/301
@@ -22,7 +32,9 @@ static class Program
         Screen.CreateScreen("TCEngine - Raylib C# Game Engine", 70, ConfigFlags.ResizableWindow);
         Screen.BackgroundColor = Color.DarkGray;
         Screen.Background = Raylib.LoadTexture("ERN BG.png");
-        //camera.SetBounds(Camera.minXBounds,Camera.maxXBounds,Camera.minYBounds,Camera.maxYBounds);
+        //camera.SetBounds(Camera.minXBounds, Camera.minYBounds,Camera.maxXBounds,Camera.maxYBounds);
+        Debug.LogInfo($"{Camera.minXBounds} - {Camera.maxYBounds}, {Camera.minYBounds} - {Camera.maxYBounds}");
+        //camera.SetBounds(0,0,3000,3000);
         Player.LoadTextures();
         grass = Raylib.LoadTexture("grass.png");
         while (!Raylib.WindowShouldClose())
@@ -50,6 +62,7 @@ static class Program
         Screen.HandleResize();
         Draw();
         HandleFPSToggle();
+        HandleZoom();
     }
     static void HandleFPSToggle()
     {
@@ -64,6 +77,18 @@ static class Program
                 Screen.TargetFPS = 70;
             }
         }
+    }
+    static void HandleZoom()
+    {
+        if (zoomIn.IsPressed())
+        {
+            camera.Zoom += 0.1f;
+        }
+        if (zoomOut.IsPressed())
+        {
+            camera.Zoom -= 0.1f;
+        }
+        camera.Zoom = Raymath.Clamp(camera.Zoom, 0.01f, 3.0f);
     }
     static void Draw()
     {
