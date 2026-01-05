@@ -9,7 +9,7 @@ namespace TCEngine.GameObjects
     public abstract class GameObject
     {
         public Scene? owningScene;
-        public Vector2 Position { get; set; }
+        private readonly List<Component> components = new();
         public bool Enabled { get; set; } = true;
         public bool Visible { get; set; } = true;
         public bool DrawDebugInfo { get; set; } = false;
@@ -59,6 +59,57 @@ namespace TCEngine.GameObjects
         /// Can be disabled using <see cref="DrawDebugInfo"/> or using <see cref="Debug.DrawGameObjectDebugInfo"/>
         /// </summary>
         public virtual void DrawDebug() { }
-
+        /// <summary>
+        /// Invokes the Draw method of all enabled drawable components attached to this GameObject
+        /// </summary>
+        protected void DrawComponents()
+        {
+            foreach (Component comp in components)
+            {
+                if (comp.Enabled && comp is IDrawableComponent drawableComponent)
+                {
+                    drawableComponent.Draw();
+                }
+            }
+        }
+        /// <summary>
+        /// Invokes the Update method of all enabled updatable components attached to this GameObject
+        /// </summary>
+        protected void UpdateComponents()
+        {
+            foreach (Component comp in components)
+            {
+                if (comp.Enabled && comp is IUpdatableComponent updatableComponent)
+                {
+                    updatableComponent.Update();
+                }
+            }
+        }
+        /// <summary>
+        /// Invokes the DrawDebug method of all enabled debug drawable components attached to this GameObject
+        /// </summary>
+        protected void DrawDebugComponents()
+        {
+            foreach (Component comp in components)
+            {
+                if (comp.Enabled && comp is IDebugDrawableComponent debugDrawableComponent)
+                {
+                    debugDrawableComponent.DrawDebug();
+                }
+            }
+        }
+        public T? GetComponent<T>(bool logNotFound = true) where T : Component
+        {
+            foreach (Component comp in components)
+            {
+                if (comp is T tComp)
+                {
+                    return tComp;
+                }
+            }
+            if (logNotFound)
+                Debug.LogError($"Component of type {typeof(T).Name} not found on GameObject.");
+            return null;
+        }
     }
 }
