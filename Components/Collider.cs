@@ -1,0 +1,80 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Numerics;
+using System.Text;
+using Raylib_cs;
+using TCEngine.GameObjects;
+
+namespace TCEngine.Components
+{
+    /// <summary>
+    /// Used for collision detection between <see cref="GameObject"/>s<br/>
+    /// </summary>
+    public class Collider : Component, IUpdatableComponent, IDebugDrawableComponent
+    {
+        public Rectangle Bounds
+        {
+            get
+            {
+                Vector2 pos = ownerTransform?.Position ?? new Vector2(0, 0);
+                return new Rectangle(pos.X, pos.Y, Bounds.Width, Bounds.Height);
+            }
+            private set { Bounds = value; }
+        }
+        public int LayerMask;
+
+        private Transform? ownerTransform;
+
+        /// <summary>
+        /// Used for collision detection between <see cref="GameObject"/>s<br/>
+        /// </summary>
+        /// <param name="owner">The <see cref="GameObject"/> to attach to</param>
+        /// <param name="bounds">The hitbox of the <see cref="Collider"/></param>
+        public Collider(GameObject owner, Rectangle bounds) : base(owner)
+        {
+            Bounds = bounds;
+        }
+        /// <summary>
+        /// Called when the Collider is attached to a GameObject<br/>
+        /// </summary>
+        protected override void OnAttach()
+        {
+            ownerTransform = Owner?.GetComponent<Transform>();
+            if (ownerTransform == null)
+            {
+                Debug.LogError($"({Owner?.GetType().Name}) Collider requires Transform. Disabling Collider");
+                Enabled = false;
+            }
+        }
+        /// <summary>
+        /// Called every frame to update the Collider's position<br/>
+        /// Does not check for collisions.
+        /// </summary>
+        public void Update()
+        {
+            if (ownerTransform == null)
+            {
+                Debug.LogError($"({Owner?.GetType().Name}) Collider has no Transform. Disabling Collider");
+                Enabled = false;
+                return;
+            }
+            Bounds = new Rectangle(ownerTransform.Position.X, ownerTransform.Position.Y, Bounds.Width, Bounds.Height);
+        }
+        /// <summary>
+        /// Checks if this Collider intersects with another Collider<br/>
+        /// </summary>
+        /// <param name="other">The other <see cref="Collider"/></param>
+        /// <returns>True if the <see cref="Collider"/>s intersect, false otherwise.</returns>
+        public bool Intersects(Collider other)
+        {
+            return Raylib.CheckCollisionRecs(this.Bounds, other.Bounds);
+        }
+        /// <summary>
+        /// Draws the Collider's bounds as a red rectangle for debugging purposes<br/>
+        /// </summary>
+        public void DrawDebug()
+        {
+            Raylib.DrawRectangleLines((int)Bounds.X, (int)Bounds.Y, (int)Bounds.Width, (int)Bounds.Height, Color.Red);
+        }
+    }
+}
