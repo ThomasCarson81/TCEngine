@@ -11,7 +11,7 @@ namespace TCEngine
     internal class Camera
     {
         private Camera2D camera2D;
-        private Vector2 cameraCenter= new Vector2(0, 0);
+        private Vector2 cameraCenter= new(0, 0);
         private Vector2 targetPosition;
         private int maxDistFromTarget;
         public static int minXBounds = 0;

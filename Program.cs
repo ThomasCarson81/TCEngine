@@ -21,8 +21,8 @@ static class Program
         Binds = [MouseButton.Side],
         Mode = TCEngine.Input.MultiBindMode.Any
     };
-    static Player player = new(Player.idle, new Vector2(1000, 1000));
-    static Camera camera = new Camera();
+    private static Player player = new(Player.idle, new Vector2(1000, 1000));
+    static readonly Camera camera = new();
     // STAThread is required if you deploy using NativeAOT on Windows - See https://github.com/raylib-cs/raylib-cs/issues/301
     [STAThread]
     public static void Main()
