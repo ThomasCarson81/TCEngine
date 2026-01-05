@@ -38,7 +38,7 @@ namespace TCEngine.Testing
             Screen.Background = Raylib.LoadTexture("ERN BG.png");
             grass = Raylib.LoadTexture("grass.png");
             Camera.SetBounds(0, 0, 3000, 3000);
-            player = new(Player.idle, new Vector2(1000, 1000));
+            player = new(Player.idle, new Vector2(1000, 1000), this);
         }
 
         public override void DrawBackground()
@@ -49,7 +49,7 @@ namespace TCEngine.Testing
         {
             camera.BeginMode();
             DrawWorld();
-            player?.Draw();
+            base.Draw();
             camera.EndMode();
         }
         public override void DrawDebug()

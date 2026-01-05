@@ -3,11 +3,13 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Text;
+using TCEngine.Scenes;
+using TCEngine.GameObjects;
 using TCEngine.Input;
 
 namespace TCEngine.Testing
 {
-    public class Player : ISpritesheetAnimated
+    public class Player : GameObject, ISpritesheetAnimated
     {
         static Texture2D spritesheet;
         public Rectangle sourceRect = new(1, 11, 16, 16);
@@ -49,7 +51,8 @@ namespace TCEngine.Testing
 
         KeyBindGroup walkBinds = new();
 
-        public Player(State initialState, Vector2 position)
+        public Player(State initialState, Vector2 position, Scene scene, bool enabled=true, bool visible=true, bool drawDebug=false)
+            : base(scene, enabled, visible, drawDebug)
         {
             walk.OnUpdate += WalkUpdate;
             walk.OnEnter += WalkEnter;
@@ -77,11 +80,11 @@ namespace TCEngine.Testing
             downAnimation.Stop();
             horizontalAnimation.Stop();
         }
-        public void Update()
+        public override void Update()
         {
             stateMachine.Update();
         }
-        public void Draw()
+        public override void Draw()
         {
             Raylib.DrawTexturePro(spritesheet, sourceRect, rect, new Vector2(0, 0), 0f, Color.White);
         }
