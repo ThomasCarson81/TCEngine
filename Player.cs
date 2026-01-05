@@ -5,7 +5,7 @@ using System.Numerics;
 using System.Text;
 using TCEngine.Input;
 
-namespace TCEngine
+namespace TCEngine.Testing
 {
     public class Player : ISpritesheetAnimated
     {
@@ -60,6 +60,7 @@ namespace TCEngine
                 KeyBinds = [walkLeft, walkRight, walkUp, walkDown]
             };
             rect.Position = position;
+            LoadTextures();
             upAnimation = new SpritesheetAnimation(this, spritesheet, upWalkingAnimationVectors, 0.2f, true);
             downAnimation = new SpritesheetAnimation(this, spritesheet, downWalkingAnimationVectors, 0.2f, true);
             horizontalAnimation = new SpritesheetAnimation(this, spritesheet, horizontalWalkingAnimationVectors, 0.2f, true);

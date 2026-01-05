@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Raylib_cs;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -57,24 +58,30 @@ namespace TCEngine.Scenes
         }
 
         /// <summary>
-        /// Updates the current scene. If a scene change has been requested, it switches to the new scene first.
+        /// Updates the current scene. If a scene change has been requested, it switches to the new scene first.<br/>
+        /// This handles updating all animations.
         /// </summary>
         public static void Update()
         {
             if (nextScene != null)
                 SwitchScene();
             currentScene?.Update();
+            Animation.UpdateAllAnimations();
+            Screen.HandleResize();
         }
 
         /// <summary>
-        /// Draws the current scene, including background, main content, UI, and debug information.
+        /// Draws the current scene, including background, main content, UI, and debug information.<br/>
+        /// SceneManager does NOT handle cameras and world/screen space - this must be handled within the scene's draw methods.
         /// </summary>
         public static void Draw()
         {
+            Raylib.BeginDrawing();
             currentScene?.DrawBackground();
             currentScene?.Draw();
             currentScene?.DrawUI();
             currentScene?.DrawDebug();
+            Raylib.EndDrawing();
         }
 
     }
