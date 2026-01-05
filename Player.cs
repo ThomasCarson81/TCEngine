@@ -6,6 +6,7 @@ using System.Text;
 using TCEngine.Scenes;
 using TCEngine.GameObjects;
 using TCEngine.Input;
+using TCEngine.Components;
 
 namespace TCEngine.Testing
 {
@@ -18,7 +19,7 @@ namespace TCEngine.Testing
         public static State walk = new();
         public static State run = new();
         
-        public GameObjects.Transform transform;
+        public Components.Transform transform;
 
         public SpriteRenderer spriteRenderer;
         public SpritesheetAnimator upAnimator;
