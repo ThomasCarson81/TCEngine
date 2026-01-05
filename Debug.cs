@@ -10,6 +10,7 @@ namespace TCEngine
     /// </summary>
     internal class Debug
     {
+        public static bool DrawGameObjectDebugInfo = false;
         static UI.Label labelFPS = new("FPS: --", (Screen.Width - 120), 5, 100, 50, 20, Color.White, true);
         static UI.Label labelAnimations = new("Active Animations: --", 70, 5, 100, 50, 20, Color.White, true);
         /// <summary>

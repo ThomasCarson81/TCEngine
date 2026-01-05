@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using TCEngine.GameObjects;
 
 namespace TCEngine.Scenes
 {
@@ -88,6 +89,7 @@ namespace TCEngine.Scenes
     public abstract class Scene
     {
         public virtual string Name => GetType().Name;
+        public List<GameObject> gameObjects = new();
 
         /// <summary>
         /// Called once when the scene is created
@@ -113,7 +115,14 @@ namespace TCEngine.Scenes
         /// The main update loop for the scene, called every frame
         /// </summary>
         /// <param name="dt"></param>
-        public virtual void Update() { }
+        public virtual void Update()
+        {
+            foreach (var obj in gameObjects)
+            {
+                if (obj.Enabled)
+                    obj.Update();
+            }
+        }
 
         /// <summary>
         /// Used to draw the scene's background. <br/>
@@ -124,7 +133,14 @@ namespace TCEngine.Scenes
         /// <summary>
         /// Used to draw the scene's main content, in world space
         /// </summary>
-        public virtual void Draw() { }
+        public virtual void Draw() 
+        { 
+            foreach (var obj in gameObjects)
+            {
+                if (obj.Visible)
+                    obj.Draw();
+            }
+        }
         /// <summary>
         /// Used to draw the scene's UI elements, in screen space.<br/>
         /// Rendered in front of the main content.
@@ -134,6 +150,26 @@ namespace TCEngine.Scenes
         /// Used to draw debug information for the scene.<br/>
         /// Rendered in front of all other content.
         /// </summary>
-        public virtual void DrawDebug() { }
+        public virtual void DrawDebug()
+        {
+            if (!Debug.DrawGameObjectDebugInfo)
+                return;
+            foreach (var obj in gameObjects)
+            {
+                if (obj.DrawDebugInfo)
+                    obj.DrawDebug();
+            }
+        }
+        
+        public virtual void AddGameObject(GameObject obj)
+        {
+            gameObjects.Add(obj);
+        }
+        public virtual void RemoveGameObject(GameObject obj) {
+            if (!gameObjects.Remove(obj))
+            {
+                Debug.LogWarning($"GameObject '{obj}' not found in scene '{Name}'");
+            }
+        }
     }
 }
