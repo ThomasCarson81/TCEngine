@@ -98,6 +98,17 @@ namespace TCEngine.GameObjects
                 }
             }
         }
+        public T Attach<T>(T component) where T : Component
+        {
+            component.Attach(this);
+            components.Add(component);
+            return component;
+        }
+        public void Detach(Component component)
+        {
+            component.Detach();
+            components.Remove(component);
+        }
         public T? GetComponent<T>(bool logNotFound = true) where T : Component
         {
             foreach (Component comp in components)
