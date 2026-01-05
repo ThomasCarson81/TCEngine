@@ -69,7 +69,8 @@ namespace TCEngine
         /// <param name="title">The name on the top of the window</param>
         /// <param name="targetFPS">Optional. The number of Frames Per Second to aim for.</param>
         /// <param name="configFlags">Optional. Any given <see cref="ConfigFlags"/> for the window.</param>
-        public static void CreateScreen(string title, int? targetFPS = null, ConfigFlags? configFlags = null)
+        /// <param name="initAudio">Optional. Whether to initialize the audio device.</param>
+        public static void CreateScreen(string title, int? targetFPS = null, ConfigFlags? configFlags = null, bool initAudio = false)
         {
             if (configFlags.HasValue)
             {
@@ -79,6 +80,10 @@ namespace TCEngine
             if (targetFPS.HasValue)
             {
                 TargetFPS = targetFPS.Value;
+            }
+            if (initAudio)
+            {
+                Raylib.InitAudioDevice();
             }
             Debug.LogInfo($"Screen initialized. Width={Width} Height={Height} Title=\"{title}\" ConfigFlags={configFlags}");
         }

@@ -14,6 +14,7 @@ namespace TCEngine.Testing
     {
         static Texture2D spritesheet;
         public Rectangle rect = new(0, 0, 64, 64);
+        public Sound walkSound;
 
         public static State idle = new();
         public static State walk = new();
@@ -28,7 +29,9 @@ namespace TCEngine.Testing
         readonly Vector2[] upWalkingAnimationVectors = [new(69, 11), new(86, 11)];
         readonly Vector2[] downWalkingAnimationVectors = [new(01, 11), new(18, 11)];
         readonly Vector2[] horizontalWalkingAnimationVectors = [new(35, 11), new(52, 11)];
-        
+
+        public AudioSource walkSource;
+
         StateMachine stateMachine;
         private int speed = 5;
 
@@ -68,11 +71,15 @@ namespace TCEngine.Testing
             };
             rect.Position = position;
             LoadTextures();
-            transform = new GameObjects.Transform(this, position, scale: new Vector2(5,5));
+            transform = new Components.Transform(this, position, scale: new Vector2(5,5));
             spriteRenderer = new SpriteRenderer(this, spritesheet, new(1, 11, 16, 16));
             upAnimator = new SpritesheetAnimator(this, spritesheet, upWalkingAnimationVectors, 0.2f, true);
             downAnimator = new SpritesheetAnimator(this, spritesheet, downWalkingAnimationVectors, 0.2f, true);
             horizontalAnimator = new SpritesheetAnimator(this, spritesheet, horizontalWalkingAnimationVectors, 0.2f, true);
+
+            walkSound = Raylib.LoadSound("sounds/03_Step_grass_03.wav");
+            walkSource = new AudioSource(this, walkSound, loop: true);
+            
             stateMachine = new StateMachine(initialState);
         }
         public void StopAllAnimations()
@@ -99,6 +106,7 @@ namespace TCEngine.Testing
         public void IdleEnter()
         {
             StopAllAnimations();
+            walkSource.Stop();
             spriteRenderer.ChangeSpriteLocation(new(01, 11)); // idle sprite
         }
         public void WalkUpdate()
@@ -132,6 +140,7 @@ namespace TCEngine.Testing
         public void WalkEnter()
         {
             StopAllAnimations();
+            walkSource.Play();
             horizontalAnimator.Start();
         }
         public static void LoadTextures()

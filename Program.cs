@@ -12,7 +12,7 @@ static class Program
     {
         Screen.Width = 1600;
         Screen.Height = 900;
-        Screen.CreateScreen("TCEngine - Raylib C# Game Engine", 70, ConfigFlags.ResizableWindow);
+        Screen.CreateScreen("TCEngine - Raylib C# Game Engine", 70, ConfigFlags.ResizableWindow, true);
         Scene testGame = new ZeldaGame();
         SceneManager.Register(testGame);
         SceneManager.RequestChange(testGame.Name);
@@ -22,5 +22,7 @@ static class Program
             SceneManager.Draw();
         }
         Raylib.CloseWindow();
+        if (Raylib.IsAudioDeviceReady())
+            Raylib.CloseAudioDevice();
     }
 }
