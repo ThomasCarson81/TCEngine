@@ -69,7 +69,7 @@ namespace TCEngine.Testing
         }
         public override void Update()
         {
-            player?.Update();
+            base.Update();
             camera.Update(player?.rect.Position);
             HandleDebugBinds();
         }

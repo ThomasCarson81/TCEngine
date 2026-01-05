@@ -67,7 +67,6 @@ namespace TCEngine.Scenes
             if (nextScene != null)
                 SwitchScene();
             currentScene?.Update();
-            Animation.UpdateAllAnimations();
             Screen.HandleResize();
         }
 
@@ -120,7 +119,10 @@ namespace TCEngine.Scenes
             foreach (var obj in gameObjects)
             {
                 if (obj.Enabled)
+                {
                     obj.Update();
+                    obj.UpdateComponents();
+                }
             }
         }
 
@@ -138,7 +140,10 @@ namespace TCEngine.Scenes
             foreach (var obj in gameObjects)
             {
                 if (obj.Visible)
+                {
                     obj.Draw();
+                    obj.DrawComponents();
+                }
             }
         }
         /// <summary>
@@ -157,7 +162,10 @@ namespace TCEngine.Scenes
             foreach (var obj in gameObjects)
             {
                 if (obj.DrawDebugInfo)
+                {
                     obj.DrawDebug();
+                    obj.DrawDebugComponents();
+                }
             }
         }
         

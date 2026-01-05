@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using TCEngine.GameObjects;
 
 namespace TCEngine
 {
@@ -71,10 +72,9 @@ namespace TCEngine
         /// </summary>
         public static void ShowCurrentAnimations()
         {
-            int animations = Animation.allAnimations.Where(anim => anim.active).Count();
-            Color color = (animations < 5) ? Color.Green : ((animations < 10) ? Color.Orange : Color.Red);
+            Color color = (Animator.ActiveAnimations < 5) ? Color.Green : ((Animator.ActiveAnimations < 10) ? Color.Orange : Color.Red);
             labelAnimations.color = color;
-            labelAnimations.text = $"Active Animations: {animations}";
+            labelAnimations.text = $"Active Animations: {Animator.ActiveAnimations}";
             labelAnimations.Draw();
         }
     }

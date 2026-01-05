@@ -99,7 +99,6 @@ namespace TCEngine
             {
                 TargetPosition = newTarget.Value;
             }
-            //Debug.LogInfo($"{minXBounds} - {maxYBounds}, {minYBounds} - {maxYBounds}");
             if (Math.Abs(cameraCenter.X - targetPosition.X) > maxDistFromTarget) // if camera is too far from target on X axis
             {
                 cameraCenter.X = targetPosition.X + Math.Sign(cameraCenter.X - targetPosition.X) * maxDistFromTarget; // set it MaxDist away from target in same direction
@@ -114,7 +113,7 @@ namespace TCEngine
                 int halfScreenHeight = Screen.Height / 2;
                 cameraCenter.Y = Raymath.Clamp(cameraCenter.Y, minYBounds + halfScreenHeight, maxYBounds - halfScreenHeight);
             }
-            // Ensure to set camera target AFTER player position has been updated to prevent unwanted player movement on screen
+            // Ensure to set camera target AFTER target position has been updated to prevent unwanted target movement on screen
             camera2D.Target = cameraCenter; 
         }
     }

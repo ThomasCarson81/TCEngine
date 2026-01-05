@@ -9,18 +9,21 @@ using TCEngine.Input;
 
 namespace TCEngine.Testing
 {
-    public class Player : GameObject, ISpritesheetAnimated
+    public class Player : GameObject
     {
         static Texture2D spritesheet;
-        public Rectangle sourceRect = new(1, 11, 16, 16);
         public Rectangle rect = new(0, 0, 64, 64);
+
         public static State idle = new();
         public static State walk = new();
         public static State run = new();
+        
+        public GameObjects.Transform transform;
 
-        public SpritesheetAnimation upAnimation;
-        public SpritesheetAnimation downAnimation;
-        public SpritesheetAnimation horizontalAnimation;
+        public SpriteRenderer spriteRenderer;
+        public SpritesheetAnimator upAnimator;
+        public SpritesheetAnimator downAnimator;
+        public SpritesheetAnimator horizontalAnimator;
         readonly Vector2[] upWalkingAnimationVectors = [new(69, 11), new(86, 11)];
         readonly Vector2[] downWalkingAnimationVectors = [new(01, 11), new(18, 11)];
         readonly Vector2[] horizontalWalkingAnimationVectors = [new(35, 11), new(52, 11)];
@@ -64,21 +67,18 @@ namespace TCEngine.Testing
             };
             rect.Position = position;
             LoadTextures();
-            upAnimation = new SpritesheetAnimation(this, spritesheet, upWalkingAnimationVectors, 0.2f, true);
-            downAnimation = new SpritesheetAnimation(this, spritesheet, downWalkingAnimationVectors, 0.2f, true);
-            horizontalAnimation = new SpritesheetAnimation(this, spritesheet, horizontalWalkingAnimationVectors, 0.2f, true);
+            transform = new GameObjects.Transform(this, position, scale: new Vector2(5,5));
+            spriteRenderer = new SpriteRenderer(this, spritesheet, new(1, 11, 16, 16));
+            upAnimator = new SpritesheetAnimator(this, spritesheet, upWalkingAnimationVectors, 0.2f, true);
+            downAnimator = new SpritesheetAnimator(this, spritesheet, downWalkingAnimationVectors, 0.2f, true);
+            horizontalAnimator = new SpritesheetAnimator(this, spritesheet, horizontalWalkingAnimationVectors, 0.2f, true);
             stateMachine = new StateMachine(initialState);
-        }
-        public void ChangeSprite(Texture2D spritesheet, Vector2 spritePosition)
-        {
-            Player.spritesheet = spritesheet;
-            sourceRect.Position = spritePosition;
         }
         public void StopAllAnimations()
         {
-            upAnimation.Stop();
-            downAnimation.Stop();
-            horizontalAnimation.Stop();
+            upAnimator.Stop();
+            downAnimator.Stop();
+            horizontalAnimator.Stop();
         }
         public override void Update()
         {
@@ -86,7 +86,7 @@ namespace TCEngine.Testing
         }
         public override void Draw()
         {
-            Raylib.DrawTexturePro(spritesheet, sourceRect, rect, new Vector2(0, 0), 0f, Color.White);
+            //Raylib.DrawTexturePro(spritesheet, sourceRect, rect, new Vector2(0, 0), 0f, Color.White);
         }
         public void IdleUpdate()
         {
@@ -98,26 +98,31 @@ namespace TCEngine.Testing
         public void IdleEnter()
         {
             StopAllAnimations();
-            ChangeSprite(spritesheet, new(01, 11)); // idle sprite
+            spriteRenderer.ChangeSpriteLocation(new(01, 11)); // idle sprite
         }
         public void WalkUpdate()
         {
+            if (transform == null)
+                return;
+            float xChange = 0f;
+            float yChange = 0f;
             if (walkLeft.IsDown())
             {
-                rect.X -= speed;
+                xChange -= speed;
             }
             if (walkRight.IsDown())
             {
-                rect.X += speed;
+                xChange += speed;
             }
             if (walkUp.IsDown())
             {
-                rect.Y -= speed;
+                yChange -= speed;
             }
             if (walkDown.IsDown())
             {
-                rect.Y += speed;
+                yChange += speed;
             }
+            transform.Position += new Vector2(xChange, yChange);
             if (walkBinds.IsAllUp()) 
             {
                 stateMachine.CurrentState = idle;
@@ -126,7 +131,7 @@ namespace TCEngine.Testing
         public void WalkEnter()
         {
             StopAllAnimations();
-            horizontalAnimation.Start();
+            horizontalAnimator.Start();
         }
         public static void LoadTextures()
         {

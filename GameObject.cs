@@ -62,7 +62,7 @@ namespace TCEngine.GameObjects
         /// <summary>
         /// Invokes the Draw method of all enabled drawable components attached to this GameObject
         /// </summary>
-        protected void DrawComponents()
+        public void DrawComponents()
         {
             foreach (Component comp in components)
             {
@@ -73,22 +73,9 @@ namespace TCEngine.GameObjects
             }
         }
         /// <summary>
-        /// Invokes the Update method of all enabled updatable components attached to this GameObject
-        /// </summary>
-        protected void UpdateComponents()
-        {
-            foreach (Component comp in components)
-            {
-                if (comp.Enabled && comp is IUpdatableComponent updatableComponent)
-                {
-                    updatableComponent.Update();
-                }
-            }
-        }
-        /// <summary>
         /// Invokes the DrawDebug method of all enabled debug drawable components attached to this GameObject
         /// </summary>
-        protected void DrawDebugComponents()
+        public void DrawDebugComponents()
         {
             foreach (Component comp in components)
             {
@@ -98,9 +85,21 @@ namespace TCEngine.GameObjects
                 }
             }
         }
+        /// <summary>
+        /// Invokes the Update method of all enabled updatable components attached to this GameObject
+        /// </summary>
+        public void UpdateComponents()
+        {
+            foreach (Component comp in components)
+            {
+                if (comp.Enabled && comp is IUpdatableComponent updatableComponent)
+                {
+                    updatableComponent.Update();
+                }
+            }
+        }
         public T Attach<T>(T component) where T : Component
         {
-            component.Attach(this);
             components.Add(component);
             return component;
         }

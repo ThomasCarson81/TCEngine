@@ -29,6 +29,7 @@ namespace TCEngine.GameObjects
         internal void Attach(GameObject owner)
         {
             Owner = owner;
+            owner.Attach(this);
             OnAttach();
         }
         /// <summary>
@@ -36,8 +37,9 @@ namespace TCEngine.GameObjects
         /// </summary>
         internal void Detach()
         {
-            OnDetach();
+            Owner?.Detach(this);
             Owner = null;
+            OnDetach();
         }
         /// <summary>
         /// Called when the component is attached to <see cref="Owner"/><br/>
@@ -70,6 +72,9 @@ namespace TCEngine.GameObjects
         void DrawDebug();
     }
 
+    /// <summary>
+    /// A Component that describes the position, rotation, and scale of a <see cref="GameObject"/><br/>
+    /// </summary>
     public sealed class Transform : Component
     {
         public Vector2 Position { get; set; }
@@ -104,6 +109,9 @@ namespace TCEngine.GameObjects
 
         }
     }
+    /// <summary>
+    /// A Component used to render a sprite for a <see cref="GameObject"/><br/>
+    /// </summary>
     public sealed class SpriteRenderer : Component, IDrawableComponent
     {
         public Texture2D Texture;
@@ -111,6 +119,8 @@ namespace TCEngine.GameObjects
         public Color Tint = Color.White;
         public Vector2 Origin;
         public float Layer;
+        //public bool FlipX = false; // Currently not implemented
+        //public bool FlipY = false; // Currently not implemented
 
         private Transform? ownerTransform;
         /// <summary>
@@ -160,7 +170,8 @@ namespace TCEngine.GameObjects
                 newSourceRectLocation.X,
                 newSourceRectLocation.Y,
                 SourceRect.Value.Width,
-                SourceRect.Value.Height);
+                SourceRect.Value.Height
+            );
         }
         /// <summary>
         /// Draws the sprite to the screen using the current transform, texture, and rendering settings.
@@ -172,14 +183,16 @@ namespace TCEngine.GameObjects
                 Debug.LogError($"({Owner?.GetType().Name}) SpriteRenderer missing Transform. Cannot draw.");
                 return;
             }
+            float width = (SourceRect?.Width ?? Texture.Width) * ownerTransform.Scale.X;
+            float height = (SourceRect?.Height ?? Texture.Height) * ownerTransform.Scale.Y;
             Raylib.DrawTexturePro(
                 Texture,
                 SourceRect ?? new Rectangle(0, 0, Texture.Width, Texture.Height), // Full texture if SourceRect is null
                 new Rectangle(
                     ownerTransform.Position.X,
                     ownerTransform.Position.Y,
-                    Texture.Width * ownerTransform.Scale.X,
-                    Texture.Height * ownerTransform.Scale.Y),
+                    width,
+                    height),
                 Origin,
                 ownerTransform.Rotation,
                 Tint
@@ -192,7 +205,7 @@ namespace TCEngine.GameObjects
     public abstract class Animator : Component, IUpdatableComponent
     {
         public static List<Animator> allAnimators = new(); // Used to update all animations in the main loop
-
+        public static int ActiveAnimations { get; protected set; } = 0; // The number of currently active animations
         protected float lastUpdateTime; // used to measure how long since the last animation update
         protected float interval; // The time (in seconds) between each frame of the animation (as opposed to updating per frame, which is dependant on FPS)
         protected bool repeat; // Whether or not to repeat the animation when it finishes
@@ -233,6 +246,7 @@ namespace TCEngine.GameObjects
         public virtual void Start()
         {
             Enabled = true;
+            ActiveAnimations++;
             lastUpdateTime = (float)Raylib.GetTime();
             IncrementAnimation();
         }
@@ -252,6 +266,7 @@ namespace TCEngine.GameObjects
         public virtual void Pause()
         {
             Enabled = false;
+            ActiveAnimations--;
         }
         /// <summary>
         /// Stop the animation, remain on the current frame and reset to the start (without changing sprites)
@@ -259,6 +274,7 @@ namespace TCEngine.GameObjects
         public virtual void Stop()
         {
             Enabled = false;
+            ActiveAnimations--;
             Reset();
         }
         /// <summary>
@@ -268,6 +284,8 @@ namespace TCEngine.GameObjects
         /// </summary>
         public virtual void Kill()
         {
+            if (Enabled)
+                Stop();
             allAnimators.Remove(this);
             Owner?.Detach(this);
         }
