@@ -10,7 +10,7 @@ using TCEngine.Components;
 
 namespace TCEngine.Testing
 {
-    public class Player : GameObject
+    internal class Player : GameObject
     {
         static Texture2D spritesheet;
         public Rectangle rect = new(0, 0, 80, 80);
@@ -229,7 +229,7 @@ namespace TCEngine.Testing
             Raylib.SetTextureFilter(spritesheet, TextureFilter.Point);
         }
     }
-    public static class PlayerCaps
+    internal static class PlayerCaps
     {
         public readonly static Capability Walk = new("walk");
         public readonly static Capability Jump = new("jump");

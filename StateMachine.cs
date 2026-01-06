@@ -4,7 +4,7 @@ using System.Text;
 
 namespace TCEngine
 {
-    class StateMachine
+    public class StateMachine
     {
         protected State currentState;
         public State CurrentState

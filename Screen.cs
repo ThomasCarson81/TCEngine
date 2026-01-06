@@ -8,7 +8,7 @@ namespace TCEngine
     /// <summary>
     /// Handles screen initialization, background drawing, resizing, and target FPS management.
     /// </summary>
-    static class Screen
+    public static class Screen
     {
         private static Rectangle bgDestRect;
         private static Rectangle bgSourceRect;

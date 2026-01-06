@@ -9,7 +9,7 @@ using TCEngine.Input;
 
 namespace TCEngine.Testing
 {
-    public class ZeldaGame : Scene
+    internal class ZeldaGame : Scene
     {
         public static Texture2D grass;
 

@@ -9,7 +9,7 @@ namespace TCEngine
     /// <summary>
     /// Utility class for logging debug information and displaying performance metrics.
     /// </summary>
-    internal class Debug
+    public static class Debug
     {
         public static bool DrawGameObjectDebugInfo = false;
         static UI.Label labelFPS = new("FPS: --", (Screen.Width - 120), 5, 100, 50, 20, Color.White, true);

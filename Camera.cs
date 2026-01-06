@@ -8,7 +8,7 @@ namespace TCEngine
     /// <summary>
     /// Handles 2D camera functionality, including position, zoom, rotation, and boundary constraints.
     /// </summary>
-    internal class Camera
+    public class Camera
     {
         private Camera2D camera2D;
         private Vector2 cameraCenter= new(0, 0);
