@@ -48,7 +48,6 @@ namespace TCEngine.Components
         public void Play()
         {
             Enabled = true;
-            Debug.LogInfo($"Playing sound");
             if (!Raylib.IsAudioDeviceReady())
             {
                 Debug.LogWarning("Audio device is not ready. Cannot play sound.");

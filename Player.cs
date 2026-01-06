@@ -127,17 +127,67 @@ namespace TCEngine.Testing
             {
                 yChange += speed;
             }
-            transform.Position += new Vector2(xChange, yChange);
+            Vector2 velocity = new(xChange, yChange);
+            transform.Position += velocity;
             if (walkBinds.IsAllUp()) 
             {
                 stateMachine.CurrentState = idle;
             }
+            PlayWalkAnimation(velocity);
         }
         public void WalkEnter()
         {
             StopAllAnimations();
             walkSource.Play();
-            horizontalAnimator.Start();
+        }
+        public void PlayWalkAnimation(Vector2 direction)
+        {
+            // Determine if the player is moving more horizontally than vertically
+            // Or perfectly diagonally, in which case we prioritize horizontal movement
+            if (Math.Abs(direction.X) >= Math.Abs(direction.Y))
+            {
+                if (direction.X > 0) // Moving right
+                {
+                    //spriteRenderer.FlipX = false; // sprite flipping not implemented yet
+                    if (!horizontalAnimator.Enabled)
+                    {
+                        upAnimator.Stop();
+                        downAnimator.Stop();
+                        horizontalAnimator.Start();
+                    }
+                }
+                else if (direction.X < 0) // Moving left
+                {
+                    //spriteRenderer.FlipX = true; // sprite flipping not implemented yet
+                    if (!horizontalAnimator.Enabled)
+                    {
+                        upAnimator.Stop();
+                        downAnimator.Stop();
+                        horizontalAnimator.Start();
+                    }
+                }
+            }
+            else
+            {
+                if (direction.Y > 0) // Moving down
+                {
+                    if (!downAnimator.Enabled)
+                    {
+                        upAnimator.Stop();
+                        horizontalAnimator.Stop();
+                        downAnimator.Start();
+                    }
+                }
+                else if (direction.Y < 0) // Moving up
+                {
+                    if (!upAnimator.Enabled)
+                    {
+                        downAnimator.Stop();
+                        horizontalAnimator.Stop();
+                        upAnimator.Start();
+                    }
+                }
+            }
         }
         public static void LoadTextures()
         {
