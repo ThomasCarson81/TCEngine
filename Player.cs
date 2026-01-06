@@ -13,7 +13,7 @@ namespace TCEngine.Testing
     public class Player : GameObject
     {
         static Texture2D spritesheet;
-        public Rectangle rect = new(0, 0, 64, 64);
+        public Rectangle rect = new(0, 0, 80, 80);
         public Sound walkSound;
 
         public static State idle = new(PlayerCaps.Walk, PlayerCaps.Crouch, PlayerCaps.Jump, PlayerCaps.Dash);
@@ -79,7 +79,6 @@ namespace TCEngine.Testing
 
             walkSound = Raylib.LoadSound("sounds/03_Step_grass_03.wav");
             walkSource = new AudioSource(this, walkSound, loop: true);
-            
             stateMachine = new StateMachine(initialState);
         }
         public void StopAllAnimations()
@@ -142,13 +141,17 @@ namespace TCEngine.Testing
         }
         public void PlayWalkAnimation(Vector2 direction)
         {
+            // Reset flips
+            spriteRenderer.FlipX = false;
+            spriteRenderer.FlipY = false;
+
             // Determine if the player is moving more horizontally than vertically
             // Or perfectly diagonally, in which case we prioritize horizontal movement
             if (Math.Abs(direction.X) >= Math.Abs(direction.Y))
             {
                 if (direction.X > 0) // Moving right
                 {
-                    //spriteRenderer.FlipX = false; // sprite flipping not implemented yet
+                    spriteRenderer.FlipX = false;
                     if (!horizontalAnimator.Enabled)
                     {
                         upAnimator.Stop();
@@ -158,7 +161,7 @@ namespace TCEngine.Testing
                 }
                 else if (direction.X < 0) // Moving left
                 {
-                    //spriteRenderer.FlipX = true; // sprite flipping not implemented yet
+                    spriteRenderer.FlipX = true;
                     if (!horizontalAnimator.Enabled)
                     {
                         upAnimator.Stop();

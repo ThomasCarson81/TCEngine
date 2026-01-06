@@ -17,8 +17,8 @@ namespace TCEngine.Components
         public Color Tint = Color.White;
         public Vector2 Origin;
         public float Layer;
-        //public bool FlipX = false; // Currently not implemented
-        //public bool FlipY = false; // Currently not implemented
+        public bool FlipX = false; // Currently not implemented
+        public bool FlipY = false; // Currently not implemented
 
         private Transform? ownerTransform;
         /// <summary>
@@ -83,9 +83,18 @@ namespace TCEngine.Components
             }
             float width = (SourceRect?.Width ?? Texture.Width) * ownerTransform.Scale.X;
             float height = (SourceRect?.Height ?? Texture.Height) * ownerTransform.Scale.Y;
+            Rectangle renderSourceRect = SourceRect ?? new Rectangle(0, 0, Texture.Width, Texture.Height); // Full texture if SourceRect is null
+            if (FlipX)
+            {
+                renderSourceRect.Width *= -1;
+            }
+            if (FlipY)
+            {
+                renderSourceRect.Height *= -1;
+            }
             Raylib.DrawTexturePro(
                 Texture,
-                SourceRect ?? new Rectangle(0, 0, Texture.Width, Texture.Height), // Full texture if SourceRect is null
+                renderSourceRect,
                 new Rectangle(
                     ownerTransform.Position.X,
                     ownerTransform.Position.Y,

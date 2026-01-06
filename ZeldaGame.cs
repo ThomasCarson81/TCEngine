@@ -38,7 +38,6 @@ namespace TCEngine.Testing
             Screen.Background = Raylib.LoadTexture("ERN BG.png");
             grass = Raylib.LoadTexture("grass.png");
             Camera.SetBounds(0, 0, 6000, 6000);
-            player = new(Player.idle, new Vector2(1000, 1000), this);
         }
 
         public override void DrawBackground()
