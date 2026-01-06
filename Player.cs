@@ -58,6 +58,12 @@ namespace TCEngine.Testing
             Mode = MultiBindMode.Any
         };
 
+        KeyBind shakeCam = new()
+        {
+            Binds = [KeyboardKey.F],
+            Mode = MultiBindMode.Any
+        };
+
         KeyBindGroup walkBinds = new();
 
         public Player(State initialState, Vector2 position, Scene scene, bool enabled=true, bool visible=true, bool drawDebug=false)
@@ -92,9 +98,24 @@ namespace TCEngine.Testing
             downAnimator.Stop();
             horizontalAnimator.Stop();
         }
+        public void HandleKeyBinds()
+        {
+            if (shakeCam.IsDown())
+            {
+                if (Camera.Active != null && !Camera.Active.Shaking)
+                {
+                    Camera.Active?.Shake(intensity: 10f, infinite: true);
+                }
+            }
+            else if (Camera.Active != null && Camera.Active.Shaking)
+            {
+                Camera.Active?.StopShake();
+            }
+        }
         public override void Update()
         {
             stateMachine.Update();
+            HandleKeyBinds();
         }
         public void IdleUpdate()
         {
@@ -210,10 +231,10 @@ namespace TCEngine.Testing
     }
     public static class PlayerCaps
     {
-        public static Capability Walk = new("walk");
-        public static Capability Jump = new("jump");
-        public static Capability Crouch = new("crouch");
-        public static Capability Sprint = new("sprint");
-        public static Capability Dash = new("dash");
+        public readonly static Capability Walk = new("walk");
+        public readonly static Capability Jump = new("jump");
+        public readonly static Capability Crouch = new("crouch");
+        public readonly static Capability Sprint = new("sprint");
+        public readonly static Capability Dash = new("dash");
     }
 }

@@ -14,6 +14,15 @@ namespace TCEngine
         private Vector2 cameraCenter= new(0, 0);
         private Vector2 targetPosition;
         private int maxDistFromTarget;
+        private Vector2 normalOffset;
+
+        private static Random randomShaker = new Random();
+        public bool Shaking { get; set; } = false;
+        private bool shakeInfinitely = false;
+        private double shakeStartTime = 0;
+        private float shakeDuration = 0;
+        private float shakeIntensity = 0;
+        
         public static int minXBounds = 0;
         public static int maxXBounds = 3000;
         public static int minYBounds = 0;
@@ -100,6 +109,56 @@ namespace TCEngine
             Raylib.EndMode2D();
         }
         /// <summary>
+        /// Starts a camera shake.<br/>
+        /// Uses camera offset for shaking.
+        /// </summary>
+        /// <param name="intensity">The intensity of the camera shake.</param>
+        /// <param name="duration">The duration in seconds for the shake.</param>
+        /// <param name="infinite">Shake infinitely, ignoring <paramref name="duration"/>.
+        ///     <see cref="StopShake()"/> must be called to stop the shaking.
+        /// </param>
+        public void Shake(float intensity=1.0f, float duration=1.0f, bool infinite=false)
+        {
+            if (Shaking)
+            {
+                Debug.LogWarning("Cannot start shake while already shaking.");
+                return;
+            }
+            Shaking = true;
+            shakeIntensity = intensity;
+            shakeDuration = duration;
+            shakeStartTime = Raylib.GetTime();
+            shakeInfinitely = infinite;
+            normalOffset = camera2D.Offset;
+        }
+        /// <summary>
+        /// Forcefully ends the camera shake
+        /// </summary>
+        public void StopShake()
+        {
+            if (!Shaking)
+                return;
+            Shaking = false;
+            camera2D.Offset = normalOffset;
+        }
+        /// <summary>
+        /// Updates the camera shake, adding to the current offset<br/>
+        /// The shake is additive, meaning the shake could theoretically cause the camera to wander infinitely<br/>
+        /// This is subject to change
+        /// </summary>
+        private void ShakeUpdate()
+        {
+            if ((Raylib.GetTime() > shakeStartTime + shakeDuration) && !shakeInfinitely)
+            {
+                Shaking = false;
+                camera2D.Offset = normalOffset;
+                return;
+            }
+            float xShake = shakeIntensity * (float)(-1 + 2 * randomShaker.NextDouble());
+            float yShake = shakeIntensity * (float)(-1 + 2 * randomShaker.NextDouble());
+            camera2D.Offset += new Vector2(xShake, yShake);
+        }
+        /// <summary>
         /// Updates the camera position based on the target position and maximum distance allowed from the target.
         /// </summary>
         /// <param name="newTarget">An updated target position, if required</param>
@@ -125,6 +184,10 @@ namespace TCEngine
             }
             // Ensure to set camera target AFTER target position has been updated to prevent unwanted target movement on screen
             camera2D.Target = cameraCenter; 
+            if (Shaking)
+            {
+                ShakeUpdate();
+            }
         }
     }
 }
