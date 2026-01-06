@@ -28,10 +28,13 @@ namespace TCEngine.Scenes
         /// Registers a new scene with the SceneManager.
         /// </summary>
         /// <param name="scene">The scene to be registered.</param>
-        public static void Register(Scene scene)
+        /// <param name="requestChange">Immediately request a scene change to the scene once registered</param>
+        public static void Register(Scene scene, bool requestChange=false)
         {
             scenes[scene.Name] = scene;
             scene.OnCreate();
+            if (requestChange)
+                RequestChange(scene.Name);
         }
 
         /// <summary>

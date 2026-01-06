@@ -10,20 +10,12 @@ static class Program
     [STAThread]
     public static void Main()
     {
-        Screen.Width = 1600;
-        Screen.Height = 900;
-        Screen.CreateScreen("TCEngine - Raylib C# Game Engine", 70, ConfigFlags.ResizableWindow, true);
+        Screen.CreateScreen("TCEngine - Raylib C# Game Engine", 1600, 900, 70, ConfigFlags.ResizableWindow, true);
         Debug.DrawGameObjectDebugInfo = true;
+
         Scene testGame = new ZeldaGame();
-        SceneManager.Register(testGame);
-        SceneManager.RequestChange(testGame.Name);
-        while (!Raylib.WindowShouldClose())
-        {
-            SceneManager.Update();
-            SceneManager.Draw();
-        }
-        Raylib.CloseWindow();
-        if (Raylib.IsAudioDeviceReady())
-            Raylib.CloseAudioDevice();
+        SceneManager.Register(testGame, true);
+        
+        Game.Run();
     }
 }

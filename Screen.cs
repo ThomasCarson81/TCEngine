@@ -70,8 +70,14 @@ namespace TCEngine
         /// <param name="targetFPS">Optional. The number of Frames Per Second to aim for.</param>
         /// <param name="configFlags">Optional. Any given <see cref="ConfigFlags"/> for the window.</param>
         /// <param name="initAudio">Optional. Whether to initialize the audio device.</param>
-        public static void CreateScreen(string title, int? targetFPS = null, ConfigFlags? configFlags = null, bool initAudio = false)
+        /// <param name="width">The width of the screen. If not provided, <see cref="Width"/> is used.</param>
+        /// <param name="height">The height of the screen. If not provided, <see cref="Height"/> is used.</param>
+        public static void CreateScreen(string title, int? width = null, int? height = null, int? targetFPS = null, ConfigFlags? configFlags = null, bool initAudio = false)
         {
+            if (width.HasValue)
+                Width = width.Value;
+            if (height.HasValue)
+                Height = height.Value;
             if (configFlags.HasValue)
             {
                 Raylib.SetConfigFlags(configFlags.Value);
