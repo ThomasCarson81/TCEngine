@@ -38,6 +38,8 @@ namespace TCEngine.Testing
             Screen.Background = Raylib.LoadTexture("ERN BG.png");
             grass = Raylib.LoadTexture("grass.png");
             Camera.SetBounds(0, 0, 6000, 6000);
+            Camera.Active = camera;
+            player = new(Player.idle, new Vector2(1000, 1000), this, drawDebug: true);
         }
 
         public override void DrawBackground()
@@ -53,6 +55,7 @@ namespace TCEngine.Testing
         }
         public override void DrawDebug()
         {
+            base.DrawDebug();
             Debug.ShowFPS();
             Debug.ShowCurrentAnimations();
         }

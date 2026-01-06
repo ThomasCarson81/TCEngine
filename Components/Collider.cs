@@ -12,14 +12,15 @@ namespace TCEngine.Components
     /// </summary>
     public class Collider : Component, IUpdatableComponent, IDebugDrawableComponent
     {
+        private Rectangle bounds;
         public Rectangle Bounds
         {
             get
             {
                 Vector2 pos = ownerTransform?.Position ?? new Vector2(0, 0);
-                return new Rectangle(pos.X, pos.Y, Bounds.Width, Bounds.Height);
+                return new Rectangle(pos.X, pos.Y, bounds.Width, bounds.Height);
             }
-            private set { Bounds = value; }
+            private set { bounds = value; }
         }
         public int LayerMask;
 
@@ -74,7 +75,18 @@ namespace TCEngine.Components
         /// </summary>
         public void DrawDebug()
         {
-            Raylib.DrawRectangleLines((int)Bounds.X, (int)Bounds.Y, (int)Bounds.Width, (int)Bounds.Height, Color.Red);
+            if (Camera.Active == null)
+            {
+                Debug.LogWarning("No active camera to draw Collider debug info.");
+                return;
+            }
+            Vector2 screenLocation = Camera.Active.WorldToScreenSpace(new Vector2(Bounds.X, Bounds.Y));
+            Rectangle screenRect = new(
+                screenLocation.X,
+                screenLocation.Y,
+                Bounds.Width * Camera.Active.Zoom,
+                Bounds.Height * Camera.Active.Zoom);
+            Raylib.DrawRectangleLinesEx(screenRect, 2, Color.Red);
         }
     }
 }

@@ -153,7 +153,8 @@ namespace TCEngine.Scenes
         public virtual void DrawUI() { }
         /// <summary>
         /// Used to draw debug information for the scene.<br/>
-        /// Rendered in front of all other content.
+        /// Rendered in front of all other content.<br/>
+        /// Drawn in screen space. For world space, please use <see cref="Camera.WorldToScreenSpace(System.Numerics.Vector2)"/>
         /// </summary>
         public virtual void DrawDebug()
         {

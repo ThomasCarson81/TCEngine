@@ -32,6 +32,8 @@ namespace TCEngine.Testing
 
         public AudioSource walkSource;
 
+        public Collider collider;
+
         StateMachine stateMachine;
         private int speed = 5;
 
@@ -79,6 +81,9 @@ namespace TCEngine.Testing
 
             walkSound = Raylib.LoadSound("sounds/03_Step_grass_03.wav");
             walkSource = new AudioSource(this, walkSound, loop: true);
+
+            collider = new Collider(this, rect);
+
             stateMachine = new StateMachine(initialState);
         }
         public void StopAllAnimations()

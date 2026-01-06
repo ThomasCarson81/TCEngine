@@ -19,6 +19,8 @@ namespace TCEngine
         public static int minYBounds = 0;
         public static int maxYBounds = 3000;
 
+        public static Camera? Active { get; set; } = null;
+
         /// <summary>
         /// The maximum distance the camera can be from the target position before it starts to move towards it.
         /// </summary>
@@ -41,6 +43,14 @@ namespace TCEngine
             set => camera2D.Zoom = value;
         }
 
+        public Vector2 ScreenToWorldSpace(Vector2 screenPosition)
+        {
+            return Raylib.GetScreenToWorld2D(screenPosition, camera2D);
+        }
+        public Vector2 WorldToScreenSpace(Vector2 worldPosition)
+        {
+            return Raylib.GetWorldToScreen2D(worldPosition, camera2D);
+        }
         /// <summary>
         /// Creates a new Camera instance with specified parameters.
         /// </summary>
