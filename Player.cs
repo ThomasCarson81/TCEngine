@@ -92,10 +92,6 @@ namespace TCEngine.Testing
         {
             stateMachine.Update();
         }
-        public override void Draw()
-        {
-            //Raylib.DrawTexturePro(spritesheet, sourceRect, rect, new Vector2(0, 0), 0f, Color.White);
-        }
         public void IdleUpdate()
         {
             if (walkBinds.IsAnyDown())

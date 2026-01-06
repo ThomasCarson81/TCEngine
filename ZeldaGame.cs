@@ -37,7 +37,7 @@ namespace TCEngine.Testing
             Screen.BackgroundColor = Color.DarkGray;
             Screen.Background = Raylib.LoadTexture("ERN BG.png");
             grass = Raylib.LoadTexture("grass.png");
-            Camera.SetBounds(0, 0, 3000, 3000);
+            Camera.SetBounds(0, 0, 6000, 6000);
             player = new(Player.idle, new Vector2(1000, 1000), this);
         }
 
@@ -70,7 +70,7 @@ namespace TCEngine.Testing
         public override void Update()
         {
             base.Update();
-            camera.Update(player?.rect.Position);
+            camera.Update(player?.transform.Position);
             HandleDebugBinds();
         }
         static void HandleDebugBinds()

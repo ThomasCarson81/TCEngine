@@ -34,6 +34,7 @@ namespace TCEngine.Components
             lastUpdateTime = (float)Raylib.GetTime();
             index = 0;
             allAnimators.Add(this);
+            Enabled = false; // Animations are not active by default
         }
         /// <summary>
         /// Called when the animator is attached to a GameObject<br/>
@@ -81,6 +82,8 @@ namespace TCEngine.Components
         /// </summary>
         public virtual void Stop()
         {
+            if (!Enabled)
+                return;
             Enabled = false;
             ActiveAnimations--;
             Reset();
