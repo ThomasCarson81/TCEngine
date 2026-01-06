@@ -28,46 +28,23 @@ namespace TCEngine
         }
 
     }
-    public class StateProperties
-    {
-        bool canMove;
-        bool canAttack;
-        bool canJump;
-        bool canFly;
-        bool isInvincible;
-        bool canSwim;
-        bool canClimb;
-        bool canCrouch;
-        bool canDash;
-        bool canSprint;
-
-        public static readonly StateProperties Default = new();
-
-        public StateProperties(bool canMove = true, bool canAttack = true, bool canJump = true,
-            bool canFly = false, bool isInvincible = false, bool canSwim = false,
-            bool canClimb = false, bool canCrouch = false, bool canDash = false,
-            bool canSprint = false)
-        {
-            this.canMove = canMove;
-            this.canAttack = canAttack;
-            this.canJump = canJump;
-            this.canFly = canFly;
-            this.isInvincible = isInvincible;
-            this.canSwim = canSwim;
-            this.canClimb = canClimb;
-            this.canCrouch = canCrouch;
-            this.canDash = canDash;
-            this.canSprint = canSprint;
-        }
-
-    }
     public class State
     {
-        public StateProperties? properties;
+        private readonly HashSet<Capability> allowed = new();
+        public bool this[Capability cap] => Allows(cap);
+
         public event StateEventHandler? OnEnter;
         public event StateEventHandler? OnExit;
         public event StateEventHandler? OnUpdate;
         public delegate void StateEventHandler();
+
+        public State(params Capability[] capabilities)
+        {
+            foreach (var cap in capabilities)
+            {
+                allowed.Add(cap);
+            }
+        }
 
         public void Enter()
         {
@@ -80,6 +57,29 @@ namespace TCEngine
         public void Exit()
         {
             OnExit?.Invoke();
-        }   
+        }
+        public void Allow(Capability cap) => allowed.Add(cap);
+        public void Block(Capability cap) => allowed.Remove(cap);
+
+        public bool Allows(Capability cap) => allowed.Contains(cap);
+    }
+    public readonly struct Capability : IEquatable<Capability>
+    {
+        public string Name { get; }
+
+        public Capability(string name)
+        {
+            Name = name;
+        }
+
+        public bool Equals(Capability other) => Name == other.Name;
+        public override bool Equals(object? obj)
+        {
+            if (obj == null) return false;
+            return obj is Capability capability && Equals(capability);
+        }
+        public override int GetHashCode() => Name.GetHashCode();
+        public override string ToString() => Name;
+
     }
 }

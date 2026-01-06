@@ -16,9 +16,9 @@ namespace TCEngine.Testing
         public Rectangle rect = new(0, 0, 64, 64);
         public Sound walkSound;
 
-        public static State idle = new();
-        public static State walk = new();
-        public static State run = new();
+        public static State idle = new(PlayerCaps.Walk, PlayerCaps.Crouch, PlayerCaps.Jump, PlayerCaps.Dash);
+        public static State walk = new(PlayerCaps.Walk, PlayerCaps.Crouch, PlayerCaps.Jump, PlayerCaps.Dash);
+        public static State sprint = new(PlayerCaps.Walk, PlayerCaps.Crouch, PlayerCaps.Jump, PlayerCaps.Dash);
         
         public Components.Transform transform;
 
@@ -38,22 +38,22 @@ namespace TCEngine.Testing
         KeyBind walkLeft = new()
         {
             Binds = [KeyboardKey.A, KeyboardKey.Left],
-            Mode = Input.MultiBindMode.Any
+            Mode = MultiBindMode.Any
         };
         KeyBind walkRight = new()
         {
             Binds = [KeyboardKey.D, KeyboardKey.Right],
-            Mode = Input.MultiBindMode.Any
+            Mode = MultiBindMode.Any
         };
         KeyBind walkUp = new()
         {
             Binds = [KeyboardKey.W, KeyboardKey.Up],
-            Mode = Input.MultiBindMode.Any
+            Mode = MultiBindMode.Any
         };
         KeyBind walkDown = new()
         {
             Binds = [KeyboardKey.S, KeyboardKey.Down],
-            Mode = Input.MultiBindMode.Any
+            Mode = MultiBindMode.Any
         };
 
         KeyBindGroup walkBinds = new();
@@ -153,5 +153,13 @@ namespace TCEngine.Testing
             Raylib.UnloadImage(spritesheetImg);
             Raylib.SetTextureFilter(spritesheet, TextureFilter.Point);
         }
+    }
+    public static class PlayerCaps
+    {
+        public static Capability Walk = new("walk");
+        public static Capability Jump = new("jump");
+        public static Capability Crouch = new("crouch");
+        public static Capability Sprint = new("sprint");
+        public static Capability Dash = new("dash");
     }
 }
