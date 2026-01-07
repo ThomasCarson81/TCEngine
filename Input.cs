@@ -58,6 +58,10 @@ namespace TCEngine.Input
         {
             return (mode == MultiBindMode.Any) ? IsAnyPressed() : IsAllPressed();
         }
+        /// <summary>
+        /// Checks if every key in <see cref="Binds"/> is currently held down.
+        /// </summary>
+        /// <returns>True if all keys are down, false otherwise.</returns>
         private bool IsAllDown()
         {
             foreach (var key in binds)
@@ -67,6 +71,10 @@ namespace TCEngine.Input
             }
             return true;
         }
+        /// <summary>
+        /// Checks if any key in <see cref="Binds"/> is currently held down.
+        /// </summary>
+        /// <returns>True if any key is down, false otherwise.</returns>
         private bool IsAnyDown()
         {
             foreach (var key in binds)
@@ -76,6 +84,10 @@ namespace TCEngine.Input
             }
             return false;
         }
+        /// <summary>
+        /// Checks if every key in <see cref="Binds"/> has been pressed on this frame.
+        /// </summary>
+        /// <returns>True if all keys were pressed on this frame, false otherwise.</returns>
         private bool IsAllPressed()
         {
             foreach (var key in binds)
@@ -85,6 +97,10 @@ namespace TCEngine.Input
             }
             return true;
         }
+        /// <summary>
+        /// Checks if any key in <see cref="Binds"/> has been pressed on this frame.
+        /// </summary>
+        /// <returns>True if any key was pressed on this frame, false otherwise.</returns>
         private bool IsAnyPressed()
         {
             foreach (var key in binds)
@@ -109,6 +125,10 @@ namespace TCEngine.Input
             get => keyBinds;
             set => keyBinds = value;
         }
+        /// <summary>
+        /// A group of <see cref="KeyBind"/>s that can be acted upon simultaneously.
+        /// </summary>
+        /// <param name="binds">The <see cref="KeyBind"/>s to store in the group.</param>
         public KeyBindGroup(params KeyBind[] binds)
         {
             keyBinds = [.. binds];
@@ -179,6 +199,10 @@ namespace TCEngine.Input
         Any
     }
 
+    /// <summary>
+    /// Represents a mouse binding that can consist of multiple mouse buttons and supports different modes for checking mouse button states.<br/>
+    /// Currently does not support scroll wheel.
+    /// </summary>
     public class MouseBind
     {
         private MultiBindMode mode;
@@ -229,6 +253,10 @@ namespace TCEngine.Input
         {
             return (mode == MultiBindMode.Any) ? IsAnyPressed() : IsAllPressed();
         }
+        /// <summary>
+        /// Checks if every button in <see cref="Binds"/> is currently held down.
+        /// </summary>
+        /// <returns>True if all buttons are down, false otherwise.</returns>
         private bool IsAllDown()
         {
             foreach (var button in binds)
@@ -238,6 +266,10 @@ namespace TCEngine.Input
             }
             return true;
         }
+        /// <summary>
+        /// Checks if any button in <see cref="Binds"/> is currently held down.
+        /// </summary>
+        /// <returns>True if any button is down, false otherwise.</returns>
         private bool IsAnyDown()
         {
             foreach (var button in binds)
@@ -247,6 +279,10 @@ namespace TCEngine.Input
             }
             return false;
         }
+        /// <summary>
+        /// Checks if every button in <see cref="Binds"/> has been pressed on this frame.
+        /// </summary>
+        /// <returns>True if all buttons were pressed on this frame, false otherwise.</returns>
         private bool IsAllPressed()
         {
             foreach (var button in binds)
@@ -256,6 +292,10 @@ namespace TCEngine.Input
             }
             return true;
         }
+        /// <summary>
+        /// Checks if any button in <see cref="Binds"/> has been pressed on this frame.
+        /// </summary>
+        /// <returns>True if any button was pressed on this frame, false otherwise.</returns>
         private bool IsAnyPressed()
         {
             foreach (var button in binds)

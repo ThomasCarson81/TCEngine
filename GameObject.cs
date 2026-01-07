@@ -7,9 +7,13 @@ using TCEngine.Scenes;
 
 namespace TCEngine.GameObjects
 {
+    /// <summary>
+    /// Represents an object in a game.<br/>
+    /// Automatically managed, updated, and rendered by the engine.
+    /// </summary>
     public abstract class GameObject
     {
-        public Scene? owningScene;
+        public Scene? OwningScene { get; private set; }
         private readonly List<Component> components = new();
         public bool Enabled { get; set; } = true;
         public bool Visible { get; set; } = true;
@@ -22,7 +26,7 @@ namespace TCEngine.GameObjects
         /// <param name="scene"></param>
         public GameObject(Scene scene, bool enabled, bool visible, bool drawDebug)
         {
-            owningScene = scene;
+            OwningScene = scene;
             Enabled = enabled;
             Visible = visible;
             DrawDebugInfo = drawDebug;
@@ -35,7 +39,7 @@ namespace TCEngine.GameObjects
         /// </summary>
         public virtual void OnCreate()
         {
-            owningScene?.AddGameObject(this);
+            OwningScene?.AddGameObject(this);
         }
 
         /// <summary>
@@ -44,7 +48,7 @@ namespace TCEngine.GameObjects
         /// </summary>
         public virtual void OnDestroy()
         {
-            owningScene?.RemoveGameObject(this);
+            OwningScene?.RemoveGameObject(this);
         }
 
         /// <summary>
@@ -99,16 +103,30 @@ namespace TCEngine.GameObjects
                 }
             }
         }
-        public T Attach<T>(T component) where T : Component
+        /// <summary>
+        /// Attaches a <see cref="Component"/> to this <see cref="GameObject"/>.
+        /// </summary>
+        /// <typeparam name="T">The type (subclass) of <see cref="Component"/> to attach.</typeparam>
+        /// <param name="component">The <see cref="Component"/> to attach.</param>
+        public void Attach<T>(T component) where T : Component
         {
             components.Add(component);
-            return component;
         }
+        /// <summary>
+        /// Detaches a <see cref="Component"/> from this <see cref="GameObject"/>.
+        /// </summary>
+        /// <param name="component">The <see cref="Component"/> to detach.</param>
         public void Detach(Component component)
         {
             component.Detach();
             components.Remove(component);
         }
+        /// <summary>
+        /// Retrieves a <see cref="Component"/> from the <see cref="GameObject"/>'s attached <see cref="Component"/>s
+        /// </summary>
+        /// <typeparam name="T">The type (subclass) of <see cref="Component"/> to retrieve.</typeparam>
+        /// <param name="logNotFound">Log an error to the console if the <see cref="Component"/> is not found.<br/>Defaults to true.</param>
+        /// <returns>The <see cref="Component"/> found in the <see cref="GameObject"/>, or null if it is not found.</returns>
         public T? GetComponent<T>(bool logNotFound = true) where T : Component
         {
             foreach (Component comp in components)

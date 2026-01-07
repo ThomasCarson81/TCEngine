@@ -37,6 +37,9 @@ namespace TCEngine.Components
             Raylib.SetSoundPitch(Sound, Pitch);
             this.playImmediately = playImmediately;
         }
+        /// <summary>
+        /// Called when the <see cref="AudioSource"/> is attached to a <see cref="GameObject"/>.
+        /// </summary>
         protected override void OnAttach()
         {
             base.OnAttach();
@@ -45,6 +48,9 @@ namespace TCEngine.Components
                 Play();
             }
         }
+        /// <summary>
+        /// Play the audio to the default audio device.
+        /// </summary>
         public void Play()
         {
             Enabled = true;
@@ -55,12 +61,17 @@ namespace TCEngine.Components
             }
             Raylib.PlaySound(Sound);
         }
+        /// <summary>
+        /// Forcefully stops the sound from playing.
+        /// </summary>
         public void Stop()
         {
             Enabled = false;
             Raylib.StopSound(Sound);
         }
-
+        /// <summary>
+        /// Update the AudioSource component to check if looping requires a refresh of the sound
+        /// </summary>
         public void Update()
         {
             if (Enabled && Loop && !Raylib.IsSoundPlaying(Sound))

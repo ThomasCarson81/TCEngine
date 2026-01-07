@@ -11,6 +11,9 @@ namespace TCEngine
     /// </summary>
     public static class Game
     {
+        /// <summary>
+        /// Run the main game loop, and dispose of currently used resources once finished.
+        /// </summary>
         public static void Run()
         {
             while (!Raylib.WindowShouldClose())

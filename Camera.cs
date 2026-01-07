@@ -28,6 +28,10 @@ namespace TCEngine
         public static int minYBounds = 0;
         public static int maxYBounds = 3000;
 
+        /// <summary>
+        /// The <see cref="Camera"/> currently in use by the screen.<br/>
+        /// This is not set by default, please set this to your active camera for the engine to draw certain components properly.
+        /// </summary>
         public static Camera? Active { get; set; } = null;
 
         /// <summary>
@@ -52,10 +56,20 @@ namespace TCEngine
             set => camera2D.Zoom = value;
         }
 
+        /// <summary>
+        /// Converts from Screen Coordinates to World-Space Coordinates
+        /// </summary>
+        /// <param name="screenPosition">The position on the screen to use</param>
+        /// <returns>The corresponding position in World-Space</returns>
         public Vector2 ScreenToWorldSpace(Vector2 screenPosition)
         {
             return Raylib.GetScreenToWorld2D(screenPosition, camera2D);
         }
+        /// <summary>
+        /// Converts from World-Space to Screen Coordinates Coordinates
+        /// </summary>
+        /// <param name="worldPosition">The position on the screen to use</param>
+        /// <returns>The corresponding position in Screen Space</returns>
         public Vector2 WorldToScreenSpace(Vector2 worldPosition)
         {
             return Raylib.GetWorldToScreen2D(worldPosition, camera2D);

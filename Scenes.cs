@@ -88,10 +88,20 @@ namespace TCEngine.Scenes
         }
 
     }
+    /// <summary>
+    /// The context in which a game section runs.<br/>
+    /// This is usually an in-game area, level, or menu.
+    /// </summary>
     public abstract class Scene
     {
+        /// <summary>
+        /// The name of the <see cref="Scene"/>
+        /// </summary>
         public virtual string Name => GetType().Name;
-        public List<GameObject> gameObjects = new();
+        /// <summary>
+        /// The list of <see cref="GameObject"/>s in and managed by this <see cref="Scene"/>.
+        /// </summary>
+        public List<GameObject> GameObjects { get; private set; } = [];
 
         /// <summary>
         /// Called once when the scene is created
@@ -119,7 +129,7 @@ namespace TCEngine.Scenes
         /// <param name="dt"></param>
         public virtual void Update()
         {
-            foreach (var obj in gameObjects)
+            foreach (var obj in GameObjects)
             {
                 if (obj.Enabled)
                 {
@@ -134,13 +144,12 @@ namespace TCEngine.Scenes
         /// Rendered behind all other content
         /// </summary>
         public virtual void DrawBackground() { }
-
         /// <summary>
         /// Used to draw the scene's main content, in world space
         /// </summary>
         public virtual void Draw() 
         { 
-            foreach (var obj in gameObjects)
+            foreach (var obj in GameObjects)
             {
                 if (obj.Visible)
                 {
@@ -163,7 +172,7 @@ namespace TCEngine.Scenes
         {
             if (!Debug.DrawGameObjectDebugInfo)
                 return;
-            foreach (var obj in gameObjects)
+            foreach (var obj in GameObjects)
             {
                 if (obj.DrawDebugInfo)
                 {
@@ -172,13 +181,21 @@ namespace TCEngine.Scenes
                 }
             }
         }
-        
+        /// <summary>
+        /// Adds a <see cref="GameObject"/> to the scene.
+        /// </summary>
+        /// <param name="obj">The <see cref="GameObject"/> to add.</param>
         public virtual void AddGameObject(GameObject obj)
         {
-            gameObjects.Add(obj);
+            GameObjects.Add(obj);
         }
+        /// <summary>
+        /// Removes a <see cref="GameObject"/> from the scene.<br/>
+        /// If <paramref name="obj"/> is not in the scene, an error is logged.
+        /// </summary>
+        /// <param name="obj">The object to remove.</param>
         public virtual void RemoveGameObject(GameObject obj) {
-            if (!gameObjects.Remove(obj))
+            if (!GameObjects.Remove(obj))
             {
                 Debug.LogWarning($"GameObject '{obj}' not found in scene '{Name}'");
             }
