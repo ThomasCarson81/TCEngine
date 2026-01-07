@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using TCEngine.GameObjects;
+using TCEngine.UI;
 
 namespace TCEngine.Scenes
 {
@@ -102,6 +103,10 @@ namespace TCEngine.Scenes
         /// The list of <see cref="GameObject"/>s in and managed by this <see cref="Scene"/>.
         /// </summary>
         public List<GameObject> GameObjects { get; private set; } = [];
+        /// <summary>
+        /// The list of <see cref="UIObject"/>s in and managed by this <see cref="Scene"/>.
+        /// </summary>
+        public List<UIObject> UIObjects { get; private set; } = [];
 
         /// <summary>
         /// Called once when the scene is created
@@ -126,7 +131,6 @@ namespace TCEngine.Scenes
         /// <summary>
         /// The main update loop for the scene, called every frame
         /// </summary>
-        /// <param name="dt"></param>
         public virtual void Update()
         {
             foreach (var obj in GameObjects)
@@ -200,5 +204,26 @@ namespace TCEngine.Scenes
                 Debug.LogWarning($"GameObject '{obj}' not found in scene '{Name}'");
             }
         }
+        /// <summary>
+        /// Adds a <see cref="UIObject"/> to the scene.
+        /// </summary>
+        /// <param name="obj">The <see cref="UIObject"/> to add.</param>
+        public virtual void AddUIObject(UIObject obj)
+        {
+            UIObjects.Add(obj);
+        }
+        /// <summary>
+        /// Removes a <see cref="UIObject"/> from the scene.<br/>
+        /// If <paramref name="obj"/> is not in the scene, an error is logged.
+        /// </summary>
+        /// <param name="obj">The object to remove.</param>
+        public virtual void RemoveUIObject(UIObject obj)
+        {
+            if (!UIObjects.Remove(obj))
+            {
+                Debug.LogWarning($"UIObject '{obj}' not found in scene '{Name}'");
+            }
+        }
+
     }
 }
