@@ -56,8 +56,6 @@ namespace TCEngine.Testing
         public override void DrawDebug()
         {
             base.DrawDebug();
-            Debug.ShowFPS();
-            Debug.ShowCurrentAnimations();
         }
         public void DrawWorld()
         {
