@@ -14,6 +14,7 @@ public abstract class UIElement
     public Color color;
     public bool drawRect;
     public bool rounded;
+    public Font Font {  get; set; }
     
     protected bool isPressed = false;
     protected const float scrollCooldown = 0.01f;
@@ -102,6 +103,10 @@ public abstract class UIElement
         else
             Raylib.DrawRectangleRec(rect, color);
     }
+    public void SetFont(Font font)
+    {
+        Font = font;
+    }
     public void Destroy() => AllElements.Remove(this);
     public delegate void ClickEventHandler(object sender, ClickEventArgs e);
 }
@@ -131,9 +136,17 @@ public class Label : UIElement
         int centerY = (int)(rect.Y + rect.Height / 2);
         int textWidth = Raylib.MeasureText(text, fontSize);
         int textHeight = fontSize; 
+        Vector2 pos = new(
+            centerX - textWidth / 2,
+            centerY - textHeight / 2
+        );
+        // very crude, please update
+        int spacing = 3 * textWidth / text.Length / Raylib.MeasureText("a", fontSize);
         if (textShadow)
-            Raylib.DrawText(text, (int)(centerX - textWidth / 2)+ shadowOffset, (int)(centerY - textHeight / 2)+ shadowOffset, fontSize, Color.Black);
-        Raylib.DrawText(text, (int)(centerX - textWidth / 2), (int)(centerY - textHeight / 2), fontSize, color);
+        {
+            Raylib.DrawTextPro(Font, text, pos + new Vector2(shadowOffset), Vector2.Zero, 0.0f, fontSize, spacing, Color.Black);
+        }
+        Raylib.DrawTextPro(Font, text, pos, Vector2.Zero, 0.0f, fontSize, spacing, color);
     }
 }
 public class Button : UIElement
