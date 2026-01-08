@@ -36,6 +36,7 @@ namespace TCEngine.Testing
 
         readonly StateMachine stateMachine;
         private readonly int speed = 5;
+        private Vector2 walkDelta = Vector2.Zero;
 
         readonly KeyBind walkLeft = new()
         {
@@ -90,7 +91,7 @@ namespace TCEngine.Testing
 
             collider = new Collider(this, rect);
 
-            stateMachine = new StateMachine(initialState);
+            stateMachine = new StateMachine(this, initialState);
         }
         public void StopAllAnimations()
         {
@@ -121,7 +122,7 @@ namespace TCEngine.Testing
         {
             if (walkBinds.IsAnyDown())
             {
-                stateMachine.CurrentState = walk;
+                stateMachine.RequestChange(walk);
             }
         }
         public void IdleEnter()
@@ -152,17 +153,17 @@ namespace TCEngine.Testing
             {
                 yChange += speed;
             }
-            Vector2 velocity = new(xChange, yChange);
-            transform.Position += velocity;
+            walkDelta = new(xChange, yChange);
+            transform.Position += walkDelta;
             if (walkBinds.IsAllUp()) 
             {
-                stateMachine.CurrentState = idle;
+                stateMachine.RequestChange(idle);
             }
-            PlayWalkAnimation(velocity);
         }
         public void WalkEnter()
         {
             StopAllAnimations();
+            PlayWalkAnimation(walkDelta);
             walkSource.Play();
         }
         public void PlayWalkAnimation(Vector2 direction)

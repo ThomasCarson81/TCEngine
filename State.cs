@@ -1,52 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using TCEngine.Components;
 
 namespace TCEngine
 {
-    /// <summary>
-    /// An object for managing the <see cref="State"/> of another object.<br/>
-    /// Only one <see cref="State"/> may be active at any given time.<br/>
-    /// For example, this could be used to manage if a player object is one of many states such as Idle, Walk, Run, Attack, etc.
-    /// </summary>
-    public class StateMachine
-    {
-        /// <summary>
-        /// The currently active <see cref="State"/> of the <see cref="StateMachine"/>.<br/>
-        /// Only one <see cref="State"/> may be active at any given time.
-        /// </summary>
-        protected State currentState;
-        /// <summary>
-        /// The current <see cref="State"/> of this <see cref="StateMachine"/>.<br/>
-        /// When setting, the previous state is exited and the new state is entered.
-        /// </summary>
-        public State CurrentState
-        {
-            get => currentState;
-            set
-            {
-                currentState.Exit();
-                currentState = value;
-                currentState.Enter();
-            }
-        }
-        /// <summary>
-        /// Creates a new <see cref="StateMachine"/>
-        /// </summary>
-        /// <param name="initialState">The inital <see cref="State"/> for the object to be in. For example, Idle.</param>
-        public StateMachine(State initialState)
-        {
-            currentState = initialState;
-            currentState.Enter();
-        }
-        /// <summary>
-        /// Updates the current <see cref="State"/> of the <see cref="StateMachine"/> by calling <see cref="State.Update()"/>
-        /// </summary>
-        public void Update()
-        {
-            currentState.Update();
-        }
-    }
     /// <summary>
     /// A possible state for a <see cref="StateMachine"/>.<br/>
     /// </summary>

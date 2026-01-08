@@ -5,32 +5,42 @@ using System.Text;
 namespace TCEngine.Components
 {
     /// <summary>
-    /// Represents a component that can be updated
+    /// Represents a <see cref="Component"/> that can be updated.
     /// </summary>
     public interface IUpdatableComponent
     {
         /// <summary>
-        /// Called every frame, to update the logic of a component
+        /// Called every frame, to update the logic of a <see cref="Component"/>.
         /// </summary>
         void Update();
     }
     /// <summary>
-    /// Represents a component that can be drawn
+    /// Represents a <see cref="Component"/> that can be updated during the interval between 2 frames.
+    /// </summary>
+    public interface IFrameIntervalUpdatableComponent
+    {
+        /// <summary>
+        /// Called during the interval between each frame, to update the frame-interval logic of a <see cref="Component"/>.
+        /// </summary>
+        void IntervalUpdate();
+    }
+    /// <summary>
+    /// Represents a <see cref="Component"/> that can be drawn to the screen.
     /// </summary>
     public interface IDrawableComponent
     {
         /// <summary>
-        /// Called every frame, to draw component data to the screen
+        /// Called every frame, to draw <see cref="Component"/> data to the screen.
         /// </summary>
         void Draw();
     }
     /// <summary>
-    /// Represents a component that can have debug information drawn
+    /// Represents a <see cref="Component"/> that can have debug information drawn to the screen.
     /// </summary>
     public interface IDebugDrawableComponent
     {
         /// <summary>
-        /// Called every frame, to draw component debug information to the screen
+        /// Called every frame, to draw <see cref="Component"/> debug information to the screen.
         /// </summary>
         void DrawDebug();
     }
