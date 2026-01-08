@@ -10,7 +10,7 @@ namespace TCEngine.Components
     /// Only one <see cref="State"/> may be active at any given time.<br/>
     /// For example, this could be used to manage if a player object is one of many states such as Idle, Walk, Run, Attack, etc.
     /// </summary>
-    public class StateMachine : Component, IFrameIntervalUpdatableComponent
+    public class StateMachine : Component, IUpdatableComponent, IFrameIntervalUpdatableComponent
     {
         /// <summary>
         /// The currently active <see cref="State"/> of the <see cref="StateMachine"/>.<br/>
@@ -66,6 +66,7 @@ namespace TCEngine.Components
                 return;
             CurrentState.Exit();
             CurrentState = nextState;
+            nextState = null;
             CurrentState.Enter();
         }
     }

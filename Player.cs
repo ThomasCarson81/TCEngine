@@ -115,7 +115,6 @@ namespace TCEngine.Testing
         }
         public override void Update()
         {
-            stateMachine.Update();
             HandleKeyBinds();
         }
         public void IdleUpdate()
@@ -159,11 +158,11 @@ namespace TCEngine.Testing
             {
                 stateMachine.RequestChange(idle);
             }
+            PlayWalkAnimation(walkDelta);
         }
         public void WalkEnter()
         {
             StopAllAnimations();
-            PlayWalkAnimation(walkDelta);
             walkSource.Play();
         }
         public void PlayWalkAnimation(Vector2 direction)
