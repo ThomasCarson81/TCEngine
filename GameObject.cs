@@ -71,6 +71,10 @@ namespace TCEngine.GameObjects
         /// </summary>
         public virtual void Update() { }
         /// <summary>
+        /// Called between every frame to update the GameObject's frame-interval logic
+        /// </summary>
+        public virtual void IntervalUpdate() { }
+        /// <summary>
         /// Called every frame to draw the GameObject
         /// </summary>
         public virtual void Draw() { }
@@ -115,6 +119,19 @@ namespace TCEngine.GameObjects
                 if (comp.Enabled && comp is IUpdatableComponent updatableComponent)
                 {
                     updatableComponent.Update();
+                }
+            }
+        }
+        /// <summary>
+        /// Invokes the IntervalUpdate method of all enabled interval updatable components attached to this GameObject
+        /// </summary>
+        public void IntervalUpdateComponents()
+        {
+            foreach (Component comp in components)
+            {
+                if (comp.Enabled && comp is IFrameIntervalUpdatableComponent intervalUpdatableComponent)
+                {
+                    intervalUpdatableComponent.IntervalUpdate();
                 }
             }
         }

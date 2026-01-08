@@ -18,6 +18,7 @@ namespace TCEngine
         {
             while (!Raylib.WindowShouldClose())
             {
+                SceneManager.IntervalUpdate();
                 SceneManager.Update();
                 SceneManager.Draw();
             }

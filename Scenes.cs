@@ -64,7 +64,6 @@ namespace TCEngine.Scenes
 
         /// <summary>
         /// Updates the current scene. If a scene change has been requested, it switches to the new scene first.<br/>
-        /// This handles updating all animations.
         /// </summary>
         public static void Update()
         {
@@ -72,6 +71,14 @@ namespace TCEngine.Scenes
                 SwitchScene();
             currentScene?.Update();
             Screen.HandleResize();
+        }
+        /// <summary>
+        /// Called between frames.<br/>
+        /// Updates all interval updatable objects and components in the scene. 
+        /// </summary>
+        public static void IntervalUpdate()
+        {
+            currentScene?.IntervalUpdate();
         }
 
         /// <summary>
@@ -139,6 +146,20 @@ namespace TCEngine.Scenes
                 {
                     obj.Update();
                     obj.UpdateComponents();
+                }
+            }
+        }
+        /// <summary>
+        /// The main interval update loop for the scene, called between every frame
+        /// </summary>
+        public virtual void IntervalUpdate()
+        {
+            foreach (var obj in GameObjects)
+            {
+                if (obj.Enabled)
+                {
+                    obj.IntervalUpdate();
+                    obj.IntervalUpdateComponents();
                 }
             }
         }
