@@ -175,9 +175,7 @@ namespace TCEngine
             camera2D.Offset = normalOffset;
         }
         /// <summary>
-        /// Updates the camera shake, adding to the current offset<br/>
-        /// The shake is additive, meaning the shake could theoretically cause the camera to wander infinitely<br/>
-        /// This is subject to change
+        /// Updates the camera shake<br/>
         /// </summary>
         private void ShakeUpdate()
         {
@@ -189,6 +187,7 @@ namespace TCEngine
             }
             float xShake = shakeIntensity * (float)(-1 + 2 * randomShaker.NextDouble());
             float yShake = shakeIntensity * (float)(-1 + 2 * randomShaker.NextDouble());
+            camera2D.Offset = normalOffset;
             camera2D.Offset += new Vector2(xShake, yShake);
         }
         /// <summary>
