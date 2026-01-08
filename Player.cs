@@ -34,37 +34,37 @@ namespace TCEngine.Testing
 
         public Collider collider;
 
-        StateMachine stateMachine;
-        private int speed = 5;
+        readonly StateMachine stateMachine;
+        private readonly int speed = 5;
 
-        KeyBind walkLeft = new()
+        readonly KeyBind walkLeft = new()
         {
             Binds = [KeyboardKey.A, KeyboardKey.Left],
             Mode = MultiBindMode.Any
         };
-        KeyBind walkRight = new()
+        readonly KeyBind walkRight = new()
         {
             Binds = [KeyboardKey.D, KeyboardKey.Right],
             Mode = MultiBindMode.Any
         };
-        KeyBind walkUp = new()
+        readonly KeyBind walkUp = new()
         {
             Binds = [KeyboardKey.W, KeyboardKey.Up],
             Mode = MultiBindMode.Any
         };
-        KeyBind walkDown = new()
+        readonly KeyBind walkDown = new()
         {
             Binds = [KeyboardKey.S, KeyboardKey.Down],
             Mode = MultiBindMode.Any
         };
 
-        KeyBind shakeCam = new()
+        readonly KeyBind shakeCam = new()
         {
             Binds = [KeyboardKey.F],
             Mode = MultiBindMode.Any
         };
 
-        KeyBindGroup walkBinds = new();
+        readonly KeyBindGroup walkBinds = new();
 
         public Player(State initialState, Vector2 position, Scene scene, bool enabled=true, bool visible=true, bool drawDebug=false)
             : base(scene, enabled, visible, drawDebug)

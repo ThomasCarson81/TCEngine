@@ -195,7 +195,13 @@ namespace TCEngine.Input
     /// </summary>
     public enum MultiBindMode
     {
+        /// <summary>
+        /// <see cref="MultiBindMode"/> for requiring every element in a bind or bind in a group to return the same value.
+        /// </summary>
         All,
+        /// <summary>
+        /// <see cref="MultiBindMode"/> for requiring any one element in a bind or bind in a group to return true.
+        /// </summary>
         Any
     }
 

@@ -12,7 +12,7 @@ namespace TCEngine.Scenes
     /// </summary>
     public sealed class SceneManager
     {
-        private static readonly Dictionary<string, Scene> scenes = new();
+        private static readonly Dictionary<string, Scene> scenes = [];
         private static Scene? currentScene;
         private static Scene? nextScene;
 

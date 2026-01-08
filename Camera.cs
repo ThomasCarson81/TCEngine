@@ -16,17 +16,33 @@ namespace TCEngine
         private int maxDistFromTarget;
         private Vector2 normalOffset;
 
-        private static Random randomShaker = new Random();
+        private static readonly Random randomShaker = new();
+
+        /// <summary>
+        /// Whether this <see cref="Camera"/> is currently shaking.
+        /// </summary>
         public bool Shaking { get; set; } = false;
         private bool shakeInfinitely = false;
         private double shakeStartTime = 0;
         private float shakeDuration = 0;
         private float shakeIntensity = 0;
         
-        public static int minXBounds = 0;
-        public static int maxXBounds = 3000;
-        public static int minYBounds = 0;
-        public static int maxYBounds = 3000;
+        /// <summary>
+        /// The lowest X position this <see cref="Camera"/> is permitted to occupy.
+        /// </summary>
+        public static int MinXBounds { get; set; } = 0;
+        /// <summary>
+        /// The largest X position this <see cref="Camera"/> is permitted to occupy.
+        /// </summary>
+        public static int MaxXBounds { get; set; } = 3000;
+        /// <summary>
+        /// The lowest Y position this <see cref="Camera"/> is permitted to occupy.
+        /// </summary>
+        public static int MinYBounds { get; set; } = 0;
+        /// <summary>
+        /// The largest Y position this <see cref="Camera"/> is permitted to occupy.
+        /// </summary>
+        public static int MaxYBounds { get; set; } = 3000;
 
         /// <summary>
         /// The <see cref="Camera"/> currently in use by the screen.<br/>
@@ -50,6 +66,9 @@ namespace TCEngine
             get => targetPosition;
             set => targetPosition = value;
         }
+        /// <summary>
+        /// The zoom level of this <see cref="Camera"/>.
+        /// </summary>
         public float Zoom
         {
             get => camera2D.Zoom;
@@ -103,10 +122,10 @@ namespace TCEngine
         /// <param name="maxY">The furthest down the camera may move</param>
         public static void SetBounds(int minX, int minY, int maxX, int maxY)
         {
-            minXBounds = minX;
-            minYBounds = minY;
-            maxXBounds = maxX;
-            maxYBounds = maxY;
+            MinXBounds = minX;
+            MinYBounds = minY;
+            MaxXBounds = maxX;
+            MaxYBounds = maxY;
         }
         /// <summary>
         /// Begins 2D mode for rendering with this camera.
@@ -118,7 +137,7 @@ namespace TCEngine
         /// <summary>
         /// Ends 2D mode for rendering with this camera.
         /// </summary>
-        public void EndMode()
+        public static void EndMode()
         {
             Raylib.EndMode2D();
         }
@@ -187,14 +206,14 @@ namespace TCEngine
                 cameraCenter.X = targetPosition.X + Math.Sign(cameraCenter.X - targetPosition.X) * maxDistFromTarget; // set it MaxDist away from target in same direction
 
                 int halfScreenWidth = Screen.Width / 2; 
-                cameraCenter.X = Raymath.Clamp(cameraCenter.X, minXBounds + halfScreenWidth, maxXBounds - halfScreenWidth);
+                cameraCenter.X = Raymath.Clamp(cameraCenter.X, MinXBounds + halfScreenWidth, MaxXBounds - halfScreenWidth);
             }
             if (Math.Abs(cameraCenter.Y - targetPosition.Y) > maxDistFromTarget) // if camera is too far from target on Y axis
             {
                 cameraCenter.Y = targetPosition.Y + Math.Sign(cameraCenter.Y - targetPosition.Y) * maxDistFromTarget; // set it MaxDist away from target in same direction
 
                 int halfScreenHeight = Screen.Height / 2;
-                cameraCenter.Y = Raymath.Clamp(cameraCenter.Y, minYBounds + halfScreenHeight, maxYBounds - halfScreenHeight);
+                cameraCenter.Y = Raymath.Clamp(cameraCenter.Y, MinYBounds + halfScreenHeight, MaxYBounds - halfScreenHeight);
             }
             // Ensure to set camera target AFTER target position has been updated to prevent unwanted target movement on screen
             camera2D.Target = cameraCenter; 

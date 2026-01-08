@@ -11,6 +11,10 @@ namespace TCEngine
     /// </summary>
     public class StateMachine
     {
+        /// <summary>
+        /// The currently active <see cref="State"/> of the <see cref="StateMachine"/>.<br/>
+        /// Only one <see cref="State"/> may be active at any given time.
+        /// </summary>
         protected State currentState;
         /// <summary>
         /// The current <see cref="State"/> of this <see cref="StateMachine"/>.<br/>
@@ -48,7 +52,12 @@ namespace TCEngine
     /// </summary>
     public class State
     {
-        private readonly HashSet<Capability> allowed = new();
+        private readonly HashSet<Capability> allowed = [];
+        /// <summary>
+        /// Checks the <see cref="State"/>'s capabilities for <paramref name="cap"/>.
+        /// </summary>
+        /// <param name="cap">The <see cref="Capability"/> to check for.</param>
+        /// <returns>True if this <see cref="State"/> is allows <paramref name="cap"/>, false otherwise.</returns>
         public bool this[Capability cap] => Allows(cap);
 
         /// <summary>
@@ -164,6 +173,25 @@ namespace TCEngine
         /// </summary>
         /// <returns><see cref="Name"/> </returns>
         public override string ToString() => Name;
-
+        /// <summary>
+        /// Checks if 2 <see cref="Capability"/> objects are equal to one another by comparing their <see cref="Name"/>s.
+        /// </summary>
+        /// <param name="left">The first <see cref="Capability"/>.</param>
+        /// <param name="right">The first <see cref="Capability"/>.</param>
+        /// <returns>true if they are equal, false otherwise.</returns>
+        public static bool operator ==(Capability left, Capability right)
+        {
+            return left.Equals(right);
+        }
+        /// <summary>
+        /// Checks if 2 <see cref="Capability"/> objects are not equal to one another by comparing their <see cref="Name"/>s.
+        /// </summary>
+        /// <param name="left">The first <see cref="Capability"/>.</param>
+        /// <param name="right">The first <see cref="Capability"/>.</param>
+        /// <returns>true if they are not equal, false otherwise.</returns>
+        public static bool operator !=(Capability left, Capability right)
+        {
+            return !(left == right);
+        }
     }
 }

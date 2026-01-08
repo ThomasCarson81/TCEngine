@@ -11,8 +11,17 @@ namespace TCEngine.Components
     /// </summary>
     public sealed class Transform : Component
     {
+        /// <summary>
+        /// The current position of this object in the world.
+        /// </summary>
         public Vector2 Position { get; set; }
+        /// <summary>
+        /// The clockwise rotation in degrees of this object.
+        /// </summary>
         public float Rotation { get; set; }
+        /// <summary>
+        /// The scale of this object.
+        /// </summary>
         public Vector2 Scale { get; set; }
         /// <summary>
         /// Describes the position, rotation, and scale of a <see cref="GameObject"/><br/>

@@ -12,12 +12,31 @@ namespace TCEngine.Components
     /// </summary>
     public abstract class Animator : Component, IUpdatableComponent
     {
-        public static List<Animator> allAnimators = new(); // Used to update all animations in the main loop
-        public static int ActiveAnimations { get; protected set; } = 0; // The number of currently active animations
-        protected float lastUpdateTime; // used to measure how long since the last animation update
-        protected float interval; // The time (in seconds) between each frame of the animation (as opposed to updating per frame, which is dependant on FPS)
-        protected bool repeat; // Whether or not to repeat the animation when it finishes
-        protected int index = 0; // Controls the current frame of the animation
+        //public static List<Animator> allAnimators = new(); // Used to update all animations in the main loop
+        /// <summary>
+        /// The number of currently active animations in the game.
+        /// </summary>
+        public static int ActiveAnimations { get; protected set; } = 0;
+        /// <summary>
+        /// Used to measure how long it has been since the last animation update
+        /// </summary>
+        protected float lastUpdateTime;
+        /// <summary>
+        /// The time (in seconds) between each frame of the animation<br/>
+        /// (as opposed to updating per frame, which is dependant on FPS)
+        /// </summary>
+        protected float interval;
+        /// <summary>
+        /// Whether or not to repeat the animation when it finishes
+        /// </summary>
+        protected bool repeat;
+        /// <summary>
+        /// Controls the current frame of the animation
+        /// </summary>
+        protected int index = 0;
+        /// <summary>
+        /// The <see cref="SpriteRenderer"/> component used to display the current frame of the animation.
+        /// </summary>
         protected SpriteRenderer? ownerSpriteRenderer;
 
         /// <summary>
@@ -27,13 +46,14 @@ namespace TCEngine.Components
         /// </summary>
         /// <param name="interval">The time (in seconds) between each frame of the animation</param>
         /// <param name="repeat">Whether or not to repeat the animation when it finishes</param>
+        /// <param name="owner">The <see cref="GameObject"/> to be animated.</param>
         protected Animator(float interval, bool repeat, GameObject owner) : base(owner)
         {
             this.interval = interval;
             this.repeat = repeat;
             lastUpdateTime = (float)Raylib.GetTime();
             index = 0;
-            allAnimators.Add(this);
+            //allAnimators.Add(this);
             Enabled = false; // Animations are not active by default
         }
         /// <summary>
@@ -97,12 +117,12 @@ namespace TCEngine.Components
         {
             if (Enabled)
                 Stop();
-            allAnimators.Remove(this);
+            //allAnimators.Remove(this);
             Owner?.Detach(this);
         }
         /// <summary>
         /// Update the animation, causing it to check if an increment is required<br/>
-        /// Only updates if <see cref="Active"/> == true
+        /// Only updates if <see cref="Component.Enabled"/> == true
         /// </summary>
         public virtual void Update()
         {
@@ -115,6 +135,7 @@ namespace TCEngine.Components
                 IncrementAnimation();
             }
         }
+        /// <summary>
         /// Increment the animation to the next keyframe<br/>
         /// This can be done in any way depending on the animation implementation
         /// </summary>

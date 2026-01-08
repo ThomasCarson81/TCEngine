@@ -12,13 +12,31 @@ namespace TCEngine.Components
     /// </summary>
     public sealed class SpriteRenderer : Component, IDrawableComponent
     {
+        /// <summary>
+        /// The sprite rendered to the screen.
+        /// </summary>
         public Texture2D Texture;
+        /// <summary>
+        /// A <see cref="Rectangle"/> used to determine sprite locations and sizes from a spritesheet.
+        /// </summary>
         public Rectangle? SourceRect;
+        /// <summary>
+        /// The tint colour of the rendered <see cref="Texture"/>.
+        /// </summary>
         public Color Tint = Color.White;
+        /// <summary>
+        /// Defines the pivot point for rotations of <see cref="Texture"/>.<br/>
+        /// Rotation is defined using the <see cref="Transform"/> of the owning <see cref="GameObject"/>.
+        /// </summary>
         public Vector2 Origin;
-        public float Layer;
-        public bool FlipX = false; // Currently not implemented
-        public bool FlipY = false; // Currently not implemented
+        /// <summary>
+        /// Whether to draw <see cref="Texture"/> flipped along the X Axis.
+        /// </summary>
+        public bool FlipX = false;
+        /// <summary>
+        /// Whether to draw <see cref="Texture"/> flipped along the Y Axis.
+        /// </summary>
+        public bool FlipY = false;
 
         private Transform? ownerTransform;
         /// <summary>

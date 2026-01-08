@@ -13,17 +13,17 @@ namespace TCEngine.Testing
     {
         public static Texture2D grass;
 
-        static KeyBind toggleFPSTarget = new()
+        static readonly KeyBind toggleFPSTarget = new()
         {
             Binds = [KeyboardKey.I],
             Mode = MultiBindMode.Any
         };
-        static MouseBind zoomIn = new()
+        static readonly MouseBind zoomIn = new()
         {
             Binds = [MouseButton.Extra],
             Mode = MultiBindMode.Any
         };
-        static MouseBind zoomOut = new()
+        static readonly MouseBind zoomOut = new()
         {
             Binds = [MouseButton.Side],
             Mode = MultiBindMode.Any
@@ -51,13 +51,13 @@ namespace TCEngine.Testing
             camera.BeginMode();
             DrawWorld();
             base.Draw();
-            camera.EndMode();
+            Camera.EndMode();
         }
         public override void DrawDebug()
         {
             base.DrawDebug();
         }
-        public void DrawWorld()
+        public static void DrawWorld()
         {
             for (int i = 0; i < grass.Width * 100; i += grass.Width)
             {

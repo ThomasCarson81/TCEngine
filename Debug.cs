@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using TCEngine.Components;
+using TCEngine.GameObjects;
 
 namespace TCEngine
 {
@@ -11,7 +12,10 @@ namespace TCEngine
     /// </summary>
     public static class Debug
     {
-        public static bool DrawGameObjectDebugInfo = false;
+        /// <summary>
+        /// Draw debug information relating to <see cref="GameObject"/>s to the screen.
+        /// </summary>
+        public static bool DrawGameObjectDebugInfo { get; set; } = false;
         //static UI.Label labelFPS = new("FPS: --", (Screen.Width - 120), 5, 100, 50, 20, Color.White, true);
         //static UI.Label labelAnimations = new("Active Animations: --", 70, 5, 100, 50, 20, Color.White, true);
         /// <summary>

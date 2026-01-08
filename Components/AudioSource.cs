@@ -11,11 +11,23 @@ namespace TCEngine.Components
     /// </summary>
     public class AudioSource : Component, IUpdatableComponent
     {
+        /// <summary>
+        /// The <see cref="Raylib_cs.Sound"/> to be played.
+        /// </summary>
         public Sound Sound;
+        /// <summary>
+        /// The volume to play <see cref="Sound"/> at.
+        /// </summary>
         public float Volume { get; set; } = 1.0f;
+        /// <summary>
+        /// The pitch to play <see cref="Sound"/> at.
+        /// </summary>
         public float Pitch { get; set; } = 1.0f;
+        /// <summary>
+        /// Whether to repeat <see cref="Sound"/> upon finishing.
+        /// </summary>
         public bool Loop { get; set; } = false;
-        private bool playImmediately;
+        private readonly bool playImmediately;
 
         /// <summary>
         /// Creates an AudioSource component for playing sounds on a <see cref="GameObject"/><br/>

@@ -13,7 +13,13 @@ namespace TCEngine.Components
     /// </summary>
     public abstract class Component
     {
+        /// <summary>
+        /// Whether this <see cref="Component"/> is to be simulated (updated and drawn) by the game.
+        /// </summary>
         public bool Enabled { get; set; } = true;
+        /// <summary>
+        /// The <see cref="GameObject"/> this <see cref="Component"/> should be attached to.
+        /// </summary>
         public GameObject? Owner { get; private set; }
         /// <summary>
         /// A component that can be attached to a <see cref="GameObject"/><br/>

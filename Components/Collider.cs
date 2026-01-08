@@ -13,6 +13,9 @@ namespace TCEngine.Components
     public class Collider : Component, IUpdatableComponent, IDebugDrawableComponent
     {
         private Rectangle bounds;
+        /// <summary>
+        /// Describes the position and size of the bounding box of this <see cref="Collider"/>.
+        /// </summary>
         public Rectangle Bounds
         {
             get
@@ -22,7 +25,11 @@ namespace TCEngine.Components
             }
             private set { bounds = value; }
         }
-        public int LayerMask;
+        /// <summary>
+        /// Defines the layer in which this <see cref="Collider"/> exists.<br/>
+        /// Used to ignore collisions between objects that should not interact.
+        /// </summary>
+        public int Layer;
 
         private Transform? ownerTransform;
 

@@ -13,17 +13,32 @@ namespace TCEngine.GameObjects
     /// </summary>
     public abstract class GameObject
     {
+        /// <summary>
+        /// The <see cref="Scene"/> that this <see cref="GameObject"/> belongs to.
+        /// </summary>
         public Scene? OwningScene { get; private set; }
-        private readonly List<Component> components = new();
+        private readonly List<Component> components = [];
+        /// <summary>
+        /// Whether this <see cref="GameObject"/> is to be simulated (updated and drawn) by the game.
+        /// </summary>
         public bool Enabled { get; set; } = true;
+        /// <summary>
+        /// Whether this <see cref="GameObject"/> should be drawn to the screen.
+        /// </summary>
         public bool Visible { get; set; } = true;
+        /// <summary>
+        /// Whether to draw debug information from this <see cref="GameObject"/> to the screen.
+        /// </summary>
         public bool DrawDebugInfo { get; set; } = false;
 
         /// <summary>
         /// Instantiate a new GameObject in the specified scene<br/>
         /// Please remember to call base() in any child class constructors
         /// </summary>
-        /// <param name="scene"></param>
+        /// <param name="scene">The <see cref="Scene"/> that this <see cref="GameObject"/> belongs to.</param>
+        /// <param name="enabled">Whether this <see cref="GameObject"/> is to be simulated (updated and drawn) by the game.</param>
+        /// <param name="visible">Whether this <see cref="GameObject"/> should be drawn to the screen.</param>
+        /// <param name="drawDebug">Whether to draw debug information from this <see cref="GameObject"/> to the screen.</param>
         public GameObject(Scene scene, bool enabled, bool visible, bool drawDebug)
         {
             OwningScene = scene;
