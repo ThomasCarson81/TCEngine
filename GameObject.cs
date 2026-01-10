@@ -45,48 +45,83 @@ namespace TCEngine.GameObjects
             Enabled = enabled;
             Visible = visible;
             DrawDebugInfo = drawDebug;
-            OnCreate();
+            Create();
         }
 
         /// <summary>
-        /// Called when the GameObject is created<br/>
-        /// Please remember to call base.OnCreate() in any child class overrides
+        /// Adds the <see cref="GameObject"/> to <see cref="OwningScene"/>.
         /// </summary>
-        public virtual void OnCreate()
+        internal void Create()
         {
             OwningScene?.AddGameObject(this);
+            OnCreate();
         }
+        /// <summary>
+        /// Called when the <see cref="GameObject"/> is created.<br/>
+        /// </summary>
+        public virtual void OnCreate() { }
 
         /// <summary>
-        /// Called when the GameObject is destroyed<br/>
-        /// Please remember to call base.OnDestroy() in any child class overrides
+        /// Removes the <see cref="GameObject"/> from <see cref="OwningScene"/>.
         /// </summary>
-        public virtual void OnDestroy()
+        internal void Destroy()
         {
             OwningScene?.RemoveGameObject(this);
         }
-
         /// <summary>
-        /// Called every frame to update the GameObject's logic
+        /// Called when the <see cref="GameObject"/> is destroyed.<br/>
         /// </summary>
-        public virtual void Update() { }
+        public virtual void OnDestroy() { }
         /// <summary>
-        /// Called between every frame to update the GameObject's frame-interval logic
+        /// Updates the <see cref="GameObject"/>'s logic
         /// </summary>
-        public virtual void IntervalUpdate() { }
+        internal void Update()
+        {
+            OnUpdate();
+        }
         /// <summary>
-        /// Called every frame to draw the GameObject
+        /// Called every frame to update the <see cref="GameObject"/>'s logic
         /// </summary>
-        public virtual void Draw() { }
+        public virtual void OnUpdate() { }
         /// <summary>
-        /// Called every frame to draw debug information for the GameObject<br/>
+        /// Updates the <see cref="GameObject"/>'s frame-interval logic
+        /// </summary>
+        internal void IntervalUpdate()
+        {
+            OnIntervalUpdate();
+        }
+        /// <summary>
+        /// Called between every frame to update the <see cref="GameObject"/>'s frame-interval logic
+        /// </summary>
+        public virtual void OnIntervalUpdate() { }
+        /// <summary>
+        /// Draws the <see cref="GameObject"/>.
+        /// </summary>
+        internal void Draw()
+        {
+            OnDraw();
+        }
+        /// <summary>
+        /// Called every frame to draw the <see cref="GameObject"/>.
+        /// </summary>
+        public virtual void OnDraw() { }
+        /// <summary>
+        /// Draws debug information for the <see cref="GameObject"/><br/>
         /// Can be disabled using <see cref="DrawDebugInfo"/> or using <see cref="Debug.DrawGameObjectDebugInfo"/>
         /// </summary>
-        public virtual void DrawDebug() { }
+        internal void DrawDebug()
+        {
+            OnDrawDebug();
+        }
+        /// <summary>
+        /// Called every frame to draw debug information for the <see cref="GameObject"/><br/>
+        /// Can be disabled using <see cref="DrawDebugInfo"/> or using <see cref="Debug.DrawGameObjectDebugInfo"/>
+        /// </summary>
+        public virtual void OnDrawDebug() { }
         /// <summary>
         /// Invokes the Draw method of all enabled drawable components attached to this GameObject
         /// </summary>
-        public void DrawComponents()
+        internal void DrawComponents()
         {
             foreach (Component comp in components)
             {
@@ -95,11 +130,16 @@ namespace TCEngine.GameObjects
                     drawableComponent.Draw();
                 }
             }
+            OnDrawComponents();
         }
         /// <summary>
-        /// Invokes the DrawDebug method of all enabled debug drawable components attached to this GameObject
+        /// Called after <see cref="DrawComponents"/> is finished.
         /// </summary>
-        public void DrawDebugComponents()
+        public virtual void OnDrawComponents() { }
+        /// <summary>
+        /// Invokes the DrawDebug method of all enabled debug drawable components attached to this <see cref="GameObject"/>.
+        /// </summary>
+        internal void DrawDebugComponents()
         {
             foreach (Component comp in components)
             {
@@ -108,11 +148,16 @@ namespace TCEngine.GameObjects
                     debugDrawableComponent.DrawDebug();
                 }
             }
+            OnDrawDebugComponents();
         }
         /// <summary>
-        /// Invokes the Update method of all enabled updatable components attached to this GameObject
+        /// Called after <see cref="DrawDebugComponents"/> is finished.
         /// </summary>
-        public void UpdateComponents()
+        public virtual void OnDrawDebugComponents() { }
+        /// <summary>
+        /// Invokes the Update method of all enabled updatable components attached to this <see cref="GameObject"/>.
+        /// </summary>
+        internal void UpdateComponents()
         {
             foreach (Component comp in components)
             {
@@ -121,11 +166,16 @@ namespace TCEngine.GameObjects
                     updatableComponent.Update();
                 }
             }
+            OnUpdateComponents();
         }
+        /// <summary>
+        /// Called after <see cref="UpdateComponents"/> is finished.
+        /// </summary>
+        public virtual void OnUpdateComponents() { }
         /// <summary>
         /// Invokes the IntervalUpdate method of all enabled interval updatable components attached to this GameObject
         /// </summary>
-        public void IntervalUpdateComponents()
+        internal void IntervalUpdateComponents()
         {
             foreach (Component comp in components)
             {
@@ -134,25 +184,39 @@ namespace TCEngine.GameObjects
                     intervalUpdatableComponent.IntervalUpdate();
                 }
             }
+            OnIntervalUpdateComponents();
         }
+        /// <summary>
+        /// Called after <see cref="IntervalUpdateComponents"/> is finished.
+        /// </summary>
+        public virtual void OnIntervalUpdateComponents() { }
         /// <summary>
         /// Attaches a <see cref="Component"/> to this <see cref="GameObject"/>.
         /// </summary>
         /// <typeparam name="T">The type (subclass) of <see cref="Component"/> to attach.</typeparam>
         /// <param name="component">The <see cref="Component"/> to attach.</param>
-        public void Attach<T>(T component) where T : Component
+        internal void Attach<T>(T component) where T : Component
         {
             components.Add(component);
+            OnAttach();
         }
+        /// <summary>
+        /// Called after <see cref="Attach{T}(T)"/> is finished.
+        /// </summary>
+        public virtual void OnAttach() { }
         /// <summary>
         /// Detaches a <see cref="Component"/> from this <see cref="GameObject"/>.
         /// </summary>
         /// <param name="component">The <see cref="Component"/> to detach.</param>
-        public void Detach(Component component)
+        internal void Detach(Component component)
         {
-            component.Detach();
             components.Remove(component);
+            OnDetach();
         }
+        /// <summary>
+        /// Called after <see cref="Detach(Component)"/> is finished.
+        /// </summary>
+        public virtual void OnDetach() { }
         /// <summary>
         /// Retrieves a <see cref="Component"/> from the <see cref="GameObject"/>'s attached <see cref="Component"/>s
         /// </summary>

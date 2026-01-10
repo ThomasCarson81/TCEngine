@@ -63,6 +63,10 @@ namespace TCEngine.UI
         /// </summary>
         public Scene? OwningScene { get; private set; }
         /// <summary>
+        /// Whether this <see cref="UIObject"/> is to be simulated (updated and drawn) by the game.
+        /// </summary>
+        public bool Enabled { get; set; } = false;
+        /// <summary>
         /// The <see cref="Font"/> used to render text parts of a <see cref="UIObject"/>
         /// </summary>
         public Font TextFont
@@ -123,7 +127,7 @@ namespace TCEngine.UI
         /// <summary>
         /// Update the <see cref="UIObject"/>, checking for UI Events.
         /// </summary>
-        protected virtual void Update()
+        internal void Update()
         {
             Vector2 mousePos = Raylib.GetMousePosition();
             bool hovered = Raylib.CheckCollisionPointRec(mousePos, rect);
@@ -173,23 +177,43 @@ namespace TCEngine.UI
                     lastScrollTime = (float)Raylib.GetTime();
                 }
             }
+            OnUpdate();
         }
+        /// <summary>
+        /// Called after <see cref="Update"/> checks for UI Events.
+        /// </summary>
+        public virtual void OnUpdate() { }
         /// <summary>
         /// Draws this <see cref="UIObject"/> to the screen by drawing <see cref="rect"/>.<br/>
         /// If <see cref="drawRect"/> is false, nothing happens.
         /// </summary>
-        protected virtual void Draw()
+        internal void Draw()
         {
-            if (!drawRect) return;
-            if (rounded)
-                Raylib.DrawRectangleRounded(rect, .25f, 60, color);
-            else
-                Raylib.DrawRectangleRec(rect, color);
+            if (drawRect)
+            {    
+                if (rounded)
+                    Raylib.DrawRectangleRounded(rect, .25f, 60, color);
+                else
+                    Raylib.DrawRectangleRec(rect, color);
+            }
+            OnDraw();
         }
+        /// <summary>
+        /// Called after <see cref="Draw"/> draws the <see cref="UIObject"/> to the screen.
+        /// Called regardless if <see cref="Draw"/> actually drew anything.
+        /// </summary>
+        public virtual void OnDraw() { }
         /// <summary>
         /// Remove this <see cref="UIObject"/> from its <see cref="Scene"/>.
         /// </summary>
-        public void Destroy() => OwningScene?.RemoveUIObject(this);
+        internal void Destroy()
+        {
+            OwningScene?.RemoveUIObject(this);
+        }
+        /// <summary>
+        /// Called after <see cref="Destroy"/> is finished.
+        /// </summary>
+        public virtual void OnDestroy() { }
     }
 
     /// <summary>
@@ -248,10 +272,8 @@ namespace TCEngine.UI
         /// <summary>
         /// Draws the <see cref="Label"/> to the screen.
         /// </summary>
-        protected override void Draw()
+        public override void OnDraw()
         {
-            // base.Draw() not required as drawRect is always false on labels
-
             if (TextShadow)
                 Raylib.DrawTextPro(TextFont, Text, rect.Position + new Vector2(shadowOffset), Vector2.Zero, 0.0f, FontSize, Spacing, Color.Black);
             Raylib.DrawTextPro(TextFont, Text, rect.Position, Vector2.Zero, 0.0f, FontSize, Spacing, color);
@@ -332,9 +354,8 @@ namespace TCEngine.UI
         /// <summary>
         /// Updates the button, adjusting colour based on highlighting status.
         /// </summary>
-        protected override void Update()
+        public override void OnUpdate()
         {
-            base.Update();
             if (Raylib.GetTime() > lastScrollTime + 5 * scrollCooldown && highlighted)
             {
                 highlighted = false;
@@ -384,7 +405,7 @@ namespace TCEngine.UI
         /// <param name="rounded">Whether to draw the <see cref="TextButton"/> with rounded corners.</param>
         /// <param name="highlightOnClick">Highlight the <see cref="TextButton"/> when it is clicked by the user.</param>
         /// <param name="highlightOnScroll">Highlight the <see cref="TextButton"/> when the user scrolls on it.</param>
-        public TextButton(Scene scene, string text, Vector2 position, Vector2 size, int fontSize, Color textColor, int spacing, bool textShadow, Color bgColor, bool rounded, bool highlightOnClick, bool highlightOnScroll) 
+        public TextButton(Scene scene, string text, Vector2 position, Vector2 size, Color textColor, int fontSize, int spacing, bool textShadow, Color bgColor, bool rounded, bool highlightOnClick, bool highlightOnScroll) 
             : base(scene, position, size, bgColor, rounded, highlightOnClick, highlightOnScroll)
         {
             Text = text;
@@ -397,10 +418,8 @@ namespace TCEngine.UI
         /// <summary>
         /// Draws the <see cref="TextButton"/> to the screen.
         /// </summary>
-        protected override void Draw()
+        public override void OnDraw()
         {
-            base.Draw();
-
             if (TextShadow)
                 Raylib.DrawTextPro(TextFont, Text, rect.Position + new Vector2(shadowOffset), Vector2.Zero, 0.0f, FontSize, Spacing, Color.Black);
             Raylib.DrawTextPro(TextFont, Text, rect.Position, Vector2.Zero, 0.0f, FontSize, Spacing, color);
@@ -439,9 +458,8 @@ namespace TCEngine.UI
         /// Draws the <see cref="IconButton"/> to the screen.<br/>
         /// <see cref="Icon"/> is rendered in the center of the button.
         /// </summary>
-        protected override void Draw()
+        public override void OnDraw()
         {
-            base.Draw();
             Vector2 rectCenter = new(
                 rect.X + rect.Width / 2,
                 rect.Y + rect.Height / 2

@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using TCEngine.GameObjects;
+using TCEngine.Components;
 using TCEngine.UI;
 
 namespace TCEngine.Scenes
@@ -24,7 +25,6 @@ namespace TCEngine.Scenes
         {
             return currentScene;
         }
-
         /// <summary>
         /// Registers a new scene with the SceneManager.
         /// </summary>
@@ -33,11 +33,10 @@ namespace TCEngine.Scenes
         public static void Register(Scene scene, bool requestChange=false)
         {
             scenes[scene.Name] = scene;
-            scene.OnCreate();
+            scene.Create();
             if (requestChange)
                 RequestChange(scene.Name);
         }
-
         /// <summary>
         /// Queues a scene change on the next update cycle to the scene with the specified name.<br/>
         /// If no scene with the given name exists, an error is logged and the scene is not changed.
@@ -50,18 +49,16 @@ namespace TCEngine.Scenes
             else
                 Debug.LogError($"Scene '{name}' not found");
         }
-
         /// <summary>
         /// Transitions to the next scene, calling OnExit on the current scene and OnEnter on the new scene.
         /// </summary>
         private static void SwitchScene()
         {
-            currentScene?.OnExit();
+            currentScene?.Exit();
             currentScene = nextScene;
             nextScene = null;
-            currentScene?.OnEnter();
+            currentScene?.Enter();
         }
-
         /// <summary>
         /// Updates the current scene. If a scene change has been requested, it switches to the new scene first.<br/>
         /// </summary>
@@ -80,7 +77,6 @@ namespace TCEngine.Scenes
         {
             currentScene?.IntervalUpdate();
         }
-
         /// <summary>
         /// Draws the current scene, including background, main content, UI, and debug information.<br/>
         /// SceneManager does NOT handle cameras and world/screen space - this must be handled within the scene's draw methods.
@@ -94,7 +90,6 @@ namespace TCEngine.Scenes
             currentScene?.DrawDebug();
             Raylib.EndDrawing();
         }
-
     }
     /// <summary>
     /// The context in which a game section runs.<br/>
@@ -114,33 +109,51 @@ namespace TCEngine.Scenes
         /// The list of <see cref="UIObject"/>s in and managed by this <see cref="Scene"/>.
         /// </summary>
         public List<UIObject> UIObjects { get; private set; } = [];
+        /// <summary>
+        /// The main <see cref="Camera"/> for the <see cref="Scene"/>.<br/>
+        /// Used to draw in world space.
+        /// </summary>
+        public Camera MainCamera = new(); // not get set so as to be able to access camera properties 
 
+        /// <summary>
+        /// Called to create the <see cref="Scene"/>
+        /// </summary>
+        internal void Create() { }
         /// <summary>
         /// Called once when the scene is created
         /// </summary>
         public virtual void OnCreate() { }
-
+        internal void Enter()
+        {
+            Camera.Active = MainCamera;
+            OnEnter();
+        }
         /// <summary>
         /// Called every time the scene is activated
         /// </summary>
         public virtual void OnEnter() { }
-
+        internal void Exit()
+        {
+            OnExit();
+        }
         /// <summary>
         /// Called every time the scene is deactivated
         /// </summary>
         public virtual void OnExit() { }
-
+        internal void Destroy()
+        {
+            OnDestroy();
+        }
         /// <summary>
         /// Called once when the scene is removed permanently
         /// </summary>
         public virtual void OnDestroy() { }
-
         /// <summary>
         /// The main update loop for the scene, called every frame
         /// </summary>
-        public virtual void Update()
+        internal void Update()
         {
-            foreach (var obj in GameObjects)
+            foreach (GameObject obj in GameObjects)
             {
                 if (obj.Enabled)
                 {
@@ -148,11 +161,17 @@ namespace TCEngine.Scenes
                     obj.UpdateComponents();
                 }
             }
+            MainCamera.Update();
+            OnUpdate();
         }
+        /// <summary>
+        /// Called every frame after the <see cref="Scene"/> updates its <see cref="GameObject"/>s.
+        /// </summary>
+        public virtual void OnUpdate() { }
         /// <summary>
         /// The main interval update loop for the scene, called between every frame
         /// </summary>
-        public virtual void IntervalUpdate()
+        internal void IntervalUpdate()
         {
             foreach (var obj in GameObjects)
             {
@@ -162,19 +181,32 @@ namespace TCEngine.Scenes
                     obj.IntervalUpdateComponents();
                 }
             }
+            OnIntervalUpdate();
         }
-
+        /// <summary>
+        /// Called between every frame after the <see cref="Scene"/> updates its <see cref="Component"/>s' interval logic.
+        /// </summary>
+        public virtual void OnIntervalUpdate() { }
         /// <summary>
         /// Used to draw the scene's background. <br/>
         /// Rendered behind all other content
         /// </summary>
-        public virtual void DrawBackground() { }
+        internal void DrawBackground()
+        {
+            Screen.DrawBackground();
+            OnDrawBackground();
+        }
+        /// <summary>
+        /// Called after <see cref="DrawBackground"/> is finished.
+        /// </summary>
+        public virtual void OnDrawBackground() { }
         /// <summary>
         /// Used to draw the scene's main content, in world space
         /// </summary>
-        public virtual void Draw() 
-        { 
-            foreach (var obj in GameObjects)
+        internal void Draw() 
+        {
+            MainCamera.BeginMode();
+            foreach (GameObject obj in GameObjects)
             {
                 if (obj.Visible)
                 {
@@ -182,18 +214,38 @@ namespace TCEngine.Scenes
                     obj.DrawComponents();
                 }
             }
+            Camera.EndMode();
+            OnDraw();
         }
+        /// <summary>
+        /// Called after <see cref="Draw"/> is finished.
+        /// Used to draw the scene's main content, in world space
+        /// </summary>
+        public virtual void OnDraw() { }
         /// <summary>
         /// Used to draw the scene's UI elements, in screen space.<br/>
         /// Rendered in front of the main content.
         /// </summary>
-        public virtual void DrawUI() { }
+        internal void DrawUI()
+        {
+            foreach (UIObject uiObj in UIObjects)
+            {
+                if (uiObj.Enabled)
+                    uiObj.Draw();
+            }
+            OnDrawUI();
+        }
+        /// <summary>
+        /// Called after <see cref="DrawUI"/> to draw UI elements, in screen space.<br/>
+        /// Rendered in front of the main content.
+        /// </summary>
+        public virtual void OnDrawUI() { }
         /// <summary>
         /// Used to draw debug information for the scene.<br/>
         /// Rendered in front of all other content.<br/>
-        /// Drawn in screen space. For world space, please use <see cref="Camera.WorldToScreenSpace(System.Numerics.Vector2)"/>
+        /// Drawn in screen space.
         /// </summary>
-        public virtual void DrawDebug()
+        internal void DrawDebug()
         {
             if (!Debug.DrawGameObjectDebugInfo)
                 return;
@@ -205,46 +257,72 @@ namespace TCEngine.Scenes
                     obj.DrawDebugComponents();
                 }
             }
+            OnDrawDebug();
         }
+        /// <summary>
+        /// Called after <see cref="DrawDebug"/> to draw debug information for the scene.<br/>
+        /// Rendered in front of all other content.<br/>
+        /// Drawn in screen space. For world space, please use <see cref="Camera.WorldToScreenSpace(System.Numerics.Vector2)"/>
+        /// </summary>
+        public virtual void OnDrawDebug() { }
         /// <summary>
         /// Adds a <see cref="GameObject"/> to the scene.
         /// </summary>
         /// <param name="obj">The <see cref="GameObject"/> to add.</param>
-        public virtual void AddGameObject(GameObject obj)
+        internal void AddGameObject(GameObject obj)
         {
             GameObjects.Add(obj);
+            OnAddGameObject();
         }
+        /// <summary>
+        /// Called after <see cref="AddGameObject(GameObject)"/> is finished.
+        /// </summary>
+        public virtual void OnAddGameObject() { }
         /// <summary>
         /// Removes a <see cref="GameObject"/> from the scene.<br/>
         /// If <paramref name="obj"/> is not in the scene, an error is logged.
         /// </summary>
         /// <param name="obj">The object to remove.</param>
-        public virtual void RemoveGameObject(GameObject obj) {
+        internal void RemoveGameObject(GameObject obj) {
             if (!GameObjects.Remove(obj))
             {
                 Debug.LogWarning($"GameObject '{obj}' not found in scene '{Name}'");
             }
+            OnRemoveGameObject();
         }
+        /// <summary>
+        /// Called after <see cref="RemoveGameObject(GameObject)"/> is finished.
+        /// </summary>
+        public virtual void OnRemoveGameObject() { }
         /// <summary>
         /// Adds a <see cref="UIObject"/> to the scene.
         /// </summary>
         /// <param name="obj">The <see cref="UIObject"/> to add.</param>
-        public virtual void AddUIObject(UIObject obj)
+        internal void AddUIObject(UIObject obj)
         {
             UIObjects.Add(obj);
+            OnAddUIObject();
         }
+        /// <summary>
+        /// Called after <see cref="AddUIObject(UIObject)"/> is finished.
+        /// </summary>
+        public virtual void OnAddUIObject() { }
         /// <summary>
         /// Removes a <see cref="UIObject"/> from the scene.<br/>
         /// If <paramref name="obj"/> is not in the scene, an error is logged.
         /// </summary>
         /// <param name="obj">The object to remove.</param>
-        public virtual void RemoveUIObject(UIObject obj)
+        internal void RemoveUIObject(UIObject obj)
         {
             if (!UIObjects.Remove(obj))
             {
                 Debug.LogWarning($"UIObject '{obj}' not found in scene '{Name}'");
             }
+            OnRemoveUIObject();
         }
-
+        /// <summary>
+        /// Called after <see cref="RemoveUIObject(UIObject)"/> is finished.
+        /// </summary>
+        public virtual void OnRemoveUIObject() { }
     }
 }

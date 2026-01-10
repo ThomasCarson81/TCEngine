@@ -54,7 +54,6 @@ namespace TCEngine.Components
         /// </summary>
         protected override void OnAttach()
         {
-            base.OnAttach();
             if (playImmediately)
             {
                 Play();

@@ -113,7 +113,7 @@ namespace TCEngine.Testing
                 Camera.Active?.StopShake();
             }
         }
-        public override void Update()
+        public override void OnUpdate()
         {
             HandleKeyBinds();
         }

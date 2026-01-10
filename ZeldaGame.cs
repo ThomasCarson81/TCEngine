@@ -29,8 +29,6 @@ namespace TCEngine.Testing
             Mode = MultiBindMode.Any
         };
         private static Player? player;
-        static readonly Camera camera = new();
-
 
         public override void OnEnter()
         {
@@ -38,24 +36,14 @@ namespace TCEngine.Testing
             Screen.Background = Raylib.LoadTexture("ERN BG.png");
             grass = Raylib.LoadTexture("grass.png");
             Camera.SetBounds(0, 0, 6000, 6000);
-            Camera.Active = camera;
             player = new(Player.idle, new Vector2(1000, 1000), this, drawDebug: true);
         }
 
-        public override void DrawBackground()
+        public override void OnDrawBackground()
         {
-            Screen.DrawBackground();
-        }
-        public override void Draw()
-        {
-            camera.BeginMode();
+            MainCamera.BeginMode();
             DrawWorld();
-            base.Draw();
             Camera.EndMode();
-        }
-        public override void DrawDebug()
-        {
-            base.DrawDebug();
         }
         public static void DrawWorld()
         {
@@ -67,13 +55,13 @@ namespace TCEngine.Testing
                 }
             }
         }
-        public override void Update()
+        public override void OnUpdate()
         {
-            base.Update();
-            camera.Update(player?.transform.Position);
+            if (player != null)
+                MainCamera.TargetPosition = player.transform.Position;
             HandleDebugBinds();
         }
-        static void HandleDebugBinds()
+        void HandleDebugBinds()
         {
             if (toggleFPSTarget.IsPressed())
             {
@@ -88,13 +76,13 @@ namespace TCEngine.Testing
             }
             if (zoomIn.IsPressed())
             {
-                camera.Zoom += 0.1f;
+                MainCamera.Zoom += 0.1f;
             }
             if (zoomOut.IsPressed())
             {
-                camera.Zoom -= 0.1f;
+                MainCamera.Zoom -= 0.1f;
             }
-            camera.Zoom = Raymath.Clamp(camera.Zoom, 0.01f, 3.0f);
+            MainCamera.Zoom = Raymath.Clamp(MainCamera.Zoom, 0.01f, 3.0f);
         }
     }
 }

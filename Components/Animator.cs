@@ -12,7 +12,6 @@ namespace TCEngine.Components
     /// </summary>
     public abstract class Animator : Component, IUpdatableComponent
     {
-        //public static List<Animator> allAnimators = new(); // Used to update all animations in the main loop
         /// <summary>
         /// The number of currently active animations in the game.
         /// </summary>
@@ -53,11 +52,10 @@ namespace TCEngine.Components
             this.repeat = repeat;
             lastUpdateTime = (float)Raylib.GetTime();
             index = 0;
-            //allAnimators.Add(this);
             Enabled = false; // Animations are not active by default
         }
         /// <summary>
-        /// Called when the animator is attached to a GameObject<br/>
+        /// Called when the animator is attached to a <see cref="GameObject"/><br/>
         /// </summary>
         protected override void OnAttach()
         {
@@ -70,71 +68,102 @@ namespace TCEngine.Components
         }
 
         /// <summary>
-        /// Start the animation, or resume if it was paused
+        /// Start the animation, or resume if it was paused.
         /// </summary>
-        public virtual void Start()
+        internal void Start()
         {
             Enabled = true;
             ActiveAnimations++;
             lastUpdateTime = (float)Raylib.GetTime();
             IncrementAnimation();
+            OnStart();
         }
+        /// <summary>
+        /// Called after <see cref="Start"/> finishes starting the animation, or resuming if it was paused/
+        /// </summary>
+        public virtual void OnStart() { }
         /// <summary>
         /// Reset the animation to the first frame, as if it had just started<br/>
         /// This does not stop the animation
         /// </summary>
-        public virtual void Reset()
+        internal void Reset()
         {
             index = 0;
             lastUpdateTime = (float)Raylib.GetTime();
+            OnReset();
         }
+        /// <summary>
+        /// Called after <see cref="Reset"/> finishes resetting the animation.
+        /// </summary>
+        public virtual void OnReset() { }
         /// <summary>
         /// Pauses the animation without resetting to the first frame<br/>
         /// Can be resumed using <see cref="Start"/>
         /// </summary>
-        public virtual void Pause()
+        internal void Pause()
         {
             Enabled = false;
             ActiveAnimations--;
+            OnPause();
         }
+        /// <summary>
+        /// Called after <see cref="Pause"/> finishes pausing the animation.
+        /// </summary>
+        public virtual void OnPause() { }
         /// <summary>
         /// Stop the animation, remain on the current frame and reset to the start (without changing sprites)
         /// </summary>
-        public virtual void Stop()
+        internal void Stop()
         {
-            if (!Enabled)
-                return;
-            Enabled = false;
-            ActiveAnimations--;
-            Reset();
+            if (Enabled)
+            {
+
+                Enabled = false;
+                ActiveAnimations--;
+                Reset();
+            }
+            OnStop();
         }
+        /// <summary>
+        /// Called after <see cref="Stop"/> finishes stopping the animation.
+        /// </summary>
+        public virtual void OnStop() { }
         /// <summary>
         /// Destroy the animation<br/>
         /// It will never again be updated<br/>
         /// Do not attempt to use the animation after this has been called
         /// </summary>
-        public virtual void Kill()
+        internal void Destroy()
         {
             if (Enabled)
                 Stop();
-            //allAnimators.Remove(this);
             Owner?.Detach(this);
+            OnDestroy();
         }
+        /// <summary>
+        /// Called after <see cref="Destroy"/> finishes destroying the animation.
+        /// </summary>
+        public virtual void OnDestroy() { }
         /// <summary>
         /// Update the animation, causing it to check if an increment is required<br/>
         /// Only updates if <see cref="Component.Enabled"/> == true
+        /// This method should not be called outside the engine loop.
         /// </summary>
-        public virtual void Update()
+        public void Update()
         {
-            if (!Enabled)
+            if (Enabled)
             {
-                return;
+                if (Raylib.GetTime() >= lastUpdateTime + interval)
+                {
+                    IncrementAnimation();
+                }
             }
-            if (Raylib.GetTime() >= lastUpdateTime + interval)
-            {
-                IncrementAnimation();
-            }
+            OnUpdate();
         }
+        /// <summary>
+        /// Called every frame after <see cref="Update"/> finishes updating the animation.
+        /// </summary>
+        public virtual void OnUpdate() { }
         /// <summary>
         /// Increment the animation to the next keyframe<br/>
         /// This can be done in any way depending on the animation implementation
@@ -213,7 +242,7 @@ namespace TCEngine.Components
         /// <summary>
         /// Start the animation, or resume if it was paused
         /// </summary>
-        public override void Start()
+        public override void OnStart()
         {
             if (ownerSpriteRenderer == null)
             {
@@ -221,7 +250,6 @@ namespace TCEngine.Components
                 return;
             }
             ownerSpriteRenderer.ChangeSprite(spritesheet);
-            base.Start();
         }
         /// <summary>
         /// Increment the animation to the next position in the <see cref="keyFramePositions"/> array
