@@ -36,7 +36,7 @@ namespace TCEngine.UI
         /// <summary>
         /// The <see cref="Font"/> used to render text parts of a <see cref="UIObject"/>
         /// </summary>
-        protected Font font;
+        protected Font font = Raylib.GetFontDefault();
 
         /// <summary>
         /// Whether or not the <see cref="UIObject"/> is being pressed by the user.
@@ -65,7 +65,7 @@ namespace TCEngine.UI
         /// <summary>
         /// Whether this <see cref="UIObject"/> is to be simulated (updated and drawn) by the game.
         /// </summary>
-        public bool Enabled { get; set; } = false;
+        public bool Enabled { get; set; } = true;
         /// <summary>
         /// The <see cref="Font"/> used to render text parts of a <see cref="UIObject"/>
         /// </summary>
@@ -78,7 +78,7 @@ namespace TCEngine.UI
         /// The default <see cref="Font"/> used to render text parts of all <see cref="UIObject"/>s.<br/>
         /// The <see cref="TextFont"/> property can be used to set a <see cref="Font"/> for an individual <see cref="UIObject"/>
         /// </summary>
-        public static Font DefaultFont { get; private set; }
+        public static Font DefaultFont { get; private set; } = Raylib.GetFontDefault();
 
         /// <summary>
         /// Invoked when a mouse button is released after having clicked on this <see cref="UIObject"/>.
@@ -420,9 +420,18 @@ namespace TCEngine.UI
         /// </summary>
         public override void OnDraw()
         {
+            Vector2 rectCenter = new(
+                rect.X + rect.Width / 2,
+                rect.Y + rect.Height / 2
+            );
+            Vector2 textSize = Raylib.MeasureTextEx(TextFont, Text, FontSize, Spacing);
+            Vector2 textPos = new(
+                rectCenter.X - textSize.X / 2,
+                rectCenter.Y - textSize.Y / 2
+            );
             if (TextShadow)
-                Raylib.DrawTextPro(TextFont, Text, rect.Position + new Vector2(shadowOffset), Vector2.Zero, 0.0f, FontSize, Spacing, Color.Black);
-            Raylib.DrawTextPro(TextFont, Text, rect.Position, Vector2.Zero, 0.0f, FontSize, Spacing, color);
+                Raylib.DrawTextPro(TextFont, Text, textPos + new Vector2(shadowOffset), Vector2.Zero, 0.0f, FontSize, Spacing, Color.Black);
+            Raylib.DrawTextPro(TextFont, Text, textPos, Vector2.Zero, 0.0f, FontSize, Spacing, TextColor);
         }
     }
 

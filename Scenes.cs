@@ -67,6 +67,7 @@ namespace TCEngine.Scenes
             if (nextScene != null)
                 SwitchScene();
             currentScene?.Update();
+            currentScene?.UpdateUI();
             Screen.HandleResize();
         }
         /// <summary>
@@ -118,7 +119,10 @@ namespace TCEngine.Scenes
         /// <summary>
         /// Called to create the <see cref="Scene"/>
         /// </summary>
-        internal void Create() { }
+        internal void Create()
+        {
+            OnCreate();
+        }
         /// <summary>
         /// Called once when the scene is created
         /// </summary>
@@ -168,6 +172,24 @@ namespace TCEngine.Scenes
         /// Called every frame after the <see cref="Scene"/> updates its <see cref="GameObject"/>s.
         /// </summary>
         public virtual void OnUpdate() { }
+        /// <summary>
+        /// Called every frame to update <see cref="UIObject"/>s.
+        /// </summary>
+        internal void UpdateUI()
+        {
+            foreach (UIObject uiObj in UIObjects)
+            {
+                if (uiObj.Enabled)
+                {
+                    uiObj.Update();
+                }
+            }
+            OnUpdateUI();
+        }
+        /// <summary>
+        /// Called every frame after <see cref="UpdateUI"/> updates <see cref="UIObject"/>s.
+        /// </summary>
+        public virtual void OnUpdateUI() { }
         /// <summary>
         /// The main interval update loop for the scene, called between every frame
         /// </summary>
