@@ -83,6 +83,9 @@ namespace TCEngine
                 Raylib.SetConfigFlags(configFlags.Value);
             }
             Raylib.InitWindow(Width, Height, title);
+            Image logo = Raylib.LoadImage("assets/branding/logo/LogoSmall.png");
+            Raylib.SetWindowIcon(logo);
+            Raylib.UnloadImage(logo);
             if (targetFPS.HasValue)
             {
                 TargetFPS = targetFPS.Value;

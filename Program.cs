@@ -15,7 +15,6 @@ static class Program
 
         Scene testGame = new ZeldaGame();
         SceneManager.Register(testGame, true);
-        
         Game.Run();
     }
 }
