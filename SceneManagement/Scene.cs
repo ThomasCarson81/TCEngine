@@ -1,3 +1,4 @@
+using TCEngine.Components;
 using TCEngine.GameObjects;
 using TCEngine.UI;
 
@@ -25,7 +26,7 @@ namespace TCEngine.SceneManagement
         /// The main <see cref="Camera"/> for the <see cref="Scene"/>.<br/>
         /// Used to draw in world space.
         /// </summary>
-        public Camera MainCamera = new(); // not get set so as to be able to access camera properties 
+        public Camera MainCamera = new(); // not get set to be able to access camera properties 
 
         /// <summary>
         /// Called to create the <see cref="Scene"/>
