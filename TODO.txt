@@ -1,4 +1,3 @@
-// TODO Add DebugRenderer object to replace broken FPS and Animation displays
 // TODO Add Time class with timers and DeltaTime
 // TODO Add MouseInput struct to unify mouse buttons and scroll up/down
 // TODO Add InputBind class to unify KeyBind and MouseBind
