@@ -249,6 +249,22 @@ namespace TCEngine.UI
         /// The space in pixels between each character of <see cref="Text"/>.
         /// </summary>
         public int Spacing { get; set; }
+        
+        /// <summary>
+        /// The colour that <see cref="Text"/> is to be rendered in.
+        /// </summary>
+        public Color Colour
+        {
+            get
+            {
+                return color;
+            }
+            set
+            {
+                color = value;
+            }
+        }
+
         /// <summary>
         /// Creates a <see cref="Label"/> with the specified parameters.
         /// </summary>

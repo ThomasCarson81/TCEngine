@@ -16,8 +16,6 @@ namespace TCEngine
         /// Draw debug information relating to <see cref="GameObject"/>s to the screen.
         /// </summary>
         public static bool DrawGameObjectDebugInfo { get; set; } = false;
-        //static UI.Label labelFPS = new("FPS: --", (Screen.Width - 120), 5, 100, 50, 20, Color.White, true);
-        //static UI.Label labelAnimations = new("Active Animations: --", 70, 5, 100, 50, 20, Color.White, true);
         /// <summary>
         /// Logs an informational message to the console with a specific format.
         /// </summary>
@@ -58,28 +56,5 @@ namespace TCEngine
             Console.WriteLine($"[SUCCESS] {message}");
             Console.ResetColor();
         }
-        ///// <summary>
-        ///// Displays the current frames per second (FPS) on the screen.<br/>
-        ///// Should be called within the main drawing loop.<br/>
-        ///// Rendered at the top-right corner of the screen.
-        ///// </summary>
-        //public static void ShowFPS()
-        //{
-        //    int fps = Raylib.GetFPS();
-        //    labelFPS.text = $"FPS: {fps}";
-        //    labelFPS.Draw();
-        //}
-        ///// <summary>
-        ///// Displays the number of active animations on the screen.<br/>
-        ///// Should be called within the main drawing loop.<br/>
-        ///// Rendered at the top-left corner of the screen.<br/>
-        ///// </summary>
-        //public static void ShowCurrentAnimations()
-        //{
-        //    Color color = (Animator.ActiveAnimations < 5) ? Color.Green : ((Animator.ActiveAnimations < 10) ? Color.Orange : Color.Red);
-        //    labelAnimations.color = color;
-        //    labelAnimations.text = $"Active Animations: {Animator.ActiveAnimations}";
-        //    labelAnimations.Draw();
-        //}
     }
 }
