@@ -117,5 +117,33 @@ namespace TCEngine
                 Height = Raylib.GetScreenHeight();
             }
         }
+        /// <summary>
+        /// Takes a screenshot and saves it to a file
+        /// </summary>
+        public static void TakeScreenshot()
+        {
+            string time = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"); // use current time for file name
+            string filename = $"{time}.png";
+            if (!Directory.Exists("screenshots")) // ensure screenshot directory exists
+            {
+                Directory.CreateDirectory("screenshots");
+            }
+            int tries = 1;
+            while (File.Exists($"screenshots/{filename}")) // ensure file name is unique using "filename (x).png"
+            {
+                filename = $"{time} ({tries}).png";
+                tries++;
+            }
+            try
+            {
+                // capture current window and move to screenshots directory
+                Raylib.TakeScreenshot(filename);
+                File.Move(filename, $"screenshots/{filename}");
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"Failed to save screenshot: {filename} - {e.Message}");
+            }
+        }
     }
 }
