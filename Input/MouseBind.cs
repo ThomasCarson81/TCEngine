@@ -4,18 +4,18 @@ namespace TCEngine.Input
 {
     /// <summary>
     /// Represents a mouse binding that can consist of multiple mouse buttons and supports different modes for checking mouse button states.<br/>
-    /// Currently does not support scroll wheel.
+    /// Currently, does not support scroll wheel.
     /// </summary>
     public class MouseBind
     {
         private MultiBindMode mode;
-        private List<MouseButton> binds;
+        private List<MouseInput> binds;
 
         /// <summary>
         /// The list of buttons associated with this mouse button binding.<br/>
         /// Buttons can be bound to many MouseBinds.
         /// </summary>
-        public List<MouseButton> Binds
+        public List<MouseInput> Binds
         {
             get => binds;
             set => binds = value;
@@ -35,7 +35,7 @@ namespace TCEngine.Input
         /// Initializes a new instance of the MouseBind class with the specified buttons.
         /// </summary>
         /// <param name="buttons">The buttons used to trigger this MouseBind</param>
-        public MouseBind(params MouseButton[] buttons)
+        public MouseBind(params MouseInput[] buttons)
         {
             binds = [.. buttons];
         }
@@ -62,9 +62,19 @@ namespace TCEngine.Input
         /// <returns>True if all buttons are down, false otherwise.</returns>
         private bool IsAllDown()
         {
-            foreach (var button in binds)
+            foreach (MouseInput button in binds)
             {
-                if (!Raylib.IsMouseButtonDown(button))
+                if ((int)button > 6) // scroll buttons
+                {
+                    float scroll = Raylib.GetMouseWheelMove();
+                    switch (scroll)
+                    {
+                        case <= 0 when button == MouseInput.ScrollUp:
+                        case >= 0 when button == MouseInput.ScrollDown:
+                            return false;
+                    }
+                }
+                if (!Raylib.IsMouseButtonDown((MouseButton)button))
                     return false;
             }
             return true;
@@ -75,9 +85,19 @@ namespace TCEngine.Input
         /// <returns>True if any button is down, false otherwise.</returns>
         private bool IsAnyDown()
         {
-            foreach (var button in binds)
+            foreach (MouseInput button in binds)
             {
-                if (Raylib.IsMouseButtonDown(button))
+                if ((int)button > 6) // scroll buttons
+                {
+                    float scroll = Raylib.GetMouseWheelMove();
+                    switch (scroll)
+                    {
+                        case > 0 when button == MouseInput.ScrollUp:
+                        case < 0 when button == MouseInput.ScrollDown:
+                            return true;
+                    }
+                }
+                if (Raylib.IsMouseButtonDown((MouseButton)button))
                     return true;
             }
             return false;
@@ -88,9 +108,19 @@ namespace TCEngine.Input
         /// <returns>True if all buttons were pressed on this frame, false otherwise.</returns>
         private bool IsAllPressed()
         {
-            foreach (var button in binds)
+            foreach (MouseInput button in binds)
             {
-                if (!Raylib.IsMouseButtonPressed(button))
+                if ((int)button > 6) // scroll buttons
+                {
+                    float scroll = Raylib.GetMouseWheelMove();
+                    switch (scroll)
+                    {
+                        case <= 0 when button == MouseInput.ScrollUp:
+                        case >= 0 when button == MouseInput.ScrollDown:
+                            return false;
+                    }
+                }
+                if (!Raylib.IsMouseButtonPressed((MouseButton)button))
                     return false;
             }
             return true;
@@ -101,12 +131,35 @@ namespace TCEngine.Input
         /// <returns>True if any button was pressed on this frame, false otherwise.</returns>
         private bool IsAnyPressed()
         {
-            foreach (var button in binds)
+            foreach (MouseInput button in binds)
             {
-                if (Raylib.IsMouseButtonPressed(button))
+                if ((int)button > 6) // scroll buttons
+                {
+                    float scroll = Raylib.GetMouseWheelMove();
+                    switch (scroll)
+                    {
+                        case > 0 when button == MouseInput.ScrollUp:
+                        case < 0 when button == MouseInput.ScrollDown:
+                            return true;
+                    }
+                }
+                if (Raylib.IsMouseButtonPressed((MouseButton)button))
                     return true;
             }
             return false;
         }
+    }
+
+    public enum MouseInput
+    {
+        LeftButton = MouseButton.Left,
+        RightButton = MouseButton.Right,
+        MiddleButton = MouseButton.Middle,
+        SideButton = MouseButton.Side,
+        ExtraButton = MouseButton.Extra,
+        ForwardButton =  MouseButton.Forward,
+        BackButton =  MouseButton.Back,
+        ScrollUp = 7,
+        ScrollDown = 8,
     }
 }
