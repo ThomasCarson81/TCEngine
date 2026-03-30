@@ -1,5 +1,4 @@
 // TODO Add Time class with timers and DeltaTime
-// TODO Add InputBind class to unify KeyBind and MouseBind
 // TODO Add a MusicPlayer component for music
 // TODO Consider a way of making persistent GameObjects that carry through scenes
 // TODO Add overlaying scenes
