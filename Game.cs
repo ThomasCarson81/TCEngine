@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using TCEngine.SceneManagement;
+using TCEngine.Timing;
 
 namespace TCEngine
 {
@@ -18,6 +19,7 @@ namespace TCEngine
         {
             while (!Raylib.WindowShouldClose())
             {
+                Time.Update();
                 SceneManager.IntervalUpdate();
                 SceneManager.Update();
                 SceneManager.Draw();
