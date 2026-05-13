@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using TCEngine.SceneManagement;
 using TCEngine.Timing;
+using Timer = TCEngine.Timing.Timer;
 
 namespace TCEngine
 {
@@ -19,8 +20,9 @@ namespace TCEngine
         {
             while (!Raylib.WindowShouldClose())
             {
-                Time.Update();
                 SceneManager.IntervalUpdate();
+                Time.Update();
+                Timer.UpdateAll();
                 SceneManager.Update();
                 SceneManager.Draw();
             }
