@@ -1,4 +1,7 @@
-// TODO Add timers
+// TODO Ensure everything complies with TimeScale:
+	Animations
+	Audio??
+	Camera shake
 // TODO Add a MusicPlayer component for music
 // TODO Consider a way of making persistent GameObjects that carry through scenes
 // TODO Add overlaying scenes

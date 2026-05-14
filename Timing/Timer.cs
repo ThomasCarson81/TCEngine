@@ -72,6 +72,23 @@ namespace TCEngine.Timing
         public void Start()
         {
             Running = true;
+            timeLeft = Duration;
+        }
+
+        /// <summary>
+        /// Stops the timer without changing the time left, allowing it to be resumed later with the <see cref="Resume"/> method.<br/>
+        /// </summary>
+        public void Pause()
+        {
+            Running = false;
+        }
+
+        /// <summary>
+        /// Resumes the timer with the same time left as when it was paused with the <see cref="Pause"/> method.<br/>
+        /// </summary>
+        public void Resume()
+        {
+            Running = true;
         }
 
         /// <summary>
@@ -84,6 +101,15 @@ namespace TCEngine.Timing
             OnFinished?.Invoke();
             if (AutoDisposeOnFinish)
                 Dispose();
+        }
+
+        /// <summary>
+        /// Reset the timer to have its full duration again, without invoking the <see cref="OnFinished"/> event.<br/>
+        /// If the timer is not running, this will not start it, but will simply reset the time left to the full duration.<br/>
+        /// </summary>
+        public void Reset()
+        {
+            timeLeft = Duration;
         }
 
         /// <summary>
