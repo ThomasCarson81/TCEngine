@@ -2,6 +2,8 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using TCEngine.Timing;
+using Timer = TCEngine.Timing.Timer;
 
 namespace TCEngine
 {
@@ -22,10 +24,8 @@ namespace TCEngine
         /// Whether this <see cref="Camera"/> is currently shaking.
         /// </summary>
         public bool Shaking { get; set; } = false;
-        private bool shakeInfinitely = false;
-        private double shakeStartTime = 0;
-        private float shakeDuration = 0;
         private float shakeIntensity = 0;
+        private Timer? shakeTimer;
         
         /// <summary>
         /// The lowest X position this <see cref="Camera"/> is permitted to occupy.
@@ -147,22 +147,25 @@ namespace TCEngine
         /// </summary>
         /// <param name="intensity">The intensity of the camera shake.</param>
         /// <param name="duration">The duration in seconds for the shake.</param>
-        /// <param name="infinite">Shake infinitely, ignoring <paramref name="duration"/>.
-        ///     <see cref="StopShake()"/> must be called to stop the shaking.
-        /// </param>
-        public void Shake(float intensity=1.0f, float duration=1.0f, bool infinite=false)
+        /// <param name="infinite">Shake infinitely, ignoring <paramref name="duration"/>. <see cref="StopShake()"/> must be called to stop the shaking.</param>
+        /// <param name="useUnscaledTime">Whether to use unscaled time for the shake duration. If true, the shake will last for the specified duration in real time, regardless of <see cref="Time.TimeScale"/>.</param>
+        public void Shake(float intensity=1.0f, float duration=1.0f, bool infinite=false, bool useUnscaledTime=false)
         {
             if (Shaking)
             {
                 Debug.LogWarning("Cannot start shake while already shaking.");
                 return;
             }
+            normalOffset = camera2D.Offset;
             Shaking = true;
             shakeIntensity = intensity;
-            shakeDuration = duration;
-            shakeStartTime = Raylib.GetTime();
-            shakeInfinitely = infinite;
-            normalOffset = camera2D.Offset;
+            if (!infinite) // if not shaking infinitely, set up timer to stop shake after duration
+            {
+                shakeTimer?.Dispose();
+                shakeTimer = new Timer(duration, useUnscaledTime);
+                shakeTimer.OnFinished += StopShake;
+                shakeTimer.Start();
+            }
         }
         /// <summary>
         /// Forcefully ends the camera shake
@@ -179,12 +182,6 @@ namespace TCEngine
         /// </summary>
         private void ShakeUpdate()
         {
-            if ((Raylib.GetTime() > shakeStartTime + shakeDuration) && !shakeInfinitely)
-            {
-                Shaking = false;
-                camera2D.Offset = normalOffset;
-                return;
-            }
             float xShake = shakeIntensity * (float)(-1 + 2 * randomShaker.NextDouble());
             float yShake = shakeIntensity * (float)(-1 + 2 * randomShaker.NextDouble());
             camera2D.Offset = normalOffset;

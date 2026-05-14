@@ -4,22 +4,24 @@ using System.Collections.Generic;
 using System.Numerics;
 using System.Text;
 using TCEngine.GameObjects;
+using TCEngine.Timing;
+using Timer = TCEngine.Timing.Timer;
 
 namespace TCEngine.Components
 {
     /// <summary>
     /// The base class from which all type of animator component should inherit
     /// </summary>
-    public abstract class Animator : Component, IUpdatableComponent
+    public abstract class Animator : Component
     {
         /// <summary>
         /// The number of currently active animations in the game.
         /// </summary>
         public static int ActiveAnimations { get; protected set; } = 0;
         /// <summary>
-        /// Used to measure how long it has been since the last animation update
+        /// Whether to use unscaled time, which is unaffected by <see cref="Timing.Time.TimeScale"/>, for this animation.<br/>
         /// </summary>
-        protected float lastUpdateTime;
+        public bool UseUnscaledTime { get; protected set; } = false;
         /// <summary>
         /// The time (in seconds) between each frame of the animation<br/>
         /// (as opposed to updating per frame, which is dependant on FPS)
@@ -37,6 +39,10 @@ namespace TCEngine.Components
         /// The <see cref="SpriteRenderer"/> component used to display the current frame of the animation.
         /// </summary>
         protected SpriteRenderer? ownerSpriteRenderer;
+        /// <summary>
+        /// The <see cref="Timer"/> used to control the timing of the animation frames, based on the specified <see cref="interval"/> and <see cref="UseUnscaledTime"/> settings.
+        /// </summary>
+        protected Timer timer;
 
         /// <summary>
         /// The base class from which all type of animation should inherit<br/>
@@ -46,13 +52,16 @@ namespace TCEngine.Components
         /// <param name="interval">The time (in seconds) between each frame of the animation</param>
         /// <param name="repeat">Whether or not to repeat the animation when it finishes</param>
         /// <param name="owner">The <see cref="GameObject"/> to be animated.</param>
-        protected Animator(float interval, bool repeat, GameObject owner) : base(owner)
+        /// <param name="useUnscaledTime">Whether to use unscaled time for the animation, which is unaffected by <see cref="Time.TimeScale"/>.</param>
+        protected Animator(float interval, bool repeat, GameObject owner, bool useUnscaledTime) : base(owner)
         {
             this.interval = interval;
             this.repeat = repeat;
-            lastUpdateTime = (float)Raylib.GetTime();
             index = 0;
             Enabled = false; // Animations are not active by default
+            UseUnscaledTime = useUnscaledTime;
+            timer = new Timer(this.interval, UseUnscaledTime);
+            timer.OnFinished += IncrementAnimation;
         }
         /// <summary>
         /// Called when the animator is attached to a <see cref="GameObject"/><br/>
@@ -72,10 +81,11 @@ namespace TCEngine.Components
         /// </summary>
         internal void Start()
         {
+            if (Enabled)
+                return; // already started
             Enabled = true;
             ActiveAnimations++;
-            lastUpdateTime = (float)Raylib.GetTime();
-            IncrementAnimation();
+            timer.Start();
             OnStart();
         }
         /// <summary>
@@ -89,7 +99,7 @@ namespace TCEngine.Components
         internal void Reset()
         {
             index = 0;
-            lastUpdateTime = (float)Raylib.GetTime();
+            timer.Start();
             OnReset();
         }
         /// <summary>
@@ -98,11 +108,12 @@ namespace TCEngine.Components
         public virtual void OnReset() { }
         /// <summary>
         /// Pauses the animation without resetting to the first frame<br/>
-        /// Can be resumed using <see cref="Start"/>
+        /// Can be resumed using <see cref="Resume"/>
         /// </summary>
         internal void Pause()
         {
             Enabled = false;
+            timer.Pause();
             ActiveAnimations--;
             OnPause();
         }
@@ -110,6 +121,23 @@ namespace TCEngine.Components
         /// Called after <see cref="Pause"/> finishes pausing the animation.
         /// </summary>
         public virtual void OnPause() { }
+
+        /// <summary>
+        /// Resumes the animation after being paused with the <see cref="Pause"/> method, without resetting to the first frame<br/>
+        /// </summary>
+        internal void Resume()
+        {
+            if (Enabled)
+                return; // already running
+            Enabled = true;
+            timer.Resume();
+            ActiveAnimations++;
+            OnResume();
+        }
+        /// <summary>
+        /// Called after <see cref="Resume"/> finishes resuming the animation.
+        /// </summary>
+        public virtual void OnResume() { }
         /// <summary>
         /// Stop the animation, remain on the current frame and reset to the start (without changing sprites)
         /// </summary>
@@ -145,26 +173,6 @@ namespace TCEngine.Components
         /// </summary>
         public virtual void OnDestroy() { }
         /// <summary>
-        /// Update the animation, causing it to check if an increment is required<br/>
-        /// Only updates if <see cref="Component.Enabled"/> == true
-        /// This method should not be called outside the engine loop.
-        /// </summary>
-        public void Update()
-        {
-            if (Enabled)
-            {
-                if (Raylib.GetTime() >= lastUpdateTime + interval)
-                {
-                    IncrementAnimation();
-                }
-            }
-            OnUpdate();
-        }
-        /// <summary>
-        /// Called every frame after <see cref="Update"/> finishes updating the animation.
-        /// </summary>
-        public virtual void OnUpdate() { }
-        /// <summary>
         /// Increment the animation to the next keyframe<br/>
         /// This can be done in any way depending on the animation implementation
         /// </summary>
@@ -185,7 +193,8 @@ namespace TCEngine.Components
         /// <param name="keyFrames">An array of frames defining the animation</param>
         /// <param name="interval">The time (in seconds) between each frame of the animation</param>
         /// <param name="repeat">Whether or not to repeat the animation when it finishes</param>
-        public KeyFrameAnimator(GameObject owner, Texture2D[] keyFrames, float interval, bool repeat) : base(interval, repeat, owner)
+        /// <param name="useUnscaledTime">Whether to use unscaled time for the animation, which is unaffected by <see cref="Time.TimeScale"/>.</param>
+        public KeyFrameAnimator(GameObject owner, Texture2D[] keyFrames, float interval, bool repeat, bool useUnscaledTime) : base(interval, repeat, owner, useUnscaledTime)
         {
             this.keyFrames = keyFrames;
         }
@@ -213,7 +222,7 @@ namespace TCEngine.Components
                     return;
                 }
             }
-            lastUpdateTime = (float)Raylib.GetTime();
+            timer.Start();
             ownerSpriteRenderer.ChangeSprite(keyFrames[index]);
         }
     }
@@ -234,7 +243,8 @@ namespace TCEngine.Components
         /// <param name="keyFramePositions">The positions on the spritesheet of each frame of the animation</param>
         /// <param name="interval">The time (in seconds) between each frame of the animation</param>
         /// <param name="repeat">Whether or not to repeat the animation when it finishes</param>
-        public SpritesheetAnimator(GameObject owner, Texture2D spritesheet, Vector2[] keyFramePositions, float interval, bool repeat) : base(interval, repeat, owner)
+        /// <param name="useUnscaledTime">Whether to use unscaled time for the animation, which is unaffected by <see cref="Time.TimeScale"/>.</param>
+        public SpritesheetAnimator(GameObject owner, Texture2D spritesheet, Vector2[] keyFramePositions, float interval, bool repeat, bool useUnscaledTime) : base(interval, repeat, owner, useUnscaledTime)
         {
             this.spritesheet = spritesheet;
             this.keyFramePositions = keyFramePositions;
@@ -274,7 +284,7 @@ namespace TCEngine.Components
                     return;
                 }
             }
-            lastUpdateTime = (float)Raylib.GetTime();
+            timer.Start();
             ownerSpriteRenderer.ChangeSpriteLocation(keyFramePositions[index]);
         }
     }
