@@ -3,7 +3,6 @@
 // TODO Consider a way of making persistent GameObjects that carry through scenes
 // TODO Add overlaying scenes
 // TODO Add a physics engine (RigidBody)
-// TODO Add a resource manager that you interact with to load a resource and it adds it to a list of managed resources (AssetGroup class too)
 // TODO Make a universal level editor that has a menu to give IDs textures and save texture packs 
 // TODO Level editor should have a settings menu to edit texture packs, grid size, and world size
 // TODO Add text input UI object

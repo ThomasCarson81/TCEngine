@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.Text;
 using TCEngine.SceneManagement;
 using TCEngine.Timing;
+using TCEngine.Resources;
+
 using Timer = TCEngine.Timing.Timer;
 
 namespace TCEngine
@@ -29,6 +31,16 @@ namespace TCEngine
             Raylib.CloseWindow();
             if (Raylib.IsAudioDeviceReady())
                 Raylib.CloseAudioDevice();
+            UnloadAllResources();
+        }
+
+        /// <summary>
+        /// Unloads all resources managed by the engine, such as textures and sounds.
+        /// </summary>
+        public static void UnloadAllResources()
+        {
+            Textures.UnloadAll();
+            Sounds.UnloadAll();
         }
     }
 }
