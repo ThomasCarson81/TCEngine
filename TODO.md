@@ -14,12 +14,25 @@
 			4. Edit 
 		2. Grid size
 		3. World size
-5. UI Objects
-	1. Text Input
-		1. `AllowNumbers`
-	2. Number Input
-		1. Up/Down buttons
-		2. `AllowDecimal`
-		3. `AllowNegative`
+5. UI System
+	1. UIObject
+	2. Features
+	3. UIObject subclasses
+		1. `Button`
+		2. `TextButton`
+		3. `IconButton`
+		4. `Label`
+		5. `TextInput`
+			1. `Multiline`
+				1. `MaxLines`
+			2. `AllowNumeric`
+			1. `Password`
+				1. `PasswordChar`
+		6. `NumberInput`
+			1. `AllowNegative`
+			2. `AllowDecimal`
+				1. `DecimalPlaces`
+		7. `Slider`
+		8. `Image`
 6. Audio
 	1. Speed adjusts with `TimeScale`
