@@ -41,6 +41,7 @@ namespace TCEngine
         {
             Textures.UnloadAll();
             Sounds.UnloadAll();
+            Fonts.UnloadAll();
         }
     }
 }

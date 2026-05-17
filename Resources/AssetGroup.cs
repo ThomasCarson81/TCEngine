@@ -20,6 +20,11 @@ namespace TCEngine.Resources
         public SoundGroup Sounds { get; private set; }
 
         /// <summary>
+        /// The fonts in the <see cref="AssetGroup"/>
+        /// </summary>
+        public FontGroup Fonts { get; private set; }
+
+        /// <summary>
         /// Creates a new asset group, which can be used to manage multiple resources together.<br/>
         /// Adding resources to a group does not automatically load them, but they will be loaded and unloaded together when the group is loaded or unloaded.<br/>
         /// </summary>
@@ -27,6 +32,7 @@ namespace TCEngine.Resources
         {
             Textures = new TextureGroup();
             Sounds = new SoundGroup();
+            Fonts = new FontGroup();
         }
 
         /// <summary>
@@ -37,6 +43,7 @@ namespace TCEngine.Resources
         {
             Textures.LoadAll();
             Sounds.LoadAll();
+            Fonts.LoadAll();
         }
 
         /// <summary>
@@ -47,6 +54,7 @@ namespace TCEngine.Resources
         {
             Textures.UnloadAll();
             Sounds.UnloadAll();
+            Fonts.UnloadAll();
         }
     }
 }
