@@ -35,10 +35,12 @@ namespace TCEngine.UI
 
         public UIBackground? Background;
         public UIText? Text;
+        public UIOutline? Outline;
 
         public void Draw()
         {
             Background?.Draw(Bounds);
+            Outline?.Draw(Bounds);
             Text?.Draw(Bounds);
         }
     }
