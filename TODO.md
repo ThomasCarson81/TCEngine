@@ -26,8 +26,6 @@
 			1. `Multiline`
 				1. `MaxLines`
 			2. `AllowNumeric`
-			3. `Password`
-				1. `PasswordChar`
 		6. `NumberInput`
 			1. `AllowNegative`
 			2. `AllowDecimal`

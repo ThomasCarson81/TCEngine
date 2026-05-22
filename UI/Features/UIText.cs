@@ -21,6 +21,7 @@ namespace TCEngine.UI.Features
         public int ShadowOffset { get; set; } = 2;
         public Color ShadowColor { get; set; } = Color.Black;
         public bool CenterText { get; set; } = false;
+        public char PasswordChar { get; set; } = '\0';
         public int VisibleCharacters
         {
             get { return visibleCharacters; }
@@ -29,6 +30,7 @@ namespace TCEngine.UI.Features
         public void Draw(Rectangle bounds)
         {
             string text = GetVisibleText(Text);
+            text = GetPasswordText(text, PasswordChar);
             Vector2 textPos = bounds.Position;
             if (CenterText)
                 textPos = CentredTextPosition(bounds, text);
@@ -41,6 +43,12 @@ namespace TCEngine.UI.Features
             if (VisibleCharacters >= text.Length)
                 return text;
             return text[..VisibleCharacters];
+        }
+        private string GetPasswordText(string text, char passwordChar)
+        {
+            if (passwordChar == '\0')
+                return text;
+            return new string(passwordChar, text.Length);
         }
         private Vector2 CentredTextPosition(Rectangle bounds, string text)
         {
