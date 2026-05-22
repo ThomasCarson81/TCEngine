@@ -38,6 +38,7 @@ namespace TCEngine.UI
         public UIOutline? Outline;
         public UIClickable? Clickable;
         public UIScrollable? Scrollable;
+        public UIHoverable? Hoverable;
 
         public void Draw()
         {
@@ -49,6 +50,7 @@ namespace TCEngine.UI
         {
             Clickable?.Update(Bounds);
             Scrollable?.Update(Bounds);
+            Hoverable?.Update(Bounds);
         }
     }
 }

@@ -3,17 +3,15 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Text;
-using TCEngine.UIold;
 
 namespace TCEngine.UI.Features
 {
     public class UIClickable
     {
-
         /// <summary>
         /// Whether or not the <see cref="UIObject"/> is being pressed by the user.
         /// </summary>
-        internal bool IsPressed { get; set; }
+        internal bool IsPressed { get; private set; }
 
         #region Event Handlers
         /// <summary>
