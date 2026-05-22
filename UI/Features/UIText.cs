@@ -11,6 +11,7 @@ namespace TCEngine.UI.Features
 {
     public class UIText
     {
+        private int visibleCharacters = int.MaxValue;
         public string Text { get; set; } = string.Empty;
         public int FontSize { get; set; } = 20;
         public Color Color { get; set; } = Color.DarkGray;
@@ -20,16 +21,28 @@ namespace TCEngine.UI.Features
         public int ShadowOffset { get; set; } = 2;
         public Color ShadowColor { get; set; } = Color.Black;
         public bool CenterText { get; set; } = false;
+        public int VisibleCharacters
+        {
+            get { return visibleCharacters; }
+            set { visibleCharacters = Math.Clamp(value, 0, int.MaxValue); }
+        }
         public void Draw(Rectangle bounds)
         {
+            string text = GetVisibleText(Text);
             Vector2 textPos = bounds.Position;
             if (CenterText)
-                textPos = CentredTextPosition(bounds);
+                textPos = CentredTextPosition(bounds, text);
             if (TextShadow)
-                Raylib.DrawTextPro(Font, Text, textPos + new Vector2(ShadowOffset), Vector2.Zero, 0.0f, FontSize, Spacing, ShadowColor);
-            Raylib.DrawTextPro(Font, Text, textPos, Vector2.Zero, 0.0f, FontSize, Spacing, Color);
+                Raylib.DrawTextPro(Font, text, textPos + new Vector2(ShadowOffset), Vector2.Zero, 0.0f, FontSize, Spacing, ShadowColor);
+            Raylib.DrawTextPro(Font, text, textPos, Vector2.Zero, 0.0f, FontSize, Spacing, Color);
         }
-        private Vector2 CentredTextPosition(Rectangle bounds)
+        private string GetVisibleText(string text)
+        {
+            if (VisibleCharacters >= text.Length)
+                return text;
+            return text[..VisibleCharacters];
+        }
+        private Vector2 CentredTextPosition(Rectangle bounds, string text)
         {
             Vector2 boundsCenter = new(
                     bounds.X + bounds.Width / 2,
