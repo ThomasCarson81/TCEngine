@@ -28,7 +28,6 @@
 			2. `AllowNumeric`
 			3. `Password`
 				1. `PasswordChar`
-			4. `VisibleCharacters`
 		6. `NumberInput`
 			1. `AllowNegative`
 			2. `AllowDecimal`

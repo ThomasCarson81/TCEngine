@@ -36,12 +36,19 @@ namespace TCEngine.UI
         public UIBackground? Background;
         public UIText? Text;
         public UIOutline? Outline;
+        public UIClickable? Clickable;
+        public UIScrollable? Scrollable;
 
         public void Draw()
         {
             Background?.Draw(Bounds);
             Outline?.Draw(Bounds);
             Text?.Draw(Bounds);
+        }
+        public void Update()
+        {
+            Clickable?.Update(Bounds);
+            Scrollable?.Update(Bounds);
         }
     }
 }
