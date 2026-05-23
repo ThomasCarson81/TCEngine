@@ -42,7 +42,7 @@ namespace TCEngine.UI.Presets
                 return;
             }
             GetInput();
-            Text?.Text = Value;
+            Text.Text = Value;
         }
         private void GetInput()
         {
@@ -93,7 +93,10 @@ namespace TCEngine.UI.Presets
         {
             if (Text == null || !showCursor)
                 return;
-            Vector2 textSize = Raylib.MeasureTextEx(Text.Font, Value[..CursorPosition], Text.FontSize, Text.Spacing);
+            string text = Text.Text[..CursorPosition];
+            if (Text.PasswordChar != '\0') 
+                text = new string(Text.PasswordChar, text.Length);
+            Vector2 textSize = Raylib.MeasureTextEx(Text.Font, text, Text.FontSize, Text.Spacing);
             Rectangle bounds = Bounds;
             if (Text.CenterText) // account for centered text
                 bounds.X += (Bounds.Width - textSize.X) / 2;
