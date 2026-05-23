@@ -39,6 +39,7 @@ namespace TCEngine.UI
         public UIClickable? Clickable;
         public UIScrollable? Scrollable;
         public UIHoverable? Hoverable;
+        public UIFocusable? Focusable;
 
         public void Draw()
         {
