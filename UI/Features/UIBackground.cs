@@ -12,15 +12,15 @@ namespace TCEngine.UI.Features
 
         private const int CORNER_SEGMENTS = 8;
 
-        public void Draw(Rectangle bounds)
+        public void Draw(Rectangle bounds, Color color)
         {
             if (CornerRadius <= 0)
             {
-                Raylib.DrawRectangleRec(bounds, Color);
+                Raylib.DrawRectangleRec(bounds, color);
             }
             else
             {
-                Raylib.DrawRectangleRounded(bounds, CornerRadius, CORNER_SEGMENTS, Color);
+                Raylib.DrawRectangleRounded(bounds, CornerRadius, CORNER_SEGMENTS, color);
             }
         }
     }

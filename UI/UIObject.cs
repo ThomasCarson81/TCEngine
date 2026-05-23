@@ -42,7 +42,7 @@ namespace TCEngine.UI
 
         public void Draw()
         {
-            Background?.Draw(Bounds);
+            Background?.Draw(Bounds, GetBackgroundColor(Background.Color));
             Outline?.Draw(Bounds);
             Text?.Draw(Bounds);
         }
@@ -51,6 +51,23 @@ namespace TCEngine.UI
             Clickable?.Update(Bounds);
             Scrollable?.Update(Bounds);
             Hoverable?.Update(Bounds);
+        }
+        private Color GetBackgroundColor(Color baseColor)
+        {
+            if (Clickable != null && Clickable.IsPressed)
+                return ColorLerp(baseColor, Color.White, 0.1f);
+            if (Hoverable != null && Hoverable.IsHovered)
+                return ColorLerp(baseColor, Color.White, 0.05f);
+            else
+                return baseColor;
+        }
+        private static Color ColorLerp(Color baseColor, Color target, float t)
+        {
+            byte r = (byte)(baseColor.R + (target.R - baseColor.R) * t);
+            byte g = (byte)(baseColor.G + (target.G - baseColor.G) * t);
+            byte b = (byte)(baseColor.B + (target.B - baseColor.B) * t);
+            byte a = (byte)(baseColor.A + (target.A - baseColor.A) * t);
+            return new Color(r, g, b, a);
         }
     }
 }
