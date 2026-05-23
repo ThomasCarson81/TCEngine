@@ -93,14 +93,16 @@ namespace TCEngine.UI.Presets
         {
             if (Text == null || !showCursor)
                 return;
-            string text = Text.Text[..CursorPosition];
+            string text = Text.Text;
             if (Text.PasswordChar != '\0') 
                 text = new string(Text.PasswordChar, text.Length);
-            Vector2 textSize = Raylib.MeasureTextEx(Text.Font, text, Text.FontSize, Text.Spacing);
+            Vector2 fullTextSize = Raylib.MeasureTextEx(Text.Font, text, Text.FontSize, Text.Spacing);
+            Vector2 preCursorTextSize = Raylib.MeasureTextEx(Text.Font, text[..CursorPosition], Text.FontSize, Text.Spacing);
+
             Rectangle bounds = Bounds;
             if (Text.CenterText) // account for centered text
-                bounds.X += (Bounds.Width - textSize.X) / 2;
-            Rectangle cursorRect = new(bounds.X + textSize.X, bounds.Y + 5, 2, bounds.Height - 10);
+                bounds.X += (Bounds.Width - fullTextSize.X) / 2;
+            Rectangle cursorRect = new(bounds.X + preCursorTextSize.X, bounds.Y + 5, 2, bounds.Height - 10);
             cursorRect.X += 1; // Add a small padding to prevent cursor from overlapping text
             Raylib.DrawRectangleRec(cursorRect, Color.Black);
         }
