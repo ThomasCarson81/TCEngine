@@ -18,7 +18,6 @@
     1. UIObject
     2. Features
         1. Icon/Image
-        2. Hoverable
     3. UIObject subclasses
         1. `TextInput`
             1. `Multiline`

@@ -21,9 +21,9 @@ namespace TCEngine.UI.Features
             IsHovered = Raylib.CheckCollisionPointRec(mousePos, bounds);
 
             if (!wasHovered && IsHovered)
-                HoverEnter.Invoke(this, EventArgs.Empty);
+                HoverEnter?.Invoke(this, EventArgs.Empty);
             else if (wasHovered && !IsHovered)
-                HoverExit.Invoke(this, EventArgs.Empty);
+                HoverExit?.Invoke(this, EventArgs.Empty);
         }
     }
 }
