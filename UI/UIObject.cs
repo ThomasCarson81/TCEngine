@@ -41,13 +41,13 @@ namespace TCEngine.UI
         public UIHoverable? Hoverable;
         public UIFocusable? Focusable;
 
-        public void Draw()
+        public virtual void Draw()
         {
             Background?.Draw(Bounds, GetBackgroundColor(Background.Color));
             Outline?.Draw(Bounds);
             Text?.Draw(Bounds);
         }
-        public void Update()
+        public virtual void Update()
         {
             Clickable?.Update(Bounds);
             Scrollable?.Update(Bounds);

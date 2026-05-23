@@ -56,7 +56,7 @@ namespace TCEngine.UI.Features
                     bounds.X + bounds.Width / 2,
                     bounds.Y + bounds.Height / 2
                 );
-            Vector2 textSize = Raylib.MeasureTextEx(Font, Text, FontSize, Spacing);
+            Vector2 textSize = Raylib.MeasureTextEx(Font, text, FontSize, Spacing);
             return new(
                 boundsCenter.X - textSize.X / 2,
                 boundsCenter.Y - textSize.Y / 2
