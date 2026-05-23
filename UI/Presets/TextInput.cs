@@ -20,6 +20,7 @@ namespace TCEngine.UI.Presets
         }
         public int CursorPosition { get; set; } = 0;
         public int MaxLength { get; set; } = 100;
+        public List<char> AllowedCharacters { get; set; } = []; // Empty list means all characters are allowed, does not account for capitals
         public TextInput() : base()
         {
             Background = new UIBackground();
@@ -78,8 +79,12 @@ namespace TCEngine.UI.Presets
                 else if (Value.Length < MaxLength && keyCode >= 32 && keyCode <= 126)
                 {
                     keyCode = Raylib.GetCharPressed();
-                    Value = Value.Insert(CursorPosition, ((char)keyCode).ToString());
-                    CursorPosition++;
+                    char character = (char)keyCode;
+                    if (AllowedCharacters.Count == 0 || AllowedCharacters.Contains(character))
+                    {
+                        Value = Value.Insert(CursorPosition, character.ToString());
+                        CursorPosition++;
+                    }
                 }
                 keyCode = Raylib.GetKeyPressed();
             }

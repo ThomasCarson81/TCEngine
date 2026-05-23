@@ -22,7 +22,6 @@
         1. `TextInput`
             1. `Multiline`
                 1. `MaxLines`
-            2. `AllowedCharacters`
         2. `NumberInput`
             1. `AllowNegative`
             2. `AllowDecimal`
