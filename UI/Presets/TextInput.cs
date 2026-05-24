@@ -11,7 +11,7 @@ namespace TCEngine.UI.Presets
 {
     public class TextInput : UIObject
     {
-        private Timer cursorBlinker = new(0.5f, true);
+        private readonly Timer cursorBlinker = new(0.5f, true);
         private bool showCursor = false;
         public string Value
         {

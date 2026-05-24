@@ -4,11 +4,23 @@ using System.Collections.Generic;
 using System.Text;
 using TCEngine.UI.Features;
 using System.Numerics;
+using TCEngine.SceneManagement;
 
 namespace TCEngine.UI
 {
     public class UIObject
     {
+        private Scene owningScene;
+        public bool Enabled { get; set; } = true;
+        public Scene OwningScene
+        {
+            get { return owningScene; }
+            set
+            {
+                owningScene = value;
+                owningScene.AddUIObject(this);
+            }
+        }
         public Rectangle Bounds;
 
         public Vector2 Position
@@ -43,6 +55,8 @@ namespace TCEngine.UI
 
         public virtual void Draw()
         {
+            if (!Enabled)
+                return;
             Background?.Draw(Bounds, GetBackgroundColor(Background.Color));
             Outline?.Draw(Bounds);
             Text?.Draw(Bounds);
@@ -70,5 +84,6 @@ namespace TCEngine.UI
             byte a = (byte)(baseColor.A + (target.A - baseColor.A) * t);
             return new Color(r, g, b, a);
         }
+
     }
 }

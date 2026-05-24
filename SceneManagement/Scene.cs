@@ -1,6 +1,6 @@
 using TCEngine.Components;
 using TCEngine.GameObjects;
-using TCEngine.UIold;
+using TCEngine.UI;
 
 namespace TCEngine.SceneManagement
 {
@@ -185,7 +185,7 @@ namespace TCEngine.SceneManagement
                 return;
             foreach (var obj in GameObjects)
             {
-                if (obj.DrawDebugInfo)
+                if (obj.Enabled && obj.DrawDebugInfo)
                 {
                     obj.DrawDebug();
                     obj.DrawDebugComponents();
