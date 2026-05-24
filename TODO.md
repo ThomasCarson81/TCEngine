@@ -1,28 +1,22 @@
-1. Components
-    1. `MusicPlayer`
-2. Scene Management 
-    1. Overlaying Scene (scene stack)
-    2. Persistent `GameObjects`
-3. Physics Engine
-    1. `RigidBody`
-4. Level Editor
-    1. Settings page
-        1. Texture packs
-            1. Create 
-            2. Save
-            3. Load
-            4. Edit 
-        2. Grid size
-        3. World size
-5. UI System
-    1. UIObject
-    2. Features
-        1. Icon/Image
-    3. UIObject subclasses
-        1. `TextInput`
-            1. `Multiline`
-                1. `MaxLines`
-        3. `Slider`
-        4. `Image`
-6. Audio
-    1. Speed adjusts with `TimeScale`
+1. Scene Management 
+	1. Overlaying Scene (scene stack) ?
+2. Physics Engine 
+	1. RigidBody
+3. UI System 
+	1. Features 
+		1. Icon/Image
+	2. UIObject subclasses 
+		1. TextInput
+			1. Multiline
+				1. MaxLines
+		2. Slider
+			1. Continuous or Discrete
+4. Audio 
+	1. MusicPlayer Component (loop)
+	2. Listener Component
+		1. Fade with distance
+		2. Directional audio 
+	3. Speed adjusts with TimeScale
+5. File Structure
+	1. Move Components into GameObjects 
+	2. Move top level items into Core
