@@ -3,9 +3,7 @@
 2. Physics Engine 
 	1. RigidBody
 3. UI System 
-	1. Features 
-		1. Icon/Image
-	2. UIObject subclasses 
+	1. UIObject subclasses 
 		1. TextInput
 			1. Multiline
 				1. MaxLines

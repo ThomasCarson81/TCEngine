@@ -52,6 +52,7 @@ namespace TCEngine.UI
         public UIScrollable? Scrollable;
         public UIHoverable? Hoverable;
         public UIFocusable? Focusable;
+        public UIImage? Image;
 
         public virtual void Draw()
         {
@@ -59,6 +60,7 @@ namespace TCEngine.UI
                 return;
             Background?.Draw(Bounds, GetBackgroundColor(Background.Color));
             Outline?.Draw(Bounds);
+            Image?.Draw(Bounds);
             Text?.Draw(Bounds);
         }
         public virtual void Update()
