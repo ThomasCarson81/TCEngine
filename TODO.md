@@ -22,11 +22,6 @@
         1. `TextInput`
             1. `Multiline`
                 1. `MaxLines`
-            2. Fix cursor Y position and size when not centred
-        2. `NumberInput`
-            1. `AllowNegative`
-            2. `AllowDecimal`
-                1. `DecimalPlaces`
         3. `Slider`
         4. `Image`
 6. Audio

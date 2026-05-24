@@ -58,35 +58,39 @@ namespace TCEngine.UI.Presets
             int keyCode = Raylib.GetKeyPressed();
             while (keyCode != 0)
             {
-                KeyboardKey key = (KeyboardKey)keyCode;
-                if (key == KeyboardKey.Backspace && CursorPosition > 0)
+                HandleInput(keyCode);
+                keyCode = Raylib.GetKeyPressed();
+            }
+        }
+        private void HandleInput(int keyCode)
+        {
+            KeyboardKey key = (KeyboardKey)keyCode;
+            if (key == KeyboardKey.Backspace && CursorPosition > 0)
+            {
+                Value = Value.Remove(CursorPosition - 1, 1);
+                CursorPosition--;
+            }
+            else if (key == KeyboardKey.Delete && CursorPosition < Value.Length)
+            {
+                Value = Value.Remove(CursorPosition, 1);
+            }
+            else if (key == KeyboardKey.Left && CursorPosition > 0)
+            {
+                CursorPosition--;
+            }
+            else if (key == KeyboardKey.Right && CursorPosition < Value.Length)
+            {
+                CursorPosition++;
+            }
+            else if (Value.Length < MaxLength && keyCode >= 32 && keyCode <= 126)
+            {
+                keyCode = Raylib.GetCharPressed();
+                char character = (char)keyCode;
+                if (IsCharAllowed(character))
                 {
-                    Value = Value.Remove(CursorPosition - 1, 1);
-                    CursorPosition--;
-                }
-                else if (key == KeyboardKey.Delete && CursorPosition < Value.Length)
-                {
-                    Value = Value.Remove(CursorPosition, 1);
-                }
-                else if (key == KeyboardKey.Left && CursorPosition > 0)
-                {
-                    CursorPosition--;
-                }
-                else if (key == KeyboardKey.Right && CursorPosition < Value.Length)
-                {
+                    Value = Value.Insert(CursorPosition, character.ToString());
                     CursorPosition++;
                 }
-                else if (Value.Length < MaxLength && keyCode >= 32 && keyCode <= 126)
-                {
-                    keyCode = Raylib.GetCharPressed();
-                    char character = (char)keyCode;
-                    if (AllowedCharacters.Count == 0 || AllowedCharacters.Contains(character))
-                    {
-                        Value = Value.Insert(CursorPosition, character.ToString());
-                        CursorPosition++;
-                    }
-                }
-                keyCode = Raylib.GetKeyPressed();
             }
         }
         private void DrawCursor()
@@ -115,6 +119,10 @@ namespace TCEngine.UI.Presets
             if (Text == null)
                 return 0;
             return Raylib.MeasureTextEx(Text.Font, "A", Text.FontSize, Text.Spacing).Y;
+        }
+        protected virtual bool IsCharAllowed(char c)
+        {
+            return AllowedCharacters.Count == 0 || AllowedCharacters.Contains(c);
         }
         public override void Draw()
         {
