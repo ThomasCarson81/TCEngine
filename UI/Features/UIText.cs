@@ -12,6 +12,7 @@ namespace TCEngine.UI.Features
     public class UIText
     {
         private int visibleCharacters = int.MaxValue;
+        public Vector2 Position { get; set; } = Vector2.Zero; // relative to the UIObject bounds
         public string Text { get; set; } = string.Empty;
         public int FontSize { get; set; } = 20;
         public Color Color { get; set; } = Color.DarkGray;
@@ -31,12 +32,12 @@ namespace TCEngine.UI.Features
         {
             string text = GetVisibleText(Text);
             text = GetPasswordText(text, PasswordChar);
-            Vector2 textPos = bounds.Position;
             if (CenterText)
-                textPos = CentredTextPosition(bounds, text);
+                Position = CentredTextPosition(bounds, text);
+            Vector2 textPosition = bounds.Position + Position;
             if (TextShadow)
-                Raylib.DrawTextPro(Font, text, textPos + new Vector2(ShadowOffset), Vector2.Zero, 0.0f, FontSize, Spacing, ShadowColor);
-            Raylib.DrawTextPro(Font, text, textPos, Vector2.Zero, 0.0f, FontSize, Spacing, Color);
+                Raylib.DrawTextPro(Font, text, textPosition + new Vector2(ShadowOffset), Vector2.Zero, 0.0f, FontSize, Spacing, ShadowColor);
+            Raylib.DrawTextPro(Font, text, textPosition, Vector2.Zero, 0.0f, FontSize, Spacing, Color);
         }
         private string GetVisibleText(string text)
         {
@@ -44,7 +45,7 @@ namespace TCEngine.UI.Features
                 return text;
             return text[..VisibleCharacters];
         }
-        private string GetPasswordText(string text, char passwordChar)
+        private static string GetPasswordText(string text, char passwordChar)
         {
             if (passwordChar == '\0')
                 return text;
@@ -52,14 +53,16 @@ namespace TCEngine.UI.Features
         }
         private Vector2 CentredTextPosition(Rectangle bounds, string text)
         {
-            Vector2 boundsCenter = new(
-                    bounds.X + bounds.Width / 2,
-                    bounds.Y + bounds.Height / 2
+            if (text == "")
+                text = "A";
+            Vector2 boundsRelativeCenter = new(
+                    bounds.Width / 2,
+                    bounds.Height / 2
                 );
             Vector2 textSize = Raylib.MeasureTextEx(Font, text, FontSize, Spacing);
             return new(
-                boundsCenter.X - textSize.X / 2,
-                boundsCenter.Y - textSize.Y / 2
+                boundsRelativeCenter.X - textSize.X / 2,
+                boundsRelativeCenter.Y - textSize.Y / 2
             );
         }
     }

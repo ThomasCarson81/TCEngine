@@ -93,18 +93,28 @@ namespace TCEngine.UI.Presets
         {
             if (Text == null || !showCursor)
                 return;
-            string text = Text.Text;
-            if (Text.PasswordChar != '\0') 
-                text = new string(Text.PasswordChar, text.Length);
-            Vector2 fullTextSize = Raylib.MeasureTextEx(Text.Font, text, Text.FontSize, Text.Spacing);
-            Vector2 preCursorTextSize = Raylib.MeasureTextEx(Text.Font, text[..CursorPosition], Text.FontSize, Text.Spacing);
-
-            Rectangle bounds = Bounds;
-            if (Text.CenterText) // account for centered text
-                bounds.X += (Bounds.Width - fullTextSize.X) / 2;
-            Rectangle cursorRect = new(bounds.X + preCursorTextSize.X, bounds.Y + 5, 2, bounds.Height - 10);
-            cursorRect.X += 1; // Add a small padding to prevent cursor from overlapping text
+            Vector2 pos = GetCursorPosition();
+            Vector2 size = new(2, GetFontHeight());
+            Rectangle cursorRect = new(pos.X, pos.Y, size.X, size.Y);
             Raylib.DrawRectangleRec(cursorRect, Color.Black);
+        }
+        private Vector2 GetCursorPosition()
+        {
+            if (Text == null)
+                return Vector2.Zero;
+            string text = Text.Text;
+            int padding = 1; // Add a small padding to prevent the cursor from overlapping with the text
+            if (Text.PasswordChar != '\0')
+                text = new string(Text.PasswordChar, text.Length);
+            Vector2 preCursorTextSize = Raylib.MeasureTextEx(Text.Font, text[..CursorPosition], Text.FontSize, Text.Spacing);
+            Vector2 relativePos = new(Text.Position.X + preCursorTextSize.X + padding, Text.Position.Y);
+            return relativePos + Bounds.Position;
+        }
+        private float GetFontHeight()
+        {
+            if (Text == null)
+                return 0;
+            return Raylib.MeasureTextEx(Text.Font, "A", Text.FontSize, Text.Spacing).Y;
         }
         public override void Draw()
         {
