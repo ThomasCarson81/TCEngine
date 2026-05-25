@@ -7,8 +7,7 @@
 		1. TextInput
 			1. Multiline
 				1. MaxLines
-		2. Slider
-			1. Continuous or Discrete
+	2. Add Documentation
 4. Audio 
 	1. MusicPlayer Component (loop)
 	2. Listener Component
@@ -18,3 +17,5 @@
 5. File Structure
 	1. Move Components into GameObjects 
 	2. Move top level items into Core
+6. Debug
+	1. Repeated Log counts

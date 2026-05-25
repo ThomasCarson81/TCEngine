@@ -53,6 +53,7 @@ namespace TCEngine.UI
         public UIHoverable? Hoverable;
         public UIFocusable? Focusable;
         public UIImage? Image;
+        public UISliderNotch? SliderNotch;
 
         public virtual void Draw()
         {
@@ -62,12 +63,14 @@ namespace TCEngine.UI
             Outline?.Draw(Bounds);
             Image?.Draw(Bounds);
             Text?.Draw(Bounds);
+            SliderNotch?.Draw(Bounds);
         }
         public virtual void Update()
         {
             Clickable?.Update(Bounds);
             Scrollable?.Update(Bounds);
             Hoverable?.Update(Bounds);
+            SliderNotch?.Update(Bounds, Clickable?.IsPressed);
         }
         private Color GetBackgroundColor(Color baseColor)
         {
