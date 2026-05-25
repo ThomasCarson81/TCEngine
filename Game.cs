@@ -5,7 +5,6 @@ using System.Text;
 using TCEngine.SceneManagement;
 using TCEngine.Timing;
 using TCEngine.Resources;
-
 using Timer = TCEngine.Timing.Timer;
 
 namespace TCEngine
@@ -20,6 +19,7 @@ namespace TCEngine
         /// </summary>
         public static void Run()
         {
+            Raylib.SetTextLineSpacing(1); // weird multiline magic
             while (!Raylib.WindowShouldClose())
             {
                 SceneManager.IntervalUpdate();

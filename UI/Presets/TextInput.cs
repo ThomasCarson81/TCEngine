@@ -21,6 +21,8 @@ namespace TCEngine.UI.Presets
         public int CursorPosition { get; set; } = 0;
         public int MaxLength { get; set; } = 100;
         public List<char> AllowedCharacters { get; set; } = []; // Empty list means all characters are allowed, does not account for capitals
+        public bool MultiLine { get; set; } = false;
+        public int MaxLines { get; set; } = 5;
         public TextInput() : base()
         {
             Background = new UIBackground();
@@ -82,6 +84,14 @@ namespace TCEngine.UI.Presets
             {
                 CursorPosition++;
             }
+            else if (key == KeyboardKey.Enter && MultiLine)
+            {
+                if (Value.Count((c) => c == '\n') < MaxLines)
+                {
+                    Value = Value.Insert(CursorPosition, "\n");
+                    CursorPosition++;
+                }
+            }
             else if (Value.Length < MaxLength && keyCode >= 32 && keyCode <= 126)
             {
                 keyCode = Raylib.GetCharPressed();
@@ -107,11 +117,14 @@ namespace TCEngine.UI.Presets
             if (Text == null)
                 return Vector2.Zero;
             string text = Text.Text;
-            int padding = 1; // Add a small padding to prevent the cursor from overlapping with the text
+            string lastLine = Text.Text[..CursorPosition].Split('\n')[^1];
+            int padding = 0; // Add a small padding to prevent the cursor from overlapping with the text
             if (Text.PasswordChar != '\0')
                 text = new string(Text.PasswordChar, text.Length);
-            Vector2 preCursorTextSize = Raylib.MeasureTextEx(Text.Font, text[..CursorPosition], Text.FontSize, Text.Spacing);
+            Vector2 preCursorTextSize = Raylib.MeasureTextEx(Text.Font, lastLine, Text.FontSize, Text.Spacing);
             Vector2 relativePos = new(Text.Position.X + preCursorTextSize.X + padding, Text.Position.Y);
+            int lines = Text.Text[..CursorPosition].Count((c) => c == '\n');
+            relativePos.Y += (Text.FontSize + 1) * lines;
             return relativePos + Bounds.Position;
         }
         private float GetFontHeight()

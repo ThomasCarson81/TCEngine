@@ -7,7 +7,8 @@
 		1. TextInput
 			1. Multiline
 				1. MaxLines
-	2. Add Documentation
+	2. Global focus management
+	3. Add Documentation
 4. Audio 
 	1. MusicPlayer Component (loop)
 	2. Listener Component
