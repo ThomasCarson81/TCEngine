@@ -10,8 +10,8 @@ namespace TCEngine.UI.Features
     {
         public bool IsHovered { get; private set; } = false;
 
-        public event EventHandler HoverEnter;
-        public event EventHandler HoverExit;
+        public event EventHandler? HoverEnter;
+        public event EventHandler? HoverExit;
 
         public void Update(Rectangle bounds)
         {

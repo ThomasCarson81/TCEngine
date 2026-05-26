@@ -3,12 +3,8 @@
 2. Physics Engine 
 	1. RigidBody
 3. UI System 
-	1. UIObject subclasses 
-		1. TextInput
-			1. Multiline
-				1. MaxLines
-	2. Global focus management
-	3. Add Documentation
+	1. Add Documentation
+	2. TextInput CTRL+Backspace, CTRL+ArrowKeys
 4. Audio 
 	1. MusicPlayer Component (loop)
 	2. Listener Component

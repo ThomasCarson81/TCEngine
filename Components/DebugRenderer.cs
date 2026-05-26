@@ -92,7 +92,6 @@ namespace TCEngine.Components
         {
             if (DrawFPS)
             {
-                Debug.LogInfo(lblFPS.Enabled.ToString());
                 int fps = Raylib.GetFPS();
                 lblFPS.Text?.Color = DebugTextColor(fps, Screen.TargetFPS);
                 lblFPS.Text?.Text = $"FPS: {fps}";

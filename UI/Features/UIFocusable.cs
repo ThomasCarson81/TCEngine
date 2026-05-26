@@ -23,7 +23,7 @@ namespace TCEngine.UI.Features
             }
         }
 
-        public event EventHandler FocusGained;
-        public event EventHandler FocusLost;
+        public event EventHandler? FocusGained;
+        public event EventHandler? FocusLost;
     }
 }

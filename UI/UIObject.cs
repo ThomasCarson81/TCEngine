@@ -10,8 +10,10 @@ namespace TCEngine.UI
 {
     public class UIObject
     {
+        private static int nextID = 0;
         private Scene owningScene;
         public bool Enabled { get; set; } = true;
+        public int ID { get; }
         public Scene OwningScene
         {
             get { return owningScene; }
@@ -54,6 +56,11 @@ namespace TCEngine.UI
         public UIFocusable? Focusable;
         public UIImage? Image;
         public UISliderNotch? SliderNotch;
+
+        public UIObject()
+        {
+            ID = nextID++;
+        }
 
         public virtual void Draw()
         {
