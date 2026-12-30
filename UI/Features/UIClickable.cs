@@ -6,6 +6,10 @@ using System.Text;
 
 namespace TCEngine.UI.Features
 {
+    /// <summary>
+    /// Feature to make a <see cref="UIObject"/> clickable.<br/>
+    /// Adds events for mouse button presses and releases, as well as a click event when the mouse button is pressed and released while hovering over the <see cref="UIObject"/>.
+    /// </summary>
     public class UIClickable
     {
         /// <summary>
@@ -35,7 +39,10 @@ namespace TCEngine.UI.Features
         public delegate void UIClickEventHandler(object sender, UIClickEventArgs e);
         #endregion
 
-
+        /// <summary>
+        /// Updates the Clickable feature.
+        /// </summary>
+        /// <param name="bounds">The bounds to check for clicking in.</param>
         public void Update(Rectangle bounds)
         {
             Vector2 mousePos = Raylib.GetMousePosition();

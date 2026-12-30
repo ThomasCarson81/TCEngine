@@ -9,16 +9,25 @@ using Timer = TCEngine.Timing.Timer;
 
 namespace TCEngine.UI.Presets
 {
+    /// <summary>
+    /// Preset for a text input field in the UI.<br/>
+    /// </summary>
     public class TextInput : UIObject
     {
         private readonly Timer cursorBlinker = new(0.5f, true);
         private bool showCursor = false;
+        /// <summary>
+        /// The value of the text that displays the text in the input field.<br/>
+        /// </summary>
         public string Value
         {
             get => Text?.Text ?? "";
             set => Text?.Text = value;
         }
         private int cursorPosition = 0;
+        /// <summary>
+        /// The position of the text cursor in the input field.<br/>
+        /// </summary>
         public int CursorPosition { 
             get { return cursorPosition; } 
             set
@@ -28,10 +37,28 @@ namespace TCEngine.UI.Presets
                 cursorBlinker.Reset(); // Reset the cursor blink timer when the cursor moves
             }
         }
+        /// <summary>
+        /// The maximum length of the input field. If the user tries to enter more characters than this, they will be ignored.<br/>
+        /// </summary>
         public int MaxLength { get; set; } = 100;
-        public List<char> AllowedCharacters { get; set; } = []; // Empty list means all characters are allowed, does not account for capitals
+        /// <summary>
+        /// The list of allowed characters for the input field. If this list is empty, all characters are allowed.<br/>
+        /// Does not account for capitalisation, so if you want to allow both 'a' and 'A', you must add both to the list.<br/>
+        /// </summary>
+        public List<char> AllowedCharacters { get; set; } = [];
+        /// <summary>
+        /// Whether the input field allows multiple lines of text. If true, the user can press Enter to create a new line.<br/>
+        /// </summary>
         public bool MultiLine { get; set; } = false;
+        /// <summary>
+        /// The maximum number of lines allowed in the input field. Only used if <see cref="MultiLine"/> is true.<br/>
+        /// </summary>
         public int MaxLines { get; set; } = 5;
+
+        /// <summary>
+        /// The constructor for the TextInput class. Initialises the background, text, clickable, and focusable features.<br/>
+        /// These can be modified after construction to change the appearance and behaviour of the text input field.<br/>
+        /// </summary>
         public TextInput() : base()
         {
             Background = new UIBackground();
@@ -44,6 +71,9 @@ namespace TCEngine.UI.Presets
             cursorBlinker.OnFinished += () => showCursor = !showCursor;
             cursorBlinker.OnFinished += cursorBlinker.Start;
         }
+        /// <summary>
+        /// Checks for input and updates the text value and cursor position accordingly.<br/>
+        /// </summary>
         public override void Update()
         {
             base.Update();
@@ -226,10 +256,18 @@ namespace TCEngine.UI.Presets
                 return 0;
             return Raylib.MeasureTextEx(Text.Font, "A", Text.FontSize, Text.Spacing).Y;
         }
+        /// <summary>
+        /// Checks if a character is allowed in the input field based on the <see cref="AllowedCharacters"/> list.<br/>
+        /// </summary>
+        /// <param name="c">The character to check.</param>
+        /// <returns>True if the character is allowed, false otherwise.</returns>
         protected virtual bool IsCharAllowed(char c)
         {
             return AllowedCharacters.Count == 0 || AllowedCharacters.Contains(c);
         }
+        /// <summary>
+        /// Draws the text input field, including the text and cursor if focused.<br/>
+        /// </summary>
         public override void Draw()
         {
             base.Draw();

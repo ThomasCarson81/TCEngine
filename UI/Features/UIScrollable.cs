@@ -7,6 +7,9 @@ using TCEngine.Timing;
 
 namespace TCEngine.UI.Features
 {
+    /// <summary>
+    /// Feature that allows a <see cref="UIObject"/> to be scrollable with the mouse wheel.<br/>
+    /// </summary>
     public class UIScrollable
     {
         /// <summary>
@@ -20,6 +23,9 @@ namespace TCEngine.UI.Features
         /// </summary>
         private float lastScrollTime = -1000;
 
+        /// <summary>
+        /// Whether the scroll cooldown is unaffected by <see cref="Time.TimeScale"/>.<br/>
+        /// </summary>
         public bool UseUnscaledTime { get; set; } = true;
 
         #region Event Handlers
@@ -40,6 +46,10 @@ namespace TCEngine.UI.Features
         public delegate void UIScrollEventHandler(object sender, UIScrollEventArgs e);
         #endregion
 
+        /// <summary>
+        /// Checks if the mouse scrolls over this <see cref="UIObject"/> and invokes the appropriate scroll events if it does.<br/>
+        /// </summary>
+        /// <param name="bounds">The bounds of the <see cref="UIObject"/> to check for scrolling.</param>
         public void Update(Rectangle bounds)
         {
             Vector2 mousePos = Raylib.GetMousePosition();

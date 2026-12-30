@@ -130,6 +130,11 @@ namespace TCEngine.Components
             return color;
         }
 
+        /// <summary>
+        /// Updates the enabled state of the animation and FPS labels based on the owner and display settings.
+        /// </summary>
+        /// <remarks>Disables both labels when the owner is null or disabled. When the owner is enabled,
+        /// enables each label according to its corresponding display setting.</remarks>
         public void Update()
         {
             if (Owner == null || !Owner.Enabled)

@@ -15,7 +15,7 @@ namespace TCEngine.UI
     public class UIObject
     {
         private static int nextID = 0;
-        private Scene owningScene;
+        private Scene? owningScene;
         /// <summary>
         /// Whether this <see cref="UIObject"/> is to be simulated (updated and drawn) by the game.
         /// </summary>
@@ -27,11 +27,13 @@ namespace TCEngine.UI
         /// <summary>
         /// The <see cref="Scene"/> that this <see cref="UIObject"/> belongs to.
         /// </summary>
-        public Scene OwningScene
+        public Scene? OwningScene
         {
             get { return owningScene; }
             set
             {
+                owningScene?.RemoveUIObject(this);
+                ArgumentNullException.ThrowIfNull(value);
                 owningScene = value;
                 owningScene.AddUIObject(this);
             }
