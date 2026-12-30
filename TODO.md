@@ -1,25 +1,17 @@
-1. Components
-	1. `MusicPlayer`
-2. Scene Management 
-	1. Overlaying Scene (scene stack)
-	2. Persistent `GameObjects`
-3. Physics Engine
-	1. `RigidBody`
-4. Level Editor
-	1. Settings page
-		1. Texture packs
-			1. Create 
-			2. Save
-			3. Load
-			4. Edit 
-		2. Grid size
-		3. World size
-5. UI Objects
-	1. Text Input
-		1. `AllowNumbers`
-	2. Number Input
-		1. Up/Down buttons
-		2. `AllowDecimal`
-		3. `AllowNegative`
-6. Audio
-	1. Speed adjusts with `TimeScale`
+1. Scene Management 
+	1. Overlaying Scene (scene stack) ?
+2. Physics Engine 
+	1. RigidBody
+3. Audio 
+	1. MusicPlayer Component (loop)
+	2. Listener Component
+		1. Fade with distance
+		2. Directional audio
+	3. Speed adjusts with TimeScale
+4. File Structure
+	1. Move Components into GameObjects 
+	2. Move top level items into Core
+5. Debug
+	1. Repeated Log counts
+6. IO
+	1. Add Tiled .tmx file support

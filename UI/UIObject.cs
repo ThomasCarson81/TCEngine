@@ -1,219 +1,176 @@
-﻿using Raylib_cs;
-using System;
+﻿using System;
+using Raylib_cs;
 using System.Collections.Generic;
-using System.Numerics;
 using System.Text;
-using System.Threading;
-using TCEngine;
+using TCEngine.UI.Features;
+using System.Numerics;
 using TCEngine.SceneManagement;
 
 namespace TCEngine.UI
 {
     /// <summary>
-    /// Represents a singular element of a UI in a game.
+    /// Represents an object in the User Interface of a game.<br/>
+    /// Automatically managed, updated, and rendered by the engine.
     /// </summary>
-    public abstract class UIObject
+    public class UIObject
     {
-        /// <summary>
-        /// The <see cref="Rectangle"/> used to draw the <see cref="UIObject"/>
-        /// </summary>
-        protected Rectangle rect;
-        /// <summary>
-        /// The colour of the main part of the <see cref="UIObject"/>
-        /// </summary>
-        protected Color color;
-        /// <summary>
-        /// Whether to draw a rectangle to the screen.<br/>
-        /// Draws in <see cref="color"/>.<br/>
-        /// Rectangle is rounded if <see cref="rounded"/> is true.
-        /// </summary>
-        protected bool drawRect;
-        /// <summary>
-        /// Whether to draw the rectangle with rounded corners.<br/>
-        /// Default rounding is .25f but may be customisable in the future.
-        /// </summary>
-        protected bool rounded;
-        /// <summary>
-        /// The <see cref="Font"/> used to render text parts of a <see cref="UIObject"/>
-        /// </summary>
-        protected Font font = Raylib.GetFontDefault();
-
-        /// <summary>
-        /// Whether or not the <see cref="UIObject"/> is being pressed by the user.
-        /// </summary>
-        protected bool isPressed = false;
-        /// <summary>
-        /// The delay in seconds between instances of scroll events invoking when the user scrolls on the <see cref="UIObject"/>.<br/>
-        /// Set to 0 to invoke on every frame.
-        /// </summary>
-        protected const float scrollCooldown = 0.01f;
-        /// <summary>
-        /// The last time the user scrolled on this <see cref="UIObject"/>.<br/>
-        /// Used to calculate time since scrolling to check for new scrolls after <see cref="scrollCooldown"/>.
-        /// </summary>
-        protected float lastScrollTime = -1000;
-        /// <summary>
-        /// The offset in pixels between text shadow and actual text.<br/>
-        /// This is independant of font so this may be updated in the future.
-        /// </summary>
-        protected const int shadowOffset = 2;
-
-        /// <summary>
-        /// The <see cref="Scene"/> this <see cref="UIObject"/> belongs to.
-        /// </summary>
-        public Scene? OwningScene { get; private set; }
+        private static int nextID = 0;
+        private Scene? owningScene;
         /// <summary>
         /// Whether this <see cref="UIObject"/> is to be simulated (updated and drawn) by the game.
         /// </summary>
         public bool Enabled { get; set; } = true;
         /// <summary>
-        /// The <see cref="Font"/> used to render text parts of a <see cref="UIObject"/>
+        /// The unique ID of this <see cref="UIObject"/>.
         /// </summary>
-        public Font TextFont
+        public int ID { get; }
+        /// <summary>
+        /// The <see cref="Scene"/> that this <see cref="UIObject"/> belongs to.
+        /// </summary>
+        public Scene? OwningScene
         {
-            get { return font; }
-            set { font = value; }
-        }
-        /// <summary>
-        /// The default <see cref="Font"/> used to render text parts of all <see cref="UIObject"/>s.<br/>
-        /// The <see cref="TextFont"/> property can be used to set a <see cref="Font"/> for an individual <see cref="UIObject"/>
-        /// </summary>
-        public static Font DefaultFont { get; private set; } = Raylib.GetFontDefault();
-
-        /// <summary>
-        /// Invoked when a mouse button is released after having clicked on this <see cref="UIObject"/>.
-        /// </summary>
-        public event UIEventHandler? OnMouseUp;
-        /// <summary>
-        /// Invoked when the mouse cursor is on this <see cref="UIObject"/> and a mouse button is pressed.
-        /// </summary>
-        public event UIEventHandler? OnMouseDown;
-        /// <summary>
-        /// Invoked when the mouse cursor is on this <see cref="UIObject"/> and a mouse button is pressed and released.
-        /// </summary>
-        public event UIEventHandler? OnClick;
-        /// <summary>
-        /// Invoked when the mouse cursor is on this <see cref="UIObject"/> and the mouse wheel is scrolled up.
-        /// </summary>
-        public event UIEventHandler? OnScrollUp;
-        /// <summary>
-        /// Invoked when the mouse cursor is on this <see cref="UIObject"/> and the mouse wheel is scrolled down.
-        /// </summary>
-        public event UIEventHandler? OnScrollDown;
-
-        /// <summary>
-        /// An event handler for when a user interacts with a <see cref="UIObject"/> using the mouse.
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        public delegate void UIEventHandler(object sender, UIEventArgs e);
-
-        /// <summary>
-        /// Creates a new instance of a UIObject class.
-        /// </summary>
-        /// <param name="scene">The <see cref="Scene"/> in which this <see cref="UIObject"/> exists.</param>
-        /// <param name="position">The position on the screen this <see cref="UIObject"/> should be rendered.</param>
-        /// <param name="size">The size of the <see cref="UIObject"/>'s interactable area on the screen.</param>
-        /// <param name="color">The colour the <see cref="UIObject"/> should be rendered in</param>
-        /// <param name="rounded">Whether to draw the rectangle with rounded corners.</param>
-        public UIObject(Scene scene, Vector2 position, Vector2 size, Color color, bool rounded)
-        {
-            rect = new Rectangle(position.X, position.Y, size.X, size.Y);
-            this.color = color;
-            this.rounded = rounded;
-            OwningScene = scene;
-            OwningScene.AddUIObject(this);
-        }
-        /// <summary>
-        /// Update the <see cref="UIObject"/>, checking for UI Events.
-        /// </summary>
-        internal void Update()
-        {
-            Vector2 mousePos = Raylib.GetMousePosition();
-            bool hovered = Raylib.CheckCollisionPointRec(mousePos, rect);
-
-            // run checks for every mouse button (not including scroll wheel)
-            for (int btn = 0; btn < 7; btn++)
+            get { return owningScene; }
+            set
             {
-                MouseButton button = (MouseButton)btn;
-
-                if (Raylib.IsMouseButtonPressed(button))
-                {
-                    if (hovered)
-                    {
-                        isPressed = true;
-                        OnMouseDown?.Invoke(this, new UIEventArgs(button));
-                    }
-                }
-
-                if (Raylib.IsMouseButtonReleased(button))
-                {
-                    if (isPressed)
-                    {
-                        OnMouseUp?.Invoke(this, new UIEventArgs(button));
-                        isPressed = false;
-
-                        if (hovered)
-                        {
-                            OnClick?.Invoke(this, new UIEventArgs(button));
-                        }
-                    }
-                }
+                owningScene?.RemoveUIObject(this);
+                ArgumentNullException.ThrowIfNull(value);
+                owningScene = value;
+                owningScene.AddUIObject(this);
             }
-            // check for scrolling after mousebuttons
-            if (Raylib.GetMouseWheelMoveV() != Vector2.Zero && hovered) // if the mouse wheel moved on this object
+        }
+        /// <summary>
+        /// The position and size of the <see cref="UIObject"/>.
+        /// </summary>
+        public Rectangle Bounds;
+        /// <summary>
+        /// The position of the <see cref="UIObject"/>.<br/>
+        /// Serves as a shortcut for modifying <see cref="Bounds"/>.
+        /// </summary>
+        public Vector2 Position
+        {
+            get => Bounds.Position;
+            set => Bounds.Position = value;
+        }
+        /// <summary>
+        /// The size of the <see cref="UIObject"/>.<br/>
+        /// Serves as a shortcut for modifying <see cref="Bounds"/>.
+        /// </summary>
+        public Vector2 Size
+        {
+            get => Bounds.Size;
+            set => Bounds.Size = value;
+        }
+        /// <summary>
+        /// The position of the center of the <see cref="UIObject"/>.<br/>
+        /// Serves as a shortcut for modifying <see cref="Bounds"/>.
+        /// </summary>
+        public Vector2 Center
+        {
+            get => Bounds.Center;
+            set
             {
-                if (Raylib.GetTime() > lastScrollTime + scrollCooldown) // if scroll cooldown is over
-                {
-                    int scrollDirection = (int)Raylib.GetMouseWheelMoveV().Y;
-                    if (scrollDirection > 0) // up
-                    {
-                        OnScrollUp?.Invoke(this, new UIEventArgs(MouseButton.Middle));
-                    }
-                    else if (scrollDirection < 0) // down
-                    {
-                        OnScrollDown?.Invoke(this, new UIEventArgs(MouseButton.Middle));
-                    }
-                    lastScrollTime = (float)Raylib.GetTime();
-                }
+                Bounds.X = value.X - Bounds.Width / 2;
+                Bounds.Y = value.Y - Bounds.Height / 2;
             }
-            OnUpdate();
         }
+
         /// <summary>
-        /// Called after <see cref="Update"/> checks for UI Events.
+        /// An optional background feature
         /// </summary>
-        public virtual void OnUpdate() { }
+        public UIBackground? Background;
         /// <summary>
-        /// Draws this <see cref="UIObject"/> to the screen by drawing <see cref="rect"/>.<br/>
-        /// If <see cref="drawRect"/> is false, nothing happens.
+        /// An optional text feature
         /// </summary>
-        internal void Draw()
+        public UIText? Text;
+        /// <summary>
+        /// An optional outline feature
+        /// </summary>
+        public UIOutline? Outline;
+        /// <summary>
+        /// An optional clickable feature
+        /// </summary>
+        public UIClickable? Clickable;
+        /// <summary>
+        /// An optional scrollable feature
+        /// </summary>
+        public UIScrollable? Scrollable;
+        /// <summary>
+        /// An optional hoverable feature
+        /// </summary>
+        public UIHoverable? Hoverable;
+        /// <summary>
+        /// An optional focusable feature
+        /// </summary>
+        public UIFocusable? Focusable;
+        /// <summary>
+        /// An optional imagefeature
+        /// </summary>
+        public UIImage? Image;
+        /// <summary>
+        /// An optional slider feature
+        /// </summary>
+        public UISliderNotch? SliderNotch;
+
+        /// <summary>
+        /// Instantiates a new <see cref="UIObject"/>.
+        /// </summary>
+        /// <remarks>The <see cref="UIObject"/> will not be updated or drawn unless <see cref="OwningScene"/> is manually set.</remarks>
+        public UIObject()
         {
-            if (drawRect)
-            {    
-                if (rounded)
-                    Raylib.DrawRectangleRounded(rect, .25f, 60, color);
-                else
-                    Raylib.DrawRectangleRec(rect, color);
-            }
-            OnDraw();
+            ID = nextID++;
         }
         /// <summary>
-        /// Called after <see cref="Draw"/> draws the <see cref="UIObject"/> to the screen.
-        /// Called regardless if <see cref="Draw"/> actually drew anything.
+        /// Draws the <see cref="UIObject"/> features to the screen.
         /// </summary>
-        public virtual void OnDraw() { }
-        /// <summary>
-        /// Remove this <see cref="UIObject"/> from its <see cref="Scene"/>.
-        /// </summary>
-        internal void Destroy()
+        public virtual void Draw()
         {
-            OwningScene?.RemoveUIObject(this);
+            if (!Enabled)
+                return;
+            Background?.Draw(Bounds, GetBackgroundColor(Background.Color));
+            Outline?.Draw(Bounds);
+            Image?.Draw(Bounds);
+            Text?.Draw(Bounds);
+            SliderNotch?.Draw(Bounds);
         }
         /// <summary>
-        /// Called after <see cref="Destroy"/> is finished.
+        /// Updates the <see cref="UIObject"/> features.
         /// </summary>
-        public virtual void OnDestroy() { }
+        public virtual void Update()
+        {
+            Clickable?.Update(Bounds);
+            Scrollable?.Update(Bounds);
+            Hoverable?.Update(Bounds);
+            SliderNotch?.Update(Bounds, Clickable?.IsPressed);
+        }
+        /// <summary>
+        /// Calculates a color for the background based on whether the <see cref="UIObject"/> is clicked or hovered.
+        /// </summary>
+        /// <param name="baseColor">The default color of the <see cref="UIObject"/></param>
+        /// <returns>The background color based on the current state.</returns>
+        private Color GetBackgroundColor(Color baseColor)
+        {
+            if (Clickable != null && Clickable.IsPressed)
+                return ColorLerp(baseColor, Color.White, 0.1f);
+            if (Hoverable != null && Hoverable.IsHovered)
+                return ColorLerp(baseColor, Color.White, 0.05f);
+            else
+                return baseColor;
+        }
+        /// <summary>
+        /// Interpolates between 2 colors
+        /// </summary>
+        /// <param name="baseColor">Color when <paramref name="t"/>=0</param>
+        /// <param name="target">Color when <paramref name="t"/>=1</param>
+        /// <param name="t">Interpolation value. Ranges from 0 to 1.</param>
+        /// <returns>The interpolated color</returns>
+        private static Color ColorLerp(Color baseColor, Color target, float t)
+        {
+            byte r = (byte)(baseColor.R + (target.R - baseColor.R) * t);
+            byte g = (byte)(baseColor.G + (target.G - baseColor.G) * t);
+            byte b = (byte)(baseColor.B + (target.B - baseColor.B) * t);
+            byte a = (byte)(baseColor.A + (target.A - baseColor.A) * t);
+            return new Color(r, g, b, a);
+        }
+
     }
-
 }

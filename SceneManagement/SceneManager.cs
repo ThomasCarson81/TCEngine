@@ -1,10 +1,4 @@
 ﻿using Raylib_cs;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using TCEngine.GameObjects;
-using TCEngine.Components;
-using TCEngine.UI;
 
 namespace TCEngine.SceneManagement
 {

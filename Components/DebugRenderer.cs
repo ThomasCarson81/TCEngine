@@ -2,6 +2,7 @@ using System.Numerics;
 using TCEngine.GameObjects;
 using Raylib_cs;
 using TCEngine.UI;
+using TCEngine.UI.Features;
 
 namespace TCEngine.Components
 {
@@ -9,7 +10,7 @@ namespace TCEngine.Components
     /// Used to render debug information to the screen.<br/>
     /// There should only be one object with this component in a scene.
     /// </summary>
-    public class DebugRenderer : Component, IDebugDrawableComponent
+    public class DebugRenderer : Component, IDebugDrawableComponent, IUpdatableComponent
     {
         private bool drawFPS = true;
         private bool drawAnimationCount = true;
@@ -40,9 +41,35 @@ namespace TCEngine.Components
             }
         }
 
-        private readonly Label lblFPS;
-        private readonly Label lblAnimations;
-    
+        private readonly UIObject lblFPS = new()
+        {
+            Position = new Vector2(Screen.Width - 150, 5),
+            Size = new Vector2(150, 50),
+            Text = new UIText()
+            {
+                Text = "FPS: --",
+                Color = Color.White,
+                FontSize = 20,
+                CenterText = false,
+                Spacing = 10,
+                TextShadow = true
+            }
+        };
+        private readonly UIObject lblAnimations = new()
+        {
+            Position = new Vector2(5, 5),
+            Size = new Vector2(100, 50),
+            Text = new UIText()
+            {
+                Text = "Animations: --",
+                Color = Color.White,
+                FontSize = 20,
+                CenterText = false,
+                Spacing = 10,
+                TextShadow = true
+            }
+        };
+
         /// <summary>
         /// Used to render debug information to the screen.<br/>
         /// There should only be one object with this component in a scene.
@@ -54,16 +81,8 @@ namespace TCEngine.Components
             {
                 throw new ArgumentNullException(nameof(owner.OwningScene));
             }
-            lblFPS = new Label(
-                owner.OwningScene, $"FPS: {Raylib.GetFPS()}", 
-                new Vector2(Screen.Width - 220,0), new Vector2(5, 1000), 
-                Color.White, 20, true, 10
-            );
-            lblAnimations = new Label(
-                owner.OwningScene, "Animations: 0",
-                new Vector2(0, 0), new Vector2(5, 100),
-                Color.White, 20, true, 10
-            );
+            lblFPS.OwningScene = owner.OwningScene;
+            lblAnimations.OwningScene = owner.OwningScene;
         }
 
         /// <summary>
@@ -74,12 +93,12 @@ namespace TCEngine.Components
             if (DrawFPS)
             {
                 int fps = Raylib.GetFPS();
-                lblFPS.Colour = DebugTextColor(fps, Screen.TargetFPS);
-                lblFPS.Text = $"FPS: {fps}";
+                lblFPS.Text?.Color = DebugTextColor(fps, Screen.TargetFPS);
+                lblFPS.Text?.Text = $"FPS: {fps}";
             }
             if (DrawAnimationCount)
             {
-                lblAnimations.Text = $"Animations: {Animator.ActiveAnimations}";
+                lblAnimations.Text?.Text = $"Animations: {Animator.ActiveAnimations}";
             }
         }
         
@@ -109,6 +128,27 @@ namespace TCEngine.Components
                 color = Color.Red; // concerningly low
             }
             return color;
+        }
+
+        /// <summary>
+        /// Updates the enabled state of the animation and FPS labels based on the owner and display settings.
+        /// </summary>
+        /// <remarks>Disables both labels when the owner is null or disabled. When the owner is enabled,
+        /// enables each label according to its corresponding display setting.</remarks>
+        public void Update()
+        {
+            if (Owner == null || !Owner.Enabled)
+            {
+                lblAnimations.Enabled = false;
+                lblFPS.Enabled = false;
+            }
+            else
+            {
+                if (DrawAnimationCount)
+                    lblAnimations.Enabled = true;
+                if (DrawFPS)
+                    lblFPS.Enabled = true;
+            }
         }
     }
 }
