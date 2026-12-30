@@ -11,7 +11,5 @@
 4. File Structure
 	1. Move Components into GameObjects 
 	2. Move top level items into Core
-5. Debug
-	1. Repeated Log counts
-6. IO
+5. IO
 	1. Add Tiled .tmx file support

@@ -16,15 +16,35 @@ namespace TCEngine
         /// Draw debug information relating to <see cref="GameObject"/>s to the screen.
         /// </summary>
         public static bool DrawGameObjectDebugInfo { get; set; } = false;
+
+        private static string? lastLogMessage = null;
+        private static int repeatedLogCount = 0;
+
+        private static void Log(string type, string message, ConsoleColor color)
+        {
+            string messageToLog = $"[{type}] {message}";
+            if (messageToLog == lastLogMessage)
+            {
+                repeatedLogCount++;
+                Console.SetCursorPosition(0, Console.CursorTop - 1);
+            }
+            else
+            {
+                lastLogMessage = messageToLog;
+                repeatedLogCount = 1;
+            }
+            Console.ForegroundColor = color;
+            Console.WriteLine($"({repeatedLogCount}) [{type}] {message}");
+            Console.ResetColor();
+        }
+
         /// <summary>
         /// Logs an informational message to the console with a specific format.
         /// </summary>
         /// <param name="message">The info message to log</param>
         public static void LogInfo(string message)
         {
-            Console.ForegroundColor = ConsoleColor.Cyan;
-            Console.WriteLine($"[INFO] {message}");
-            Console.ResetColor();
+            Log("INFO", message, ConsoleColor.Cyan);
         }
         /// <summary>
         /// Logs a warning message to the console with a specific format.
@@ -32,9 +52,7 @@ namespace TCEngine
         /// <param name="message">The warning message to log</param>
         public static void LogWarning(string message)
         {
-            Console.ForegroundColor = ConsoleColor.Yellow;
-            Console.WriteLine($"[WARNING] {message}");
-            Console.ResetColor();
+            Log("WARNING", message, ConsoleColor.Yellow);
         }
         /// <summary>
         /// Logs an error message to the console with a specific format.
@@ -42,9 +60,7 @@ namespace TCEngine
         /// <param name="message">The error message to log</param>
         public static void LogError(string message)
         {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[ERROR] {message}");
-            Console.ResetColor();
+            Log("ERROR", message, ConsoleColor.Red);
         }
         /// <summary>
         /// Logs a success message to the console with a specific format.
