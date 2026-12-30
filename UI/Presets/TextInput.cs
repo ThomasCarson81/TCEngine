@@ -18,7 +18,16 @@ namespace TCEngine.UI.Presets
             get => Text?.Text ?? "";
             set => Text?.Text = value;
         }
-        public int CursorPosition { get; set; } = 0;
+        private int cursorPosition = 0;
+        public int CursorPosition { 
+            get { return cursorPosition; } 
+            set
+            {
+                cursorPosition = Math.Clamp(value, 0, Value.Length);
+                showCursor = true; // Show the cursor when it moves
+                cursorBlinker.Reset(); // Reset the cursor blink timer when the cursor moves
+            }
+        }
         public int MaxLength { get; set; } = 100;
         public List<char> AllowedCharacters { get; set; } = []; // Empty list means all characters are allowed, does not account for capitals
         public bool MultiLine { get; set; } = false;
@@ -69,20 +78,51 @@ namespace TCEngine.UI.Presets
             KeyboardKey key = (KeyboardKey)keyCode;
             if (key == KeyboardKey.Backspace && CursorPosition > 0)
             {
-                Value = Value.Remove(CursorPosition - 1, 1);
-                CursorPosition--;
+                HandleBackspace();
             }
             else if (key == KeyboardKey.Delete && CursorPosition < Value.Length)
             {
-                Value = Value.Remove(CursorPosition, 1);
+                HandleDelete();
             }
             else if (key == KeyboardKey.Left && CursorPosition > 0)
             {
-                CursorPosition--;
+                if (Raylib.IsKeyDown(KeyboardKey.LeftControl) || Raylib.IsKeyDown(KeyboardKey.RightControl))
+                {
+                    // Move cursor to the beginning of the previous word
+                    int prevSpaceIndex = Value.LastIndexOf(' ', CursorPosition - 1);
+                    if (prevSpaceIndex == -1)
+                    {
+                        CursorPosition = 0; // No space found, move to the beginning
+                    }
+                    else
+                    {
+                        CursorPosition = prevSpaceIndex; // Move to the position of the previous space
+                    }
+                }
+                else
+                {
+                    CursorPosition--;
+                }
             }
             else if (key == KeyboardKey.Right && CursorPosition < Value.Length)
             {
-                CursorPosition++;
+                if (Raylib.IsKeyDown(KeyboardKey.LeftControl) || Raylib.IsKeyDown(KeyboardKey.RightControl))
+                {
+                    // Move cursor to the beginning of the next word
+                    int nextSpaceIndex = Value.IndexOf(' ', CursorPosition);
+                    if (nextSpaceIndex == -1)
+                    {
+                        CursorPosition = Value.Length; // No space found, move to the end
+                    }
+                    else
+                    {
+                        CursorPosition = nextSpaceIndex + 1; // Move to the position after the next space
+                    }
+                }
+                else
+                {
+                    CursorPosition++;
+                }
             }
             else if (key == KeyboardKey.Enter && MultiLine)
             {
@@ -92,7 +132,7 @@ namespace TCEngine.UI.Presets
                     CursorPosition++;
                 }
             }
-            else if (Value.Length < MaxLength && keyCode >= 32 && keyCode <= 126)
+            else if (Value.Length < MaxLength && keyCode >= 32 && keyCode <= 126) // printable chars
             {
                 keyCode = Raylib.GetCharPressed();
                 char character = (char)keyCode;
@@ -101,6 +141,59 @@ namespace TCEngine.UI.Presets
                     Value = Value.Insert(CursorPosition, character.ToString());
                     CursorPosition++;
                 }
+            }
+        }
+        private void HandleBackspace()
+        {
+            if (Raylib.IsKeyDown(KeyboardKey.LeftControl) || Raylib.IsKeyDown(KeyboardKey.RightControl))
+            {
+                if (Value[CursorPosition - 1] == ' ')
+                {
+                    // propagate the cursor position to the first non-space character before the cursor
+                    for (int i = CursorPosition - 1; i >= 0 && Value[i] == ' '; i--)
+                    {
+                        Value = Value.Remove(i, 1);
+                        CursorPosition--;
+                    }
+                }
+                if (CursorPosition > 0 && Value.Length > 0)
+                {
+                    // propagate the cursor position to the first space character before the cursor
+                    for (int i = CursorPosition - 1; i >= 0 && Value[i] != ' '; i--)
+                    {
+                        Value = Value.Remove(i, 1);
+                        CursorPosition--;
+                    }
+                }
+            }
+            else
+            {
+                // Delete a single character before the cursor
+                Value = Value.Remove(CursorPosition - 1, 1);
+                CursorPosition--;
+            }
+        }
+        private void HandleDelete()
+        {
+            if (Raylib.IsKeyDown(KeyboardKey.LeftControl) || Raylib.IsKeyDown(KeyboardKey.RightControl))
+            {
+                // Delete the word after the cursor
+                int nextSpaceIndex = Value.IndexOf(' ', CursorPosition + 1);
+                if (nextSpaceIndex == -1)
+                {
+                    // No space found, delete everything after the cursor
+                    Value = Value[..CursorPosition];
+                }
+                else
+                {
+                    // Delete from the cursor position to the next space
+                    Value = Value.Remove(CursorPosition, nextSpaceIndex - CursorPosition);
+                }
+            }
+            else
+            {
+                // Delete a single character after the cursor
+                Value = Value.Remove(CursorPosition, 1);
             }
         }
         private void DrawCursor()
