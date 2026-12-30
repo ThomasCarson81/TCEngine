@@ -5,7 +5,7 @@ using System.Numerics;
 using System.Text;
 using TCEngine.GameObjects;
 
-namespace TCEngine.Components
+namespace TCEngine.GameObjects.Components
 {
     /// <summary>
     /// A Component used to render a sprite for a <see cref="GameObject"/><br/>

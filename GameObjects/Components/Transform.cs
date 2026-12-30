@@ -4,7 +4,7 @@ using System.Numerics;
 using System.Text;
 using TCEngine.GameObjects;
 
-namespace TCEngine.Components
+namespace TCEngine.GameObjects.Components
 {
     /// <summary>
     /// A Component that describes the position, rotation, and scale of a <see cref="GameObject"/><br/>

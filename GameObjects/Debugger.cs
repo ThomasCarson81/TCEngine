@@ -1,4 +1,4 @@
-using TCEngine.Components;
+using TCEngine.GameObjects.Components;
 using TCEngine.SceneManagement;
 
 namespace TCEngine.GameObjects

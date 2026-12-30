@@ -1,7 +1,7 @@
 using Raylib_cs;
 using System.Numerics;
-using TCEngine.Components;
 using TCEngine.GameObjects;
+using TCEngine.GameObjects.Components;
 using TCEngine.UI;
 using TCEngine.UI.Features;
 

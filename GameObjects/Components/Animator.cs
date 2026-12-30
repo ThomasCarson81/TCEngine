@@ -7,7 +7,7 @@ using TCEngine.GameObjects;
 using TCEngine.Timing;
 using Timer = TCEngine.Timing.Timer;
 
-namespace TCEngine.Components
+namespace TCEngine.GameObjects.Components
 {
     /// <summary>
     /// The base class from which all type of animator component should inherit

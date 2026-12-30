@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using TCEngine.GameObjects;
 
-namespace TCEngine.Components
+namespace TCEngine.GameObjects.Components
 {
     /// <summary>
     /// Component for playing audio sounds for a <see cref="GameObject"/><br/>

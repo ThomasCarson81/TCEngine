@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using TCEngine.GameObjects;
 
-namespace TCEngine.Components
+namespace TCEngine.GameObjects.Components
 {
     /// <summary>
     /// A <see cref="Component"/> for managing the <see cref="State"/> of a <see cref="GameObject"/><br/>

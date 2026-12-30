@@ -4,7 +4,7 @@ using Raylib_cs;
 using TCEngine.UI;
 using TCEngine.UI.Features;
 
-namespace TCEngine.Components
+namespace TCEngine.GameObjects.Components
 {
     /// <summary>
     /// Used to render debug information to the screen.<br/>

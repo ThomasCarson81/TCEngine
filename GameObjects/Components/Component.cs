@@ -5,7 +5,7 @@ using System.Numerics;
 using System.Text;
 using TCEngine.GameObjects;
 
-namespace TCEngine.Components
+namespace TCEngine.GameObjects.Components
 {
     /// <summary>
     /// Components are modular pieces of functionality that can be attached to <see cref="GameObject"/>s to give them specific behaviors or properties.<br/>

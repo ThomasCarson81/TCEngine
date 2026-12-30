@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using TCEngine.Components;
+using TCEngine.GameObjects.Components;
 
 namespace TCEngine
 {

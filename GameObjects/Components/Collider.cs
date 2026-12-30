@@ -5,7 +5,7 @@ using System.Text;
 using Raylib_cs;
 using TCEngine.GameObjects;
 
-namespace TCEngine.Components
+namespace TCEngine.GameObjects.Components
 {
     /// <summary>
     /// Used for collision detection between <see cref="GameObject"/>s<br/>
