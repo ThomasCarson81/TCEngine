@@ -8,8 +8,5 @@
 		1. Fade with distance
 		2. Directional audio
 	3. Speed adjusts with TimeScale
-4. File Structure
-	1. Move Components into GameObjects 
-	2. Move top level items into Core
-5. IO
+4. IO
 	1. Add Tiled .tmx file support

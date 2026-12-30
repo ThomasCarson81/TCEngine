@@ -5,7 +5,7 @@ using System.Numerics;
 using TCEngine.Timing;
 using Timer = TCEngine.Timing.Timer;
 
-namespace TCEngine
+namespace TCEngine.Graphics
 {
     /// <summary>
     /// Handles 2D camera functionality, including position, zoom, rotation, and boundary constraints.

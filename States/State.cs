@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using TCEngine.GameObjects.Components;
 
-namespace TCEngine
+namespace TCEngine.States
 {
     /// <summary>
     /// A possible state for a <see cref="StateMachine"/>.<br/>

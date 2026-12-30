@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using Raylib_cs;
 
-namespace TCEngine
+namespace TCEngine.Graphics
 {
     /// <summary>
     /// Handles screen initialization, background drawing, resizing, and target FPS management.

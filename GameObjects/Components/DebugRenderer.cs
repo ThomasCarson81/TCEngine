@@ -3,6 +3,7 @@ using TCEngine.GameObjects;
 using Raylib_cs;
 using TCEngine.UI;
 using TCEngine.UI.Features;
+using TCEngine.Graphics;
 
 namespace TCEngine.GameObjects.Components
 {

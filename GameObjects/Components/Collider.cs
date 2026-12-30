@@ -4,6 +4,7 @@ using System.Numerics;
 using System.Text;
 using Raylib_cs;
 using TCEngine.GameObjects;
+using TCEngine.Graphics;
 
 namespace TCEngine.GameObjects.Components
 {

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using TCEngine.GameObjects;
+using TCEngine.States;
 
 namespace TCEngine.GameObjects.Components
 {

@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using TCEngine.Components;
 using TCEngine.GameObjects;
 
 namespace TCEngine
@@ -68,9 +67,7 @@ namespace TCEngine
         /// <param name="message">The success message to log</param>
         public static void LogSuccess(string message)
         {
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine($"[SUCCESS] {message}");
-            Console.ResetColor();
+            Log("SUCCESS", message, ConsoleColor.Green);
         }
     }
 }
