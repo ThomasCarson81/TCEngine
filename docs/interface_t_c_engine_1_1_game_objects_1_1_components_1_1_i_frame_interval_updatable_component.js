@@ -1,0 +1,4 @@
+var interface_t_c_engine_1_1_game_objects_1_1_components_1_1_i_frame_interval_updatable_component =
+[
+    [ "IntervalUpdate", "interface_t_c_engine_1_1_game_objects_1_1_components_1_1_i_frame_interval_updatable_component.html#afd6e3aaced4516f8b11dd318acffe8cf", null ]
+];
