@@ -5,7 +5,7 @@ using System.Text;
 using TCEngine.GameObjects.Components;
 using TCEngine.SceneManagement;
 
-namespace TCEngine.GameObjects
+namespace TCEngine.GameObjects.Presets
 {
     /// <summary>
     /// A class that represents a music player in the game.

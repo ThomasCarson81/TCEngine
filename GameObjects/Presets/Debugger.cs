@@ -1,7 +1,7 @@
 using TCEngine.GameObjects.Components;
 using TCEngine.SceneManagement;
 
-namespace TCEngine.GameObjects
+namespace TCEngine.GameObjects.Presets
 {
     /// <summary>
     /// Object for displaying debug information on the screen.
