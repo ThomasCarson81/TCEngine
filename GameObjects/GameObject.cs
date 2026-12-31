@@ -236,5 +236,16 @@ namespace TCEngine.GameObjects
                 Debug.LogError($"Component of type {typeof(T).Name} not found on GameObject.");
             return null;
         }
+        internal void UpdateSoundPitches()
+        {
+            foreach (Component comp in components)
+            {
+                if (comp.Enabled && comp is AudioSource audioSource)
+                {
+                    Debug.LogInfo("Updating sound pitch for AudioSource on GameObject: " + this.GetType().Name);
+                    audioSource.UpdateSoundPitch();
+                }
+            }
+        }
     }
 }

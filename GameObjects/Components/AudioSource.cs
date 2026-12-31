@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using System.Text;
 using TCEngine.GameObjects;
+using TCEngine.Timing;
 
 namespace TCEngine.GameObjects.Components
 {
@@ -40,7 +41,7 @@ namespace TCEngine.GameObjects.Components
             set
             {
                 pitch = value;
-                Raylib.SetSoundPitch(Sound, pitch);
+                SetPitch(pitch);
             }
         }
         /// <summary>
@@ -59,6 +60,20 @@ namespace TCEngine.GameObjects.Components
         /// Whether the audio volume should fade with distance from the listener.
         /// </summary>
         public bool FadeWithDistance { get; set; } = false;
+
+        private bool useUnscaledTime = false;
+        /// <summary>
+        /// Whether the audio playback should be affected by the game's time scale.<br/>
+        /// If true, the audio will play at its normal speed regardless of the time scale.
+        /// </summary>
+        public bool UseUnscaledTime {
+            get => useUnscaledTime;
+            set
+            {
+                useUnscaledTime = value;
+                SetPitch(Pitch);
+            }
+        }
 
         /// <summary>
         /// The maximum distance at which the audio will be heard. Beyond this distance, the audio will not be heard.<br/>
@@ -82,8 +97,6 @@ namespace TCEngine.GameObjects.Components
             Volume = volume;
             Pitch = pitch;
             Loop = loop;
-            Raylib.SetSoundVolume(Sound, Volume);
-            Raylib.SetSoundPitch(Sound, Pitch);
             this.playImmediately = playImmediately;
         }
         /// <summary>
@@ -162,7 +175,6 @@ namespace TCEngine.GameObjects.Components
                     if (DirectionalAudio)
                     {
                         float pan = 0.5f + 0.5f * Math.Clamp((listenerPosition.X - sourcePosition.X) / 500f, -1f, 1f); // Simple left-right panning
-                        Debug.LogInfo("Pan value: " + pan);
                         Raylib.SetSoundPan(Sound, pan);
                     }
                 }
@@ -193,7 +205,6 @@ namespace TCEngine.GameObjects.Components
                 }
             }
         }
-
         private void CheckListenerTransform()
         {
             if (!DirectionalAudio && !FadeWithDistance)
@@ -213,6 +224,17 @@ namespace TCEngine.GameObjects.Components
                 DirectionalAudio = false;
                 FadeWithDistance = false;
             }
+        }
+        private void SetPitch(float pitch)
+        {
+            float adjustedPitch = UseUnscaledTime ? pitch : pitch * Time.TimeScale;
+            Debug.LogInfo("Adjusted pitch for AudioSource: " + adjustedPitch);
+            Raylib.SetSoundPitch(Sound, adjustedPitch);
+        }
+        internal void UpdateSoundPitch()
+        {
+            Debug.LogInfo($"AudioSource.UpdateSoundPitch() for {Owner?.GetType().Name}");
+            SetPitch(Pitch);
         }
     }
 }

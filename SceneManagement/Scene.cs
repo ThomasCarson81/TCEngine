@@ -347,5 +347,18 @@ namespace TCEngine.SceneManagement
         /// Called after <see cref="RemoveUIObject(UIObject)"/> is finished.
         /// </summary>
         public virtual void OnRemoveUIObject() { }
+
+        internal void UpdateSoundPitches()
+        {
+            Debug.LogInfo("Scene.UpdateSoundPitches()");
+            foreach (var obj in GameObjects)
+            {
+                if (obj.Enabled)
+                {
+                    Debug.LogInfo($"Updating sound pitch for GameObject: {obj}");
+                    obj.UpdateSoundPitches();
+                }
+            }
+        }
     }
 }

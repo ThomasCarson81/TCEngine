@@ -2,6 +2,8 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using TCEngine.GameObjects;
+using TCEngine.SceneManagement;
 
 namespace TCEngine.Timing
 {
@@ -35,11 +37,28 @@ namespace TCEngine.Timing
         /// </summary>
         public static float ElapsedTimeUnscaled { get; internal set; }
 
+        private static float timeScale = 1f;
         /// <summary>
         /// Multiplier affecting <see cref="DeltaTime"/> and <see cref="ElapsedTime"/>.<br/>
         /// 1 -> normal time, 0.5 -> half speed, 2 -> double speed, 0 -> paused.<br/>
         /// </summary>
-        public static float TimeScale { get; set; } = 1f;
+        public static float TimeScale
+        {
+            get => timeScale;
+            set
+            {
+                if (value < 0f)
+                {
+                    Debug.LogWarning("TimeScale cannot be negative. Setting to 0.");
+                    timeScale = 0f;
+                }
+                else
+                {
+                    timeScale = value;
+                }
+                UpdateSoundPitches();
+            }
+        }
 
         internal static void Update()
         {
@@ -48,6 +67,12 @@ namespace TCEngine.Timing
             DeltaTimeUnscaled = frameTime;
             ElapsedTime += DeltaTime;
             ElapsedTimeUnscaled += DeltaTimeUnscaled;
+        }
+
+        internal static void UpdateSoundPitches()
+        {
+            Debug.LogInfo("Time.cs UpdateSoundPitches()");
+            SceneManager.UpdateSoundPitches();
         }
     }
 }

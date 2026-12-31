@@ -86,6 +86,12 @@ namespace TCEngine.SceneManagement
             currentScene?.DrawDebug();
             Raylib.EndDrawing();
         }
+
+        internal static void UpdateSoundPitches()
+        {
+            Debug.LogInfo("SceneManager.cs UpdateSoundPitches()");
+            currentScene?.UpdateSoundPitches();
+        }
     }
     
 }
