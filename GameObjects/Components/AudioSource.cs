@@ -15,14 +15,33 @@ namespace TCEngine.GameObjects.Components
         /// The <see cref="Raylib_cs.Sound"/> to be played.
         /// </summary>
         public Sound Sound;
+        
+        private float volume = 1.0f;
         /// <summary>
         /// The volume to play <see cref="Sound"/> at.
         /// </summary>
-        public float Volume { get; set; } = 1.0f;
+        public float Volume
+        {
+            get => volume;
+            set
+            {
+                volume = value;
+                Raylib.SetSoundVolume(Sound, volume);
+            }
+        }
+        private float pitch = 1.0f;
         /// <summary>
         /// The pitch to play <see cref="Sound"/> at.
         /// </summary>
-        public float Pitch { get; set; } = 1.0f;
+        public float Pitch
+        {
+            get => pitch;
+            set
+            {
+                pitch = value;
+                Raylib.SetSoundPitch(Sound, pitch);
+            }
+        }
         /// <summary>
         /// Whether to repeat <see cref="Sound"/> upon finishing.
         /// </summary>
@@ -67,7 +86,7 @@ namespace TCEngine.GameObjects.Components
             Enabled = true;
             if (!Raylib.IsAudioDeviceReady())
             {
-                Debug.LogWarning("Audio device is not ready. Cannot play sound.");
+                Debug.LogWarning("Audio device is not ready. Cannot play sound. Please ensure initAudio is passed as true to Screen.CreateScreen.");
                 return;
             }
             Raylib.PlaySound(Sound);
