@@ -1,6 +1,7 @@
 ﻿using Raylib_cs;
 using System;
 using System.Collections.Generic;
+using System.Numerics;
 using System.Text;
 using TCEngine.GameObjects;
 
@@ -47,6 +48,23 @@ namespace TCEngine.GameObjects.Components
         /// </summary>
         public bool Loop { get; set; } = false;
         private readonly bool playImmediately;
+
+        /// <summary>
+        /// Whether the audio should be directional.<br/>
+        /// Note that audio can only pan left and right, not up and down.
+        /// </summary>
+        public bool DirectionalAudio { get; set; } = false;
+
+        /// <summary>
+        /// Whether the audio volume should fade with distance from the listener.
+        /// </summary>
+        public bool FadeWithDistance { get; set; } = false;
+
+        /// <summary>
+        /// The maximum distance at which the audio will be heard. Beyond this distance, the audio will not be heard.<br/>
+        /// Only used if <see cref="FadeWithDistance"/> is true.
+        /// </summary>
+        public float MaxDistance { get; set; } = 1000f; // Maximum distance for full fade
 
         /// <summary>
         /// Creates an AudioSource component for playing sounds on a <see cref="GameObject"/><br/>
@@ -107,6 +125,93 @@ namespace TCEngine.GameObjects.Components
             if (Enabled && Loop && !Raylib.IsSoundPlaying(Sound))
             {
                 Play();
+            }
+            if (DirectionalAudio || FadeWithDistance)
+            {
+                CheckOwnerTransform();
+                CheckListenerTransform();
+            }
+            if (Enabled)
+            {
+                Transform? ownerTransform = Owner?.GetComponent<Transform>(false);
+                if (DirectionalAudio || FadeWithDistance)
+                {
+                    if (ownerTransform == null)
+                    {
+                        Debug.LogError($"({Owner?.GetType().Name}) AudioSource requires Transform for directional audio and fading with distance. Please ensure the GameObject has a Transform component.");
+                        DirectionalAudio = false;
+                        FadeWithDistance = false;
+                        return;
+                    }
+                    if (AudioListener.ActiveListener?.ownerTransform == null)
+                    {
+                        Debug.LogError($"(AudioListener) ActiveListener requires Transform for directional audio and fading with distance. Please ensure the AudioListener has a Transform component.");
+                        DirectionalAudio = false;
+                        FadeWithDistance = false;
+                        return;
+                    }
+                    Vector2 sourcePosition = ownerTransform.Position;
+                    Vector2 listenerPosition = AudioListener.ActiveListener.ownerTransform.Position;
+                    if (FadeWithDistance)
+                    {
+                        float distance = Vector2.Distance(sourcePosition, listenerPosition);
+                        // Assuming a simple linear fade with distance for demonstration purposes
+                        float volumeFactor = Math.Max(0, 1 - (distance / MaxDistance));
+                        Raylib.SetSoundVolume(Sound, Volume * volumeFactor);
+                    }
+                    if (DirectionalAudio)
+                    {
+                        float pan = 0.5f + 0.5f * Math.Clamp((listenerPosition.X - sourcePosition.X) / 500f, -1f, 1f); // Simple left-right panning
+                        Debug.LogInfo("Pan value: " + pan);
+                        Raylib.SetSoundPan(Sound, pan);
+                    }
+                }
+                if (!FadeWithDistance)
+                    Raylib.SetSoundVolume(Sound, Volume);
+                if (!DirectionalAudio)
+                    Raylib.SetSoundPan(Sound, 0.5f);
+            }
+        }
+        private void CheckOwnerTransform()
+        {
+            if (!DirectionalAudio && !FadeWithDistance)
+            {
+                return;
+            }
+            Transform? ownerTransform = Owner?.GetComponent<Transform>(false);
+            if (ownerTransform == null)
+            {
+                if (DirectionalAudio)
+                {
+                    Debug.LogError($"({Owner?.GetType().Name}) AudioSource requires Transform for directional audio. Disabling directional audio.");
+                    DirectionalAudio = false;
+                }
+                else if (FadeWithDistance)
+                {
+                    Debug.LogError($"({Owner?.GetType().Name}) AudioSource requires Transform for fading with distance. Disabling fade with distance.");
+                    FadeWithDistance = false;
+                }
+            }
+        }
+
+        private void CheckListenerTransform()
+        {
+            if (!DirectionalAudio && !FadeWithDistance)
+            {
+                return;
+            }
+            if (AudioListener.ActiveListener == null)
+            {
+                Debug.LogError("No active AudioListener found. Please ensure an AudioListener is attached to a GameObject in the scene.");
+                DirectionalAudio = false;
+                FadeWithDistance = false;
+                return;
+            }
+            if (AudioListener.ActiveListener.ownerTransform == null)
+            {
+                Debug.LogError("AudioListener requires Transform for directional audio and fading with distance. Please ensure an AudioListener is attached to a GameObject with a Transform.");
+                DirectionalAudio = false;
+                FadeWithDistance = false;
             }
         }
     }
